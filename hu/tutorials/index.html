@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hu" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Útmutatók – Circuit Lab</title>
+<meta name="description" content="Ingyenes áramkörszimulátor érintéshez, tollhoz és egérhez, ami egyenesen a böngésződben fut. Tegyél le alkatrészeket, kösd össze őket, és lásd élőben a feszültségeket és áramokat, a táblán és az oszcilloszkópon. Minden lépés megmutatja, hová kell koppintani. Próbáld ki közben te is.">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/Circuit-Lab-site/hu/tutorials/">
+<link rel="alternate" hreflang="ar" href="https://citromoseper.github.io/Circuit-Lab-site/ar/tutorials/">
+<link rel="alternate" hreflang="zh" href="https://citromoseper.github.io/Circuit-Lab-site/zh/tutorials/">
+<link rel="alternate" hreflang="en" href="https://citromoseper.github.io/Circuit-Lab-site/tutorials/">
+<link rel="alternate" hreflang="fr" href="https://citromoseper.github.io/Circuit-Lab-site/fr/tutorials/">
+<link rel="alternate" hreflang="de" href="https://citromoseper.github.io/Circuit-Lab-site/de/tutorials/">
+<link rel="alternate" hreflang="hi" href="https://citromoseper.github.io/Circuit-Lab-site/hi/tutorials/">
+<link rel="alternate" hreflang="hu" href="https://citromoseper.github.io/Circuit-Lab-site/hu/tutorials/">
+<link rel="alternate" hreflang="it" href="https://citromoseper.github.io/Circuit-Lab-site/it/tutorials/">
+<link rel="alternate" hreflang="ja" href="https://citromoseper.github.io/Circuit-Lab-site/ja/tutorials/">
+<link rel="alternate" hreflang="pt" href="https://citromoseper.github.io/Circuit-Lab-site/pt/tutorials/">
+<link rel="alternate" hreflang="ru" href="https://citromoseper.github.io/Circuit-Lab-site/ru/tutorials/">
+<link rel="alternate" hreflang="es" href="https://citromoseper.github.io/Circuit-Lab-site/es/tutorials/">
+<link rel="alternate" hreflang="tr" href="https://citromoseper.github.io/Circuit-Lab-site/tr/tutorials/">
+<link rel="alternate" hreflang="uk" href="https://citromoseper.github.io/Circuit-Lab-site/uk/tutorials/">
+<link rel="alternate" hreflang="x-default" href="https://citromoseper.github.io/Circuit-Lab-site/tutorials/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Lab">
+<meta property="og:title" content="Útmutatók – Circuit Lab">
+<meta property="og:description" content="Ingyenes áramkörszimulátor érintéshez, tollhoz és egérhez, ami egyenesen a böngésződben fut. Tegyél le alkatrészeket, kösd össze őket, és lásd élőben a feszültségeket és áramokat, a táblán és az oszcilloszkópon. Minden lépés megmutatja, hová kell koppintani. Próbáld ki közben te is.">
+<meta property="og:url" content="https://citromoseper.github.io/Circuit-Lab-site/hu/tutorials/">
+<meta property="og:image" content="https://citromoseper.github.io/Circuit-Lab-site/img/og.png">
+<meta property="og:locale" content="hu">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>
+  // The theme before the first paint, so nothing flashes.
+  (function () { try { var t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kezdőlap", "item": "https://citromoseper.github.io/Circuit-Lab-site/hu/"}, {"@type": "ListItem", "position": 2, "name": "Útmutatók", "item": "https://citromoseper.github.io/Circuit-Lab-site/hu/tutorials/"}]}</script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../hu/">
+      <img src="../../img/icon.svg" alt="" width="34" height="34">
+      <span>Circuit Lab</span>
+    </a>
+    <div class="nav-links">
+      <a class="opt" href="../../hu/features/">Funkciók</a>
+      <a class="opt" href="../../hu/tutorials/" aria-current="page">Útmutatók</a>
+      <a class="opt" href="../../hu/support/">Támogatás</a>
+      <a class="opt" href="https://github.com/CITROMOSEPER/Circuit-Lab">GitHub</a>
+      <div class="tools">
+        <div class="lang">
+          <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Nyelv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+            <span id="lang-name">Magyar</span>
+          </button>
+          <ul id="lang-list" hidden><li><a href="../../ar/tutorials/" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="../../zh/tutorials/" hreflang="zh" lang="zh" data-lang="zh"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="../../tutorials/" hreflang="en" lang="en" data-lang="en"><span>English</span><small></small></a></li><li><a href="../../fr/tutorials/" hreflang="fr" lang="fr" data-lang="fr"><span>Français</span><small>French</small></a></li><li><a href="../../de/tutorials/" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><small>German</small></a></li><li><a href="../../hi/tutorials/" hreflang="hi" lang="hi" data-lang="hi"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="../../hu/tutorials/" hreflang="hu" lang="hu" data-lang="hu" aria-current="true"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="../../it/tutorials/" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="../../ja/tutorials/" hreflang="ja" lang="ja" data-lang="ja"><span>日本語</span><small>Japanese</small></a></li><li><a href="../../pt/tutorials/" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="../../ru/tutorials/" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="../../es/tutorials/" hreflang="es" lang="es" data-lang="es"><span>Español</span><small>Spanish</small></a></li><li><a href="../../tr/tutorials/" hreflang="tr" lang="tr" data-lang="tr"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="../../uk/tutorials/" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+        </div>
+        <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Sötét mód" title="Sötét mód">
+          <span class="knob">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </button>
+      </div>
+      <a class="btn-pill" href="https://citromoseper.github.io/Circuit-Lab/">Alkalmazás megnyitása</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="block first" id="tutorials">
+    <div class="wrap">
+      <div class="tut-head">
+        <div class="section-head">
+          <h1 class="display">Pár perc alatt megtanulható</h1>
+          <p>Minden lépés megmutatja, hová kell koppintani. Próbáld ki közben te is.</p>
+        </div>
+        <a href="https://github.com/CITROMOSEPER/Circuit-Lab#readme">A teljes útmutató</a>
+      </div>
+      <div class="tabs" role="tablist" id="tut-tabs"><button role="tab" id="tab-0" aria-selected="true" tabindex="0">Első lépések</button><button role="tab" id="tab-1" aria-selected="false" tabindex="-1">Értékek és kijelzések</button><button role="tab" id="tab-2" aria-selected="false" tabindex="-1">Vezetékezés</button><button role="tab" id="tab-3" aria-selected="false" tabindex="-1">Szkóp és elemzések</button><button role="tab" id="tab-4" aria-selected="false" tabindex="-1">Laborműszerek</button><button role="tab" id="tab-5" aria-selected="false" tabindex="-1">Saját alkatrészek</button><button role="tab" id="tab-6" aria-selected="false" tabindex="-1">Hierarchikus lapok</button><button role="tab" id="tab-7" aria-selected="false" tabindex="-1">Csoportok és matricák</button><button role="tab" id="tab-8" aria-selected="false" tabindex="-1">Nova</button><button role="tab" id="tab-9" aria-selected="false" tabindex="-1">Mentés és megosztás</button><button role="tab" id="tab-10" aria-selected="false" tabindex="-1">Élő táblák</button><button role="tab" id="tab-11" aria-selected="false" tabindex="-1">Megjelenés és nyelv</button></div>
+      <div class="tutorial" role="tabpanel" id="tut-panel" aria-labelledby="tab-0">
+        <figure class="shot">
+          <img id="tut-img" src="../../img/shots/start-examples-light.webp" alt="Nyiss meg egy példát" width="1536" height="960">
+          <button class="nav-btn prev" id="tut-prev" aria-label="Előző lépés" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="nav-btn next" id="tut-next" aria-label="Következő lépés"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </figure>
+        <ol class="steps" id="tut-steps"><li><button aria-current="step"><span class="num">1</span><b>Nyiss meg egy példát</b><span class="t">A Menü → „Példák…” kész áramköröket kínál kipróbálásra. Koppints egyre, és azonnal elindul.</span></button></li><li><button><span class="num">2</span><b>Tegyél le alkatrészeket</b><span class="t">A dokkban minden alkatrész megvan, fajtánként. Koppints egyre, majd a táblára a lerakáshoz, vagy húzd a táblára.</span></button></li><li><button><span class="num">3</span><b>Kösd össze őket</b><span class="t">Húzz az egyik kivezetéstől a másikig. Vagy a vezeték eszközzel kattints egy kivezetésre, kattintásokkal tedd le a sarkokat, és egy csatlakozásra kattintva fejezd be.</span></button></li><li><button><span class="num">4</span><b>Indítsd el</b><span class="t">A lejátszás gomb indítja és szünetelteti a szimulációt. Mellette van a léptetés, az újraindítás és a sebesség.</span></button></li></ol>
+      </div>
+      <script type="application/json" id="tut-data">{"tutorials": [{"key": "tutStart", "name": "Első lépések", "steps": [{"shot": "start-examples", "t": "Nyiss meg egy példát", "p": "A Menü → „Példák…” kész áramköröket kínál kipróbálásra. Koppints egyre, és azonnal elindul."}, {"shot": "start-parts", "t": "Tegyél le alkatrészeket", "p": "A dokkban minden alkatrész megvan, fajtánként. Koppints egyre, majd a táblára a lerakáshoz, vagy húzd a táblára."}, {"shot": "start-wire", "t": "Kösd össze őket", "p": "Húzz az egyik kivezetéstől a másikig. Vagy a vezeték eszközzel kattints egy kivezetésre, kattintásokkal tedd le a sarkokat, és egy csatlakozásra kattintva fejezd be."}, {"shot": "start-run", "t": "Indítsd el", "p": "A lejátszás gomb indítja és szünetelteti a szimulációt. Mellette van a léptetés, az újraindítás és a sebesség."}]}, {"key": "tutValues", "name": "Értékek és kijelzések", "steps": [{"shot": "val-edit", "t": "Változtass egy értéken", "p": "Jelölj ki egy alkatrészt, és a Paraméterek panel mutatja a szerkeszthető értékeit, az élő feszültséggel, árammal és teljesítménnyel. Dupla koppintással helyben is szerkesztheted."}, {"shot": "val-bar", "t": "Forgatás, tükrözés, csoport", "p": "A kijelöléskor felül megjelenik egy sáv: forgatás, tükrözés, csoportosítás, másolás, kettőzés, mentés matricaként, Nova kérdezése vagy törlés."}]}, {"key": "tutWiring", "name": "Vezetékezés", "steps": [{"shot": "wi-corners", "t": "Sarkok oda, ahová akarod", "p": "A vezeték eszközzel kattints egy kivezetésre, kattintásokkal tedd le a sarkokat, és egy kivezetésre vagy vezetékre kattintva fejezd be. Ha egy pillanatig mozdulatlan maradsz, az is letesz egy sarkot."}, {"shot": "wi-move", "t": "Mozgasd az alkatrészt, a vezetékek követik", "p": "Húzz el egy alkatrészt: a vezetékei megnyúlnak, és bekötve maradnak."}]}, {"key": "tutScope", "name": "Szkóp és elemzések", "steps": [{"shot": "sc-open", "t": "Nyisd meg az oszcilloszkópot", "p": "A felső szkóp gomb a tábla alatt nyitja meg az oszcilloszkópot. A szélét húzva magasabb lesz."}, {"shot": "sc-probe", "t": "Tegyél rá egy jelet", "p": "Jelölj ki egy alkatrészt, és nyomd meg a „V a szkópra” vagy „I a szkópra” gombot a Paraméterekben: a feszültsége vagy árama saját görbét kap."}, {"shot": "sc-mode", "t": "Válassz elemzést", "p": "A lejátszás gomb melletti nyíl választja ki az elemzést: időtartomány, DC munkapont, DC söprés, vagy AC söprés a Bode-diagramhoz."}]}, {"key": "tutInstr", "name": "Laborműszerek", "steps": [{"shot": "in-dmm", "t": "Multiméter", "p": "Tegyél le egy multimétert a dokk Műszerek részéből, és kösd be, mint a laborasztalon. Dupla koppintással nyílik az előlapja: volt, amper, ohm, frekvencia és még sok más."}, {"shot": "in-scope", "t": "Oszcilloszkóp", "p": "A négycsatornás oszcilloszkópnak saját előlapja van, triggerrel, mérésekkel, kurzorokkal és matematikai funkciókkal. Függvénygenerátor is van."}]}, {"key": "tutParts", "name": "Saját alkatrészek", "steps": [{"shot": "pt-more", "t": "Minden alkatrész egy helyen", "p": "A dokk végén lévő „Továbbiak…” megnyitja az alkatrész-böngészőt."}, {"shot": "pt-browser", "t": "Az alkatrész-böngésző", "p": "Minden beépített alkatrész és a sajátjaid, a galériához hasonlóan tárolva és szinkronizálva. Másolj le egy beépítettet a módosításhoz, vagy importálj egy .crctlbpart fájlt."}, {"shot": "pt-editor", "t": "Készíts egyet adatlapból", "p": "Az „Új alkatrész” megnyitja az alkatrész-szerkesztőt, ami gépelés közben mutatja az alkatrészt. A „Készítés MI-vel…” adatlapból írja meg, a saját AI-kulcsoddal."}]}, {"key": "tutSheets", "name": "Hierarchikus lapok", "steps": [{"shot": "hs-add", "t": "Adj hozzá egy lapot", "p": "A dokk lap gombja egy blokkot tesz le, benne egy saját áramkörrel. Válaszd ki a papírját: végtelen tábla vagy egy lapméret."}, {"shot": "hs-pin", "t": "Adj hozzá lábakat", "p": "Dupla kattintás a blokk szélére új lábat ad hozzá; írd be a nevét. A lábak kötik a lapot a körülötte lévő áramkörhöz."}, {"shot": "hs-open", "t": "Lépj be", "p": "Dupla kattintással nyílik meg a blokk: a lábai bent laplábakként vannak. Az Esc vagy a felső nyíl visz vissza."}]}, {"key": "tutGroups", "name": "Csoportok és matricák", "steps": [{"shot": "gr-group", "t": "Csoportosítsd az alkatrészeket", "p": "Húzz keretet az alkatrészek köré a kijelöléshez, majd nyomd meg a „Csoportosítás” (G) gombot: egyben mozognak."}, {"shot": "gr-sticker", "t": "Mentés matricaként", "p": "A sávban lévő „Mentés matricaként” eltárolja a kijelölést, hogy bármelyik áramkörre letehesd."}, {"shot": "gr-place", "t": "Tegyél le egy matricát", "p": "A dokk matrica gombja megnyitja a saját és a beépített matricákat. Koppints egyre, majd a táblára."}]}, {"key": "tutNova", "name": "Nova", "steps": [{"shot": "nv-key", "t": "Add meg a saját kulcsodat", "p": "A Beállítások → AI alatt válassz szolgáltatót, és illeszd be az API-kulcsodat. A böngésződben marad."}, {"shot": "nv-open", "t": "Kérdezz az áramkörről", "p": "A Menü → „Nova” (vagy Ctrl + B) a tábla mellett nyitja meg Novát. Kérdezd meg, hogyan működik az áramkör, vagy miért nem: Nova látja az élő értékeket, és módosítani is tudja helyetted."}, {"shot": "nv-ask", "t": "Kérdezz egy alkatrészről", "p": "Jelölj ki alkatrészeket, és nyomd meg a csillagot a sávban: Nova válasza csak azokról szól."}]}, {"key": "tutSave", "name": "Mentés és megosztás", "steps": [{"shot": "sv-menu", "t": "Tartsd az áramköröket a galériában", "p": "A „Mentés a galériába” mappákban, előnézettel tartja az áramköreidet, egy általad választott mappában vagy a böngészőben. A felhőszinkron minden eszközön egyformán tartja őket."}, {"shot": "sv-export", "t": "Exportálás", "p": "PNG, JPEG, WebP, BMP, SVG vagy PDF: az egész áramkör, egy oldal, a nézet vagy a kijelölés. Minden export újra áramkörként nyílik meg."}, {"shot": "sv-share", "t": "Ossz meg egy linket", "p": "A „Megosztási link…” linkbe teszi az áramkört, és élővé teszi: aki megnyitja, kap egy másolatot, és amíg nálad nyitva van, veled együtt épít."}]}, {"key": "tutLive", "name": "Élő táblák", "steps": [{"shot": "li-laser", "t": "Mutass a lézerrel", "p": "A lézermutató izzó nyomot hagy. Élő táblán mindenki látja, hová mutatsz, a saját színeddel."}, {"shot": "li-people", "t": "Lásd, ki van itt", "p": "Ha az áramkör élő, a neve melletti „Élő” jelvény felsorolja, ki van rajta. A saját nevedre koppintva becenevet adhatsz magadnak."}]}, {"key": "tutLook", "name": "Megjelenés és nyelv", "steps": [{"shot": "lk-theme", "t": "Téma és vászon", "p": "A Beállításokban választhatsz világos vagy sötét témát, a tábla színét és mintáját: sima, pontok vagy rács."}, {"shot": "lk-symbols", "t": "Amerikai vagy IEC jelölés", "p": "Ellenállás cikcakkal vagy dobozzal, logikai kapuk ANSI vagy IEC alakkal: a táblán, a dokkban és az exportokban."}, {"shot": "lk-lang", "t": "Nyelv", "p": "Az alkalmazás 14 nyelven beszél, és követi az eszközödet; a Beállításokban másikat is választhatsz."}]}]}</script>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="who">
+      <img src="../../img/icon.svg" alt="" width="24" height="24">
+      <span>Nemes Dániel © 2026-now</span>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="https://citromoseper.github.io/Circuit-Lab/">Alkalmazás megnyitása</a>
+      <a href="../../hu/features/">Funkciók</a>
+      <a href="../../hu/tutorials/">Útmutatók</a>
+      <a href="../../hu/support/">Támogatás</a>
+      <a href="https://ko-fi.com/citromoseper">Ko-fi</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab">Forráskód</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/LICENSE">Licenc</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/THIRD-PARTY-NOTICES.md">Harmadik felek közleményei</a>
+      <a href="../../hu/privacy/">Adatvédelem</a>
+      <a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../js/site.js"></script>
+</body>
+</html>

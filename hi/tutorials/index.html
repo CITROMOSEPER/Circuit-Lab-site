@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hi" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ट्यूटोरियल – Circuit Lab</title>
+<meta name="description" content="टच, पेन और माउस के लिए एक मुफ़्त सर्किट सिम्युलेटर, जो सीधे आपके ब्राउज़र में चलता है। पुर्ज़े रखिए, उन्हें जोड़िए, और बोर्ड व ऑसिलोस्कोप पर वोल्टेज और करंट लाइव देखिए। हर चरण दिखाता है कि कहाँ टैप करना है। साथ-साथ ख़ुद आज़माइए।">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/Circuit-Lab-site/hi/tutorials/">
+<link rel="alternate" hreflang="ar" href="https://citromoseper.github.io/Circuit-Lab-site/ar/tutorials/">
+<link rel="alternate" hreflang="zh" href="https://citromoseper.github.io/Circuit-Lab-site/zh/tutorials/">
+<link rel="alternate" hreflang="en" href="https://citromoseper.github.io/Circuit-Lab-site/tutorials/">
+<link rel="alternate" hreflang="fr" href="https://citromoseper.github.io/Circuit-Lab-site/fr/tutorials/">
+<link rel="alternate" hreflang="de" href="https://citromoseper.github.io/Circuit-Lab-site/de/tutorials/">
+<link rel="alternate" hreflang="hi" href="https://citromoseper.github.io/Circuit-Lab-site/hi/tutorials/">
+<link rel="alternate" hreflang="hu" href="https://citromoseper.github.io/Circuit-Lab-site/hu/tutorials/">
+<link rel="alternate" hreflang="it" href="https://citromoseper.github.io/Circuit-Lab-site/it/tutorials/">
+<link rel="alternate" hreflang="ja" href="https://citromoseper.github.io/Circuit-Lab-site/ja/tutorials/">
+<link rel="alternate" hreflang="pt" href="https://citromoseper.github.io/Circuit-Lab-site/pt/tutorials/">
+<link rel="alternate" hreflang="ru" href="https://citromoseper.github.io/Circuit-Lab-site/ru/tutorials/">
+<link rel="alternate" hreflang="es" href="https://citromoseper.github.io/Circuit-Lab-site/es/tutorials/">
+<link rel="alternate" hreflang="tr" href="https://citromoseper.github.io/Circuit-Lab-site/tr/tutorials/">
+<link rel="alternate" hreflang="uk" href="https://citromoseper.github.io/Circuit-Lab-site/uk/tutorials/">
+<link rel="alternate" hreflang="x-default" href="https://citromoseper.github.io/Circuit-Lab-site/tutorials/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Lab">
+<meta property="og:title" content="ट्यूटोरियल – Circuit Lab">
+<meta property="og:description" content="टच, पेन और माउस के लिए एक मुफ़्त सर्किट सिम्युलेटर, जो सीधे आपके ब्राउज़र में चलता है। पुर्ज़े रखिए, उन्हें जोड़िए, और बोर्ड व ऑसिलोस्कोप पर वोल्टेज और करंट लाइव देखिए। हर चरण दिखाता है कि कहाँ टैप करना है। साथ-साथ ख़ुद आज़माइए।">
+<meta property="og:url" content="https://citromoseper.github.io/Circuit-Lab-site/hi/tutorials/">
+<meta property="og:image" content="https://citromoseper.github.io/Circuit-Lab-site/img/og.png">
+<meta property="og:locale" content="hi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>
+  // The theme before the first paint, so nothing flashes.
+  (function () { try { var t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "होम", "item": "https://citromoseper.github.io/Circuit-Lab-site/hi/"}, {"@type": "ListItem", "position": 2, "name": "ट्यूटोरियल", "item": "https://citromoseper.github.io/Circuit-Lab-site/hi/tutorials/"}]}</script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">सामग्री पर जाएँ</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../hi/">
+      <img src="../../img/icon.svg" alt="" width="34" height="34">
+      <span>Circuit Lab</span>
+    </a>
+    <div class="nav-links">
+      <a class="opt" href="../../hi/features/">सुविधाएँ</a>
+      <a class="opt" href="../../hi/tutorials/" aria-current="page">ट्यूटोरियल</a>
+      <a class="opt" href="../../hi/support/">सहयोग</a>
+      <a class="opt" href="https://github.com/CITROMOSEPER/Circuit-Lab">GitHub</a>
+      <div class="tools">
+        <div class="lang">
+          <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="भाषा">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+            <span id="lang-name">हिन्दी</span>
+          </button>
+          <ul id="lang-list" hidden><li><a href="../../ar/tutorials/" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="../../zh/tutorials/" hreflang="zh" lang="zh" data-lang="zh"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="../../tutorials/" hreflang="en" lang="en" data-lang="en"><span>English</span><small></small></a></li><li><a href="../../fr/tutorials/" hreflang="fr" lang="fr" data-lang="fr"><span>Français</span><small>French</small></a></li><li><a href="../../de/tutorials/" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><small>German</small></a></li><li><a href="../../hi/tutorials/" hreflang="hi" lang="hi" data-lang="hi" aria-current="true"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="../../hu/tutorials/" hreflang="hu" lang="hu" data-lang="hu"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="../../it/tutorials/" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="../../ja/tutorials/" hreflang="ja" lang="ja" data-lang="ja"><span>日本語</span><small>Japanese</small></a></li><li><a href="../../pt/tutorials/" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="../../ru/tutorials/" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="../../es/tutorials/" hreflang="es" lang="es" data-lang="es"><span>Español</span><small>Spanish</small></a></li><li><a href="../../tr/tutorials/" hreflang="tr" lang="tr" data-lang="tr"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="../../uk/tutorials/" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+        </div>
+        <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="डार्क मोड" title="डार्क मोड">
+          <span class="knob">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </button>
+      </div>
+      <a class="btn-pill" href="https://citromoseper.github.io/Circuit-Lab/">ऐप खोलें</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="block first" id="tutorials">
+    <div class="wrap">
+      <div class="tut-head">
+        <div class="section-head">
+          <h1 class="display">कुछ ही मिनटों में सीखें</h1>
+          <p>हर चरण दिखाता है कि कहाँ टैप करना है। साथ-साथ ख़ुद आज़माइए।</p>
+        </div>
+        <a href="https://github.com/CITROMOSEPER/Circuit-Lab#readme">पूरी गाइड</a>
+      </div>
+      <div class="tabs" role="tablist" id="tut-tabs"><button role="tab" id="tab-0" aria-selected="true" tabindex="0">शुरुआत</button><button role="tab" id="tab-1" aria-selected="false" tabindex="-1">मान और रीडिंग</button><button role="tab" id="tab-2" aria-selected="false" tabindex="-1">वायरिंग</button><button role="tab" id="tab-3" aria-selected="false" tabindex="-1">स्कोप और विश्लेषण</button><button role="tab" id="tab-4" aria-selected="false" tabindex="-1">लैब के उपकरण</button><button role="tab" id="tab-5" aria-selected="false" tabindex="-1">आपके अपने पुर्ज़े</button><button role="tab" id="tab-6" aria-selected="false" tabindex="-1">हायरार्किकल शीट</button><button role="tab" id="tab-7" aria-selected="false" tabindex="-1">समूह और स्टिकर</button><button role="tab" id="tab-8" aria-selected="false" tabindex="-1">Nova</button><button role="tab" id="tab-9" aria-selected="false" tabindex="-1">सहेजना और शेयर करना</button><button role="tab" id="tab-10" aria-selected="false" tabindex="-1">लाइव बोर्ड</button><button role="tab" id="tab-11" aria-selected="false" tabindex="-1">रूप और भाषा</button></div>
+      <div class="tutorial" role="tabpanel" id="tut-panel" aria-labelledby="tab-0">
+        <figure class="shot">
+          <img id="tut-img" src="../../img/shots/start-examples-light.webp" alt="एक उदाहरण खोलें" width="1536" height="960">
+          <button class="nav-btn prev" id="tut-prev" aria-label="पिछला चरण" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="nav-btn next" id="tut-next" aria-label="अगला चरण"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </figure>
+        <ol class="steps" id="tut-steps"><li><button aria-current="step"><span class="num">1</span><b>एक उदाहरण खोलें</b><span class="t">मेनू → “उदाहरण…” में आज़माने के लिए तैयार सर्किट हैं। किसी एक पर टैप करें और वह चलने लगेगा।</span></button></li><li><button><span class="num">2</span><b>पुर्ज़े रखें</b><span class="t">डॉक में हर पुर्ज़ा उसके प्रकार के हिसाब से है। किसी एक पर टैप करें, फिर उसे रखने के लिए बोर्ड पर टैप करें, या उसे बोर्ड पर खींचें।</span></button></li><li><button><span class="num">3</span><b>उन्हें जोड़ें</b><span class="t">एक टर्मिनल से दूसरे तक खींचें। या वायर टूल से किसी टर्मिनल पर क्लिक करें, क्लिक करके कोने रखें, और खत्म करने के लिए किसी कनेक्शन पर क्लिक करें।</span></button></li><li><button><span class="num">4</span><b>चलाएँ</b><span class="t">प्ले बटन सिमुलेशन शुरू करता है और रोकता है। उसके पास: एक स्टेप, रीसेट और गति।</span></button></li></ol>
+      </div>
+      <script type="application/json" id="tut-data">{"tutorials": [{"key": "tutStart", "name": "शुरुआत", "steps": [{"shot": "start-examples", "t": "एक उदाहरण खोलें", "p": "मेनू → “उदाहरण…” में आज़माने के लिए तैयार सर्किट हैं। किसी एक पर टैप करें और वह चलने लगेगा।"}, {"shot": "start-parts", "t": "पुर्ज़े रखें", "p": "डॉक में हर पुर्ज़ा उसके प्रकार के हिसाब से है। किसी एक पर टैप करें, फिर उसे रखने के लिए बोर्ड पर टैप करें, या उसे बोर्ड पर खींचें।"}, {"shot": "start-wire", "t": "उन्हें जोड़ें", "p": "एक टर्मिनल से दूसरे तक खींचें। या वायर टूल से किसी टर्मिनल पर क्लिक करें, क्लिक करके कोने रखें, और खत्म करने के लिए किसी कनेक्शन पर क्लिक करें।"}, {"shot": "start-run", "t": "चलाएँ", "p": "प्ले बटन सिमुलेशन शुरू करता है और रोकता है। उसके पास: एक स्टेप, रीसेट और गति।"}]}, {"key": "tutValues", "name": "मान और रीडिंग", "steps": [{"shot": "val-edit", "t": "मान बदलें", "p": "कोई पुर्ज़ा चुनें, और पैरामीटर पैनल उसके बदलने लायक मान दिखाएगा, साथ में लाइव वोल्टेज, करंट और पावर। किसी पुर्ज़े को वहीं बदलने के लिए उस पर डबल-टैप करें।"}, {"shot": "val-bar", "t": "घुमाएँ, उलटें, समूह बनाएँ", "p": "चुनने पर ऊपर एक बार आती है: घुमाएँ, उलटें, समूह बनाएँ, कॉपी करें, डुप्लिकेट करें, स्टिकर के रूप में सहेजें, Nova से पूछें, या हटाएँ।"}]}, {"key": "tutWiring", "name": "वायरिंग", "steps": [{"shot": "wi-corners", "t": "कोने जहाँ चाहें", "p": "वायर टूल से किसी टर्मिनल पर क्लिक करें, हर कोना रखने के लिए क्लिक करें, और खत्म करने के लिए किसी टर्मिनल या तार पर क्लिक करें। एक पल रुकने से भी कोना रखा जाता है।"}, {"shot": "wi-move", "t": "पुर्ज़े हिलाएँ, तार साथ चलें", "p": "किसी पुर्ज़े को खींचकर हिलाएँ: उसके तार खिंचते हैं और जुड़े रहते हैं।"}]}, {"key": "tutScope", "name": "स्कोप और विश्लेषण", "steps": [{"shot": "sc-open", "t": "ऑसिलोस्कोप खोलें", "p": "ऊपर का स्कोप बटन बोर्ड के नीचे ऑसिलोस्कोप खोलता है। उसे ऊँचा करने के लिए उसका किनारा खींचें।"}, {"shot": "sc-probe", "t": "उस पर सिग्नल डालें", "p": "कोई पुर्ज़ा चुनें और पैरामीटर में “V स्कोप पर” या “I स्कोप पर” दबाएँ: उसके वोल्टेज या करंट को अपनी अलग रेखा मिलती है।"}, {"shot": "sc-mode", "t": "विश्लेषण चुनें", "p": "प्ले बटन के पास का तीर विश्लेषण चुनता है: समय क्षेत्र, DC ऑपरेटिंग पॉइंट, DC स्वीप, या बोड प्लॉट के लिए AC स्वीप।"}]}, {"key": "tutInstr", "name": "लैब के उपकरण", "steps": [{"shot": "in-dmm", "t": "मल्टीमीटर", "p": "डॉक के उपकरण से एक मल्टीमीटर रखें और उसे लैब बेंच की तरह जोड़ें। उसका फ़्रंट पैनल खोलने के लिए डबल-टैप करें: वोल्ट, एम्पियर, ओम, फ़्रीक्वेंसी और भी।"}, {"shot": "in-scope", "t": "ऑसिलोस्कोप", "p": "चार चैनल वाले ऑसिलोस्कोप का अपना फ़्रंट पैनल है, जिसमें ट्रिगर, माप, कर्सर और गणित है। एक वेवफ़ॉर्म जनरेटर भी है।"}]}, {"key": "tutParts", "name": "आपके अपने पुर्ज़े", "steps": [{"shot": "pt-more", "t": "हर पुर्ज़ा ढूँढें", "p": "डॉक के आखिर में “और…” पुर्ज़ों का ब्राउज़र खोलता है।"}, {"shot": "pt-browser", "t": "पुर्ज़ों का ब्राउज़र", "p": "हर बिल्ट-इन पुर्ज़ा और आपके अपने पुर्ज़े, गैलरी की तरह सहेजे और सिंक किए हुए। बदलने के लिए किसी बिल्ट-इन पुर्ज़े की कॉपी बनाएँ, या कोई .crctlbpart फ़ाइल इम्पोर्ट करें।"}, {"shot": "pt-editor", "t": "डेटाशीट से एक बनाएँ", "p": "“नया पुर्ज़ा” पुर्ज़ा एडिटर खोलता है, जो टाइप करते हुए पुर्ज़ा दिखाता है। “AI से बनाएँ…” उसे डेटाशीट से लिखता है, आपकी अपनी AI कुंजी से।"}]}, {"key": "tutSheets", "name": "हायरार्किकल शीट", "steps": [{"shot": "hs-add", "t": "शीट जोड़ें", "p": "डॉक का शीट बटन एक ब्लॉक रखता है जिसके अंदर उसका अपना सर्किट होता है। उसका पेपर चुनें: अंतहीन बोर्ड या कोई पेज साइज़।"}, {"shot": "hs-pin", "t": "पिन जोड़ें", "p": "पिन जोड़ने के लिए ब्लॉक के किनारे पर डबल-क्लिक करें और उसका नाम लिखें। पिन शीट को आसपास के सर्किट से जोड़ते हैं।"}, {"shot": "hs-open", "t": "अंदर जाएँ", "p": "ब्लॉक खोलने के लिए उस पर डबल-क्लिक करें: अंदर उसके पिन शीट पिन के रूप में हैं। Esc या ऊपर का तीर वापस ले जाता है।"}]}, {"key": "tutGroups", "name": "समूह और स्टिकर", "steps": [{"shot": "gr-group", "t": "पुर्ज़ों का समूह बनाएँ", "p": "चुनने के लिए पुर्ज़ों के चारों ओर फ़्रेम खींचें, फिर “समूह बनाएँ” (G) दबाएँ: वे एक साथ हिलते हैं।"}, {"shot": "gr-sticker", "t": "स्टिकर के रूप में सहेजें", "p": "बार में “स्टिकर के रूप में सहेजें” चुने हुए हिस्से को रख लेता है, ताकि आप उसे किसी भी सर्किट में रख सकें।"}, {"shot": "gr-place", "t": "स्टिकर रखें", "p": "डॉक का स्टिकर बटन आपके और बिल्ट-इन स्टिकर खोलता है। किसी एक पर टैप करें, फिर बोर्ड पर।"}]}, {"key": "tutNova", "name": "Nova", "steps": [{"shot": "nv-key", "t": "अपनी कुंजी जोड़ें", "p": "सेटिंग्स → AI में कोई प्रदाता चुनें और अपनी API कुंजी चिपकाएँ। यह आपके ब्राउज़र में ही रहती है।"}, {"shot": "nv-open", "t": "सर्किट के बारे में पूछें", "p": "मेनू → “Nova” (या Ctrl + B) बोर्ड के पास Nova खोलता है। पूछिए कि सर्किट कैसे काम करता है या क्यों नहीं करता: Nova लाइव मान देखती है और आपके लिए सर्किट बदल सकती है।"}, {"shot": "nv-ask", "t": "किसी पुर्ज़े के बारे में पूछें", "p": "पुर्ज़े चुनें और बार में चमक वाला बटन दबाएँ: Nova का जवाब सिर्फ़ उन्हीं के बारे में होगा।"}]}, {"key": "tutSave", "name": "सहेजना और शेयर करना", "steps": [{"shot": "sv-menu", "t": "सर्किट गैलरी में रखें", "p": "“गैलरी में सहेजें” आपके सर्किट फ़ोल्डरों में, प्रीव्यू के साथ रखता है, आपके चुने फ़ोल्डर में या ब्राउज़र में। क्लाउड सिंक उन्हें हर डिवाइस पर एक जैसा रखता है।"}, {"shot": "sv-export", "t": "एक्सपोर्ट करें", "p": "PNG, JPEG, WebP, BMP, SVG या PDF: पूरा सर्किट, एक पेज, व्यू या चुना हुआ हिस्सा। हर एक्सपोर्ट फिर से सर्किट के रूप में खुलता है।"}, {"shot": "sv-share", "t": "लिंक शेयर करें", "p": "“शेयर लिंक…” सर्किट को एक लिंक में डालकर उसे लाइव बनाता है: जो उसे खोलता है उसे एक कॉपी मिलती है, और जब तक वह आपके पास खुला है, वह आपके साथ बनाता है।"}]}, {"key": "tutLive", "name": "लाइव बोर्ड", "steps": [{"shot": "li-laser", "t": "लेज़र से इशारा करें", "p": "लेज़र पॉइंटर चमकती लकीर छोड़ता है। लाइव बोर्ड पर सब देखते हैं कि आप कहाँ इशारा कर रहे हैं, आपके अपने रंग में।"}, {"shot": "li-people", "t": "देखें कौन है", "p": "सर्किट लाइव होने पर, उसके नाम के पास का “लाइव” बैज सबको दिखाता है। उपनाम रखने के लिए अपने नाम पर टैप करें।"}]}, {"key": "tutLook", "name": "रूप और भाषा", "steps": [{"shot": "lk-theme", "t": "थीम और कैनवस", "p": "सेटिंग्स में लाइट या डार्क, बोर्ड का रंग और उसका पैटर्न चुनें: सादा, बिंदु या ग्रिड।"}, {"shot": "lk-symbols", "t": "US या IEC चिह्न", "p": "रेज़िस्टर ज़िगज़ैग या बॉक्स, लॉजिक गेट ANSI या IEC आकार में: बोर्ड पर, डॉक में और एक्सपोर्ट में।"}, {"shot": "lk-lang", "t": "भाषा", "p": "ऐप 14 भाषाएँ बोलता है और आपके डिवाइस के हिसाब से चलता है; सेटिंग्स में दूसरी भाषा भी चुन सकते हैं।"}]}]}</script>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="who">
+      <img src="../../img/icon.svg" alt="" width="24" height="24">
+      <span>Nemes Dániel © 2026-now</span>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="https://citromoseper.github.io/Circuit-Lab/">ऐप खोलें</a>
+      <a href="../../hi/features/">सुविधाएँ</a>
+      <a href="../../hi/tutorials/">ट्यूटोरियल</a>
+      <a href="../../hi/support/">सहयोग</a>
+      <a href="https://ko-fi.com/citromoseper">Ko-fi</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab">सोर्स कोड</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/LICENSE">लाइसेंस</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/THIRD-PARTY-NOTICES.md">तृतीय-पक्ष सूचनाएँ</a>
+      <a href="../../hi/privacy/">गोपनीयता</a>
+      <a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../js/site.js"></script>
+</body>
+</html>

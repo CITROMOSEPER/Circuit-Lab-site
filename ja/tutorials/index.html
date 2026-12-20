@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>使い方 – Circuit Lab</title>
+<meta name="description" content="タッチ、ペン、マウスで使える無料の回路シミュレーター。ブラウザでそのまま動きます。部品を置いて配線すれば、電圧と電流がボード上とオシロスコープでリアルタイムに見えます。 各ステップで、どこを押すかを示しています。読みながら試してみましょう。">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/Circuit-Lab-site/ja/tutorials/">
+<link rel="alternate" hreflang="ar" href="https://citromoseper.github.io/Circuit-Lab-site/ar/tutorials/">
+<link rel="alternate" hreflang="zh" href="https://citromoseper.github.io/Circuit-Lab-site/zh/tutorials/">
+<link rel="alternate" hreflang="en" href="https://citromoseper.github.io/Circuit-Lab-site/tutorials/">
+<link rel="alternate" hreflang="fr" href="https://citromoseper.github.io/Circuit-Lab-site/fr/tutorials/">
+<link rel="alternate" hreflang="de" href="https://citromoseper.github.io/Circuit-Lab-site/de/tutorials/">
+<link rel="alternate" hreflang="hi" href="https://citromoseper.github.io/Circuit-Lab-site/hi/tutorials/">
+<link rel="alternate" hreflang="hu" href="https://citromoseper.github.io/Circuit-Lab-site/hu/tutorials/">
+<link rel="alternate" hreflang="it" href="https://citromoseper.github.io/Circuit-Lab-site/it/tutorials/">
+<link rel="alternate" hreflang="ja" href="https://citromoseper.github.io/Circuit-Lab-site/ja/tutorials/">
+<link rel="alternate" hreflang="pt" href="https://citromoseper.github.io/Circuit-Lab-site/pt/tutorials/">
+<link rel="alternate" hreflang="ru" href="https://citromoseper.github.io/Circuit-Lab-site/ru/tutorials/">
+<link rel="alternate" hreflang="es" href="https://citromoseper.github.io/Circuit-Lab-site/es/tutorials/">
+<link rel="alternate" hreflang="tr" href="https://citromoseper.github.io/Circuit-Lab-site/tr/tutorials/">
+<link rel="alternate" hreflang="uk" href="https://citromoseper.github.io/Circuit-Lab-site/uk/tutorials/">
+<link rel="alternate" hreflang="x-default" href="https://citromoseper.github.io/Circuit-Lab-site/tutorials/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Lab">
+<meta property="og:title" content="使い方 – Circuit Lab">
+<meta property="og:description" content="タッチ、ペン、マウスで使える無料の回路シミュレーター。ブラウザでそのまま動きます。部品を置いて配線すれば、電圧と電流がボード上とオシロスコープでリアルタイムに見えます。 各ステップで、どこを押すかを示しています。読みながら試してみましょう。">
+<meta property="og:url" content="https://citromoseper.github.io/Circuit-Lab-site/ja/tutorials/">
+<meta property="og:image" content="https://citromoseper.github.io/Circuit-Lab-site/img/og.png">
+<meta property="og:locale" content="ja">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>
+  // The theme before the first paint, so nothing flashes.
+  (function () { try { var t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://citromoseper.github.io/Circuit-Lab-site/ja/"}, {"@type": "ListItem", "position": 2, "name": "使い方", "item": "https://citromoseper.github.io/Circuit-Lab-site/ja/tutorials/"}]}</script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../ja/">
+      <img src="../../img/icon.svg" alt="" width="34" height="34">
+      <span>Circuit Lab</span>
+    </a>
+    <div class="nav-links">
+      <a class="opt" href="../../ja/features/">機能</a>
+      <a class="opt" href="../../ja/tutorials/" aria-current="page">使い方</a>
+      <a class="opt" href="../../ja/support/">応援する</a>
+      <a class="opt" href="https://github.com/CITROMOSEPER/Circuit-Lab">GitHub</a>
+      <div class="tools">
+        <div class="lang">
+          <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="言語">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+            <span id="lang-name">日本語</span>
+          </button>
+          <ul id="lang-list" hidden><li><a href="../../ar/tutorials/" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="../../zh/tutorials/" hreflang="zh" lang="zh" data-lang="zh"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="../../tutorials/" hreflang="en" lang="en" data-lang="en"><span>English</span><small></small></a></li><li><a href="../../fr/tutorials/" hreflang="fr" lang="fr" data-lang="fr"><span>Français</span><small>French</small></a></li><li><a href="../../de/tutorials/" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><small>German</small></a></li><li><a href="../../hi/tutorials/" hreflang="hi" lang="hi" data-lang="hi"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="../../hu/tutorials/" hreflang="hu" lang="hu" data-lang="hu"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="../../it/tutorials/" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="../../ja/tutorials/" hreflang="ja" lang="ja" data-lang="ja" aria-current="true"><span>日本語</span><small>Japanese</small></a></li><li><a href="../../pt/tutorials/" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="../../ru/tutorials/" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="../../es/tutorials/" hreflang="es" lang="es" data-lang="es"><span>Español</span><small>Spanish</small></a></li><li><a href="../../tr/tutorials/" hreflang="tr" lang="tr" data-lang="tr"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="../../uk/tutorials/" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+        </div>
+        <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="ダークモード" title="ダークモード">
+          <span class="knob">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </button>
+      </div>
+      <a class="btn-pill" href="https://citromoseper.github.io/Circuit-Lab/">アプリを開く</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="block first" id="tutorials">
+    <div class="wrap">
+      <div class="tut-head">
+        <div class="section-head">
+          <h1 class="display">数分で使いこなせます</h1>
+          <p>各ステップで、どこを押すかを示しています。読みながら試してみましょう。</p>
+        </div>
+        <a href="https://github.com/CITROMOSEPER/Circuit-Lab#readme">詳しいガイド</a>
+      </div>
+      <div class="tabs" role="tablist" id="tut-tabs"><button role="tab" id="tab-0" aria-selected="true" tabindex="0">はじめに</button><button role="tab" id="tab-1" aria-selected="false" tabindex="-1">値と表示</button><button role="tab" id="tab-2" aria-selected="false" tabindex="-1">配線</button><button role="tab" id="tab-3" aria-selected="false" tabindex="-1">スコープと解析</button><button role="tab" id="tab-4" aria-selected="false" tabindex="-1">実験台の測定器</button><button role="tab" id="tab-5" aria-selected="false" tabindex="-1">自分の部品</button><button role="tab" id="tab-6" aria-selected="false" tabindex="-1">階層シート</button><button role="tab" id="tab-7" aria-selected="false" tabindex="-1">グループとステッカー</button><button role="tab" id="tab-8" aria-selected="false" tabindex="-1">Nova</button><button role="tab" id="tab-9" aria-selected="false" tabindex="-1">保存と共有</button><button role="tab" id="tab-10" aria-selected="false" tabindex="-1">ライブボード</button><button role="tab" id="tab-11" aria-selected="false" tabindex="-1">外観と言語</button></div>
+      <div class="tutorial" role="tabpanel" id="tut-panel" aria-labelledby="tab-0">
+        <figure class="shot">
+          <img id="tut-img" src="../../img/shots/start-examples-light.webp" alt="サンプルを開く" width="1536" height="960">
+          <button class="nav-btn prev" id="tut-prev" aria-label="前のステップ" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="nav-btn next" id="tut-next" aria-label="次のステップ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </figure>
+        <ol class="steps" id="tut-steps"><li><button aria-current="step"><span class="num">1</span><b>サンプルを開く</b><span class="t">メニュー →「サンプル…」に試せる回路があります。タップするとすぐに動き出します。</span></button></li><li><button><span class="num">2</span><b>部品を置く</b><span class="t">ドックには種類ごとにすべての部品があります。部品をタップしてからボードをタップして置くか、ボードにドラッグします。</span></button></li><li><button><span class="num">3</span><b>配線する</b><span class="t">端子から別の端子へドラッグします。または配線ツールで端子をクリックし、クリックで角を置き、接続点をクリックして終えます。</span></button></li><li><button><span class="num">4</span><b>動かす</b><span class="t">再生ボタンでシミュレーションを開始・一時停止します。隣にはステップ実行、リセット、速度があります。</span></button></li></ol>
+      </div>
+      <script type="application/json" id="tut-data">{"tutorials": [{"key": "tutStart", "name": "はじめに", "steps": [{"shot": "start-examples", "t": "サンプルを開く", "p": "メニュー →「サンプル…」に試せる回路があります。タップするとすぐに動き出します。"}, {"shot": "start-parts", "t": "部品を置く", "p": "ドックには種類ごとにすべての部品があります。部品をタップしてからボードをタップして置くか、ボードにドラッグします。"}, {"shot": "start-wire", "t": "配線する", "p": "端子から別の端子へドラッグします。または配線ツールで端子をクリックし、クリックで角を置き、接続点をクリックして終えます。"}, {"shot": "start-run", "t": "動かす", "p": "再生ボタンでシミュレーションを開始・一時停止します。隣にはステップ実行、リセット、速度があります。"}]}, {"key": "tutValues", "name": "値と表示", "steps": [{"shot": "val-edit", "t": "値を変える", "p": "部品を選ぶと、パラメーターパネルに編集できる値と、リアルタイムの電圧、電流、電力が表示されます。部品をダブルタップするとその場で編集できます。"}, {"shot": "val-bar", "t": "回転、反転、グループ化", "p": "選択すると上にバーが出ます。回転、反転、グループ化、コピー、複製、ステッカーとして保存、Nova に質問、削除。"}]}, {"key": "tutWiring", "name": "配線", "steps": [{"shot": "wi-corners", "t": "角を好きな場所に", "p": "配線ツールで端子をクリックし、クリックで角を置き、端子か配線をクリックして終えます。少し止まっていても角が置かれます。"}, {"shot": "wi-move", "t": "部品を動かすと配線もついてくる", "p": "部品をドラッグして動かすと、配線は伸びてつながったままです。"}]}, {"key": "tutScope", "name": "スコープと解析", "steps": [{"shot": "sc-open", "t": "オシロスコープを開く", "p": "上のスコープボタンで、ボードの下にオシロスコープが開きます。端をドラッグすると高くできます。"}, {"shot": "sc-probe", "t": "信号を表示する", "p": "部品を選び、パラメーターで「V をスコープへ」か「I をスコープへ」を押します。その電圧や電流に専用の波形が付きます。"}, {"shot": "sc-mode", "t": "解析を選ぶ", "p": "再生ボタンの横の矢印で解析を選びます：時間領域、DC 動作点、DC スイープ、またはボード線図用の AC スイープ。"}]}, {"key": "tutInstr", "name": "実験台の測定器", "steps": [{"shot": "in-dmm", "t": "マルチメーター", "p": "ドックの計測器からマルチメーターを置き、実験台と同じように配線します。ダブルタップでフロントパネルが開きます：電圧、電流、抵抗、周波数など。"}, {"shot": "in-scope", "t": "オシロスコープ", "p": "4 チャンネルのオシロスコープには専用のフロントパネルがあり、トリガー、測定、カーソル、演算が使えます。ファンクションジェネレーターもあります。"}]}, {"key": "tutParts", "name": "自分の部品", "steps": [{"shot": "pt-more", "t": "すべての部品を探す", "p": "ドックの最後にある「その他…」で部品ブラウザーが開きます。"}, {"shot": "pt-browser", "t": "部品ブラウザー", "p": "内蔵の部品すべてと自分の部品。ギャラリーと同じように保存・同期されます。内蔵の部品をコピーして変更したり、.crctlbpart ファイルを読み込んだりできます。"}, {"shot": "pt-editor", "t": "データシートから作る", "p": "「新しい部品」で部品エディターが開き、入力しながら部品が表示されます。「AI で作成…」はデータシートから部品を書きます。AI キーはあなた自身のもの。"}]}, {"key": "tutSheets", "name": "階層シート", "steps": [{"shot": "hs-add", "t": "シートを追加", "p": "ドックのシートボタンで、中に独自の回路を持つブロックを置けます。用紙を選びます：無限のボードかページサイズ。"}, {"shot": "hs-pin", "t": "ピンを追加", "p": "ブロックの縁をダブルクリックするとピンが追加されるので、名前を入力します。ピンがシートと周りの回路をつなぎます。"}, {"shot": "hs-open", "t": "中に入る", "p": "ブロックをダブルクリックすると開きます。中ではピンがシートピンになっています。Esc か上の矢印で戻ります。"}]}, {"key": "tutGroups", "name": "グループとステッカー", "steps": [{"shot": "gr-group", "t": "部品をグループ化", "p": "部品の周りを枠で囲んで選択し、「グループ化」（G）を押すと、まとめて動くようになります。"}, {"shot": "gr-sticker", "t": "ステッカーとして保存", "p": "バーの「ステッカーとして保存」で選択範囲を保存し、どの回路にも置けます。"}, {"shot": "gr-place", "t": "ステッカーを置く", "p": "ドックのステッカーボタンで、自分のステッカーと内蔵のステッカーが開きます。一つタップしてからボードをタップします。"}]}, {"key": "tutNova", "name": "Nova", "steps": [{"shot": "nv-key", "t": "自分のキーを追加", "p": "設定 → AI でプロバイダーを選び、API キーを貼り付けます。キーはブラウザーに保存されます。"}, {"shot": "nv-open", "t": "回路について質問する", "p": "メニュー →「Nova」（または Ctrl + B）でボードの横に Nova が開きます。回路がどう動くか、なぜ動かないかを聞いてみましょう。Nova はリアルタイムの値を見て、回路を変更することもできます。"}, {"shot": "nv-ask", "t": "部品について質問する", "p": "部品を選んでバーのきらめきボタンを押すと、Nova はその部品についてだけ答えます。"}]}, {"key": "tutSave", "name": "保存と共有", "steps": [{"shot": "sv-menu", "t": "回路をギャラリーに保存", "p": "「ギャラリーに保存」で回路をフォルダーに分けて、プレビュー付きで保存します。選んだフォルダーにもブラウザーにも置けます。クラウド同期ですべてのデバイスで同じに保てます。"}, {"shot": "sv-export", "t": "書き出す", "p": "PNG、JPEG、WebP、BMP、SVG、PDF：回路全体、ページ、表示範囲、選択範囲。どの書き出しも回路として開き直せます。"}, {"shot": "sv-share", "t": "リンクを共有", "p": "「共有リンク…」で回路をリンクに入れてライブにします。開いた人はコピーを受け取り、あなたが開いている間は一緒に組み立てられます。"}]}, {"key": "tutLive", "name": "ライブボード", "steps": [{"shot": "li-laser", "t": "レーザーで指す", "p": "レーザーポインターは光る軌跡を残します。ライブボードでは、あなたがどこを指しているか全員にあなたの色で見えます。"}, {"shot": "li-people", "t": "誰がいるか見る", "p": "回路がライブになると、名前の横の「ライブ」バッジに全員が表示されます。自分の名前をタップするとニックネームを設定できます。"}]}, {"key": "tutLook", "name": "外観と言語", "steps": [{"shot": "lk-theme", "t": "テーマとキャンバス", "p": "設定でライトかダーク、ボードの色、模様（無地、ドット、グリッド）を選べます。"}, {"shot": "lk-symbols", "t": "US 式か IEC 式の記号", "p": "抵抗はジグザグか四角、論理ゲートは ANSI か IEC の形。ボード、ドック、書き出しのすべてで使われます。"}, {"shot": "lk-lang", "t": "言語", "p": "アプリは 14 言語に対応し、デバイスの設定に従います。設定でほかの言語も選べます。"}]}]}</script>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="who">
+      <img src="../../img/icon.svg" alt="" width="24" height="24">
+      <span>Nemes Dániel © 2026-now</span>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="https://citromoseper.github.io/Circuit-Lab/">アプリを開く</a>
+      <a href="../../ja/features/">機能</a>
+      <a href="../../ja/tutorials/">使い方</a>
+      <a href="../../ja/support/">応援する</a>
+      <a href="https://ko-fi.com/citromoseper">Ko-fi</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab">ソースコード</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/LICENSE">ライセンス</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/THIRD-PARTY-NOTICES.md">サードパーティーの表記</a>
+      <a href="../../ja/privacy/">プライバシー</a>
+      <a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../js/site.js"></script>
+</body>
+</html>

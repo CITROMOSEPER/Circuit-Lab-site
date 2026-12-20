@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circuit Lab: tarayıcınızda ücretsiz devre simülatörü</title>
+<meta name="description" content="Bir devre çizin ve çalışmasını izleyin: canlı gerilimler ve akımlar, osiloskop, multimetre, Bode diyagramları ve devrenizi tanıyan bir yapay zekâ. Ücretsiz, tarayıcıda, her cihazda.">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/Circuit-Lab-site/tr/">
+<link rel="alternate" hreflang="ar" href="https://citromoseper.github.io/Circuit-Lab-site/ar/">
+<link rel="alternate" hreflang="zh" href="https://citromoseper.github.io/Circuit-Lab-site/zh/">
+<link rel="alternate" hreflang="en" href="https://citromoseper.github.io/Circuit-Lab-site/">
+<link rel="alternate" hreflang="fr" href="https://citromoseper.github.io/Circuit-Lab-site/fr/">
+<link rel="alternate" hreflang="de" href="https://citromoseper.github.io/Circuit-Lab-site/de/">
+<link rel="alternate" hreflang="hi" href="https://citromoseper.github.io/Circuit-Lab-site/hi/">
+<link rel="alternate" hreflang="hu" href="https://citromoseper.github.io/Circuit-Lab-site/hu/">
+<link rel="alternate" hreflang="it" href="https://citromoseper.github.io/Circuit-Lab-site/it/">
+<link rel="alternate" hreflang="ja" href="https://citromoseper.github.io/Circuit-Lab-site/ja/">
+<link rel="alternate" hreflang="pt" href="https://citromoseper.github.io/Circuit-Lab-site/pt/">
+<link rel="alternate" hreflang="ru" href="https://citromoseper.github.io/Circuit-Lab-site/ru/">
+<link rel="alternate" hreflang="es" href="https://citromoseper.github.io/Circuit-Lab-site/es/">
+<link rel="alternate" hreflang="tr" href="https://citromoseper.github.io/Circuit-Lab-site/tr/">
+<link rel="alternate" hreflang="uk" href="https://citromoseper.github.io/Circuit-Lab-site/uk/">
+<link rel="alternate" hreflang="x-default" href="https://citromoseper.github.io/Circuit-Lab-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Lab">
+<meta property="og:title" content="Circuit Lab: tarayıcınızda ücretsiz devre simülatörü">
+<meta property="og:description" content="Bir devre çizin ve çalışmasını izleyin: canlı gerilimler ve akımlar, osiloskop, multimetre, Bode diyagramları ve devrenizi tanıyan bir yapay zekâ. Ücretsiz, tarayıcıda, her cihazda.">
+<meta property="og:url" content="https://citromoseper.github.io/Circuit-Lab-site/tr/">
+<meta property="og:image" content="https://citromoseper.github.io/Circuit-Lab-site/img/og.png">
+<meta property="og:locale" content="tr">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script>
+  // The theme before the first paint, so nothing flashes.
+  (function () { try { var t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Circuit Lab", "url": "https://citromoseper.github.io/Circuit-Lab-site/tr/", "inLanguage": "tr"}, {"@type": "WebApplication", "name": "Circuit Lab", "url": "https://citromoseper.github.io/Circuit-Lab/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "A modern web browser", "description": "Bir devre çizin ve çalışmasını izleyin: canlı gerilimler ve akımlar, osiloskop, multimetre, Bode diyagramları ve devrenizi tanıyan bir yapay zekâ. Ücretsiz, tarayıcıda, her cihazda.", "image": "https://citromoseper.github.io/Circuit-Lab-site/img/og.png", "inLanguage": ["ar", "zh", "en", "fr", "de", "hi", "hu", "it", "ja", "pt", "ru", "es", "tr", "uk"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Nemes Dániel", "url": "https://github.com/CITROMOSEPER"}, "sameAs": ["https://github.com/CITROMOSEPER/Circuit-Lab"], "softwareHelp": "https://citromoseper.github.io/Circuit-Lab-site/tr/tutorials/"}]}</script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../tr/">
+      <img src="../img/icon.svg" alt="" width="34" height="34">
+      <span>Circuit Lab</span>
+    </a>
+    <div class="nav-links">
+      <a class="opt" href="../tr/features/">Özellikler</a>
+      <a class="opt" href="../tr/tutorials/">Eğitimler</a>
+      <a class="opt" href="../tr/support/">Destek ol</a>
+      <a class="opt" href="https://github.com/CITROMOSEPER/Circuit-Lab">GitHub</a>
+      <div class="tools">
+        <div class="lang">
+          <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Dil">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+            <span id="lang-name">Türkçe</span>
+          </button>
+          <ul id="lang-list" hidden><li><a href="../ar/" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="../" hreflang="en" lang="en" data-lang="en"><span>English</span><small></small></a></li><li><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr"><span>Français</span><small>French</small></a></li><li><a href="../de/" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><small>German</small></a></li><li><a href="../hi/" hreflang="hi" lang="hi" data-lang="hi"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="../hu/" hreflang="hu" lang="hu" data-lang="hu"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="../it/" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja"><span>日本語</span><small>Japanese</small></a></li><li><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="../es/" hreflang="es" lang="es" data-lang="es"><span>Español</span><small>Spanish</small></a></li><li><a href="../tr/" hreflang="tr" lang="tr" data-lang="tr" aria-current="true"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+        </div>
+        <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Karanlık mod" title="Karanlık mod">
+          <span class="knob">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </button>
+      </div>
+      <a class="btn-pill" href="https://citromoseper.github.io/Circuit-Lab/">Uygulamayı aç</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 class="display"><span>Bir devre kurun.</span> <mark>Çalışmasını izleyin.</mark></h1>
+        <p class="lead">Dokunma, kalem ve fare için, doğrudan tarayıcınızda çalışan ücretsiz bir devre simülatörü. Parçaları yerleştirin, bağlayın ve gerilimleri ve akımları canlı görün, tahtada ve osiloskopta.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://citromoseper.github.io/Circuit-Lab/"><span>Kurmaya başla</span> <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="../tr/tutorials/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4z"/><path d="M9 20h6M12 16v4"/><path d="M8 11l3 2 5-5" stroke="#ff3b30"/></svg>
+            <span>Turu izle</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-clip" data-shot="hero" src="../img/hero-light.webp" alt="Circuit Lab bir astabil multivibratörü çalıştırıyor: bir LED yanıyor, osiloskop iki transistörün sırayla anahtarlamasını gösteriyor." width="960" height="600" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Circuit Lab">
+    <div class="wrap">
+      <span>Bilgisayar, tablet ve telefon</span><span>14 dil</span><span>Çevrimdışı çalışır</span><span>Uygulama olarak kurulur</span><span>Açık kaynak</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">Gerçek elektronik, tam tahtada.</h2>
+        <p>Sakin, cam görünümlü bir arayüzün altında gerçek bir simülatör; öğrenmek ve fikir denemek için.</p>
+      </div>
+      <div class="cards"><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M4 24h8l3-7 5 14 5-14 5 14 3-7h11" stroke-width="3.5"/><circle cx="10" cy="24" r="4" fill="#ffcc00" stroke="#ff9500" stroke-width="2"/><path d="M4 34h40" stroke="#34c759" stroke-width="3" stroke-dasharray="2 6"/></svg><h3 class="display">Gerçek bir simülasyon</h3><p>Her zaman adımı SPICE’taki gibi çözülür; transistörler, diyotlar ve işlemsel yükselteçler laboratuvar masasındaki gibi davranır. Teller gerilimlerini renkle gösterir, akım hareket eden noktalar olarak akar.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ink" x="4" y="8" width="40" height="30" rx="5" stroke-width="3.5"/><path d="M9 28h6V16h8v12h8V16h8" stroke="#ff9500" stroke-width="3"/><path d="M9 22c4-8 8-8 12 0s8 8 12 0 6-6 6-6" stroke="#1a6bff" stroke-width="3"/><path class="ink" d="M16 44h16" stroke-width="3"/></svg><h3 class="display">Laboratuvar cihazları</h3><p>Bir multimetre, dört kanallı bir osiloskop ve bir dalga üreteci, her biri kendi ön paneliyle. Ya da yerleşik osiloskobu açıp herhangi bir parçanın gerilimini veya akımını üzerine koyun.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M8 6v34h34" stroke-width="3.5"/><path d="M10 16h14c6 0 8 4 18 18" stroke="#1a6bff" stroke-width="3.5"/><path d="M24 8v30" stroke="#ff9500" stroke-width="2.5" stroke-dasharray="3 4"/></svg><h3 class="display">Analizler</h3><p>Zamanda çalışmanın yanında: DC çalışma noktası, DC taraması ve devrenizin Bode diyagramını çizen AC taraması.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="ink" cx="26" cy="24" r="15" stroke-width="3.5"/><path class="ink" d="M4 24h16M20 14v20M20 19l11-8v-7M20 29l11 8v7" stroke-width="3.5"/><path d="M27 34l4 3-5 1" stroke="#ff3b30" stroke-width="3"/></svg><h3 class="display">İhtiyacınız olan her parça</h3><p>Dirençlerden transformatörlere, kaynaklar ve anahtarlar, diyotlar, transistörler, MOSFET’ler, işlemsel yükselteçler, mantık kapıları ve flip-floplar; ABD veya IEC sembolleriyle.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="12" width="22" height="28" rx="3" fill="#1a6bff" fill-opacity="0.15" stroke="#1a6bff" stroke-width="3.5"/><path class="ink" d="M4 18h6M4 26h6M4 34h6M32 18h6M32 34h6" stroke-width="3"/><path d="M38 3l2.2 5.3L45.5 10.5l-5.3 2.2L38 18l-2.2-5.3L30.5 10.5l5.3-2.2z" fill="#af52de" fill-opacity="0.22" stroke="#af52de" stroke-width="2.5"/></svg><h3 class="display">Kendi parçalarınız</h3><p>Herhangi bir entegreyi veya sensörü okunabilir tek bir dosyada tanımlayın, diğerleri gibi simüle edilsin. “Yapay zekâ ile yap…” dosyayı bir veri sayfasından yazar.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="16" width="24" height="24" rx="4" fill="#34c759" fill-opacity="0.18" stroke="#34c759" stroke-width="3.5"/><path class="ink" d="M28 24h4M28 32h4" stroke-width="3"/><rect class="ink" x="26" y="4" width="18" height="15" rx="3" stroke-width="3"/><path d="M22 18l6-6M28 18v-6h-6" stroke="#ff9500" stroke-width="3"/></svg><h3 class="display">Hiyerarşik sayfalar</h3><p>Devrenin bir kısmını pinleri olan bir bloğa, kendi sayfasına koyun. Sayfalar iç içe geçer ve simülasyon hepsinden geçer.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4Q28 19 44 24Q28 29 24 44Q20 29 4 24Q20 19 24 4Z" fill="#ff7f7f" fill-opacity="0.35" stroke="#ff7f7f" stroke-width="3.5"/><circle class="ink" cx="24" cy="24" r="3.5" stroke-width="3"/></svg><h3 class="display">Nova, devrenizi tanıyan yapay zekâ</h3><p>Bir parçayı ya da devrenin tamamını sorun. Nova canlı değerleri görür, açıklar, arızaları bulur ve sizin için kurar veya değiştirir; kendi yapay zekâ anahtarınızla.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M4 34h12l4-8 4 16 4-16 4 8h12" stroke-width="3.5"/><circle cx="14" cy="14" r="8" fill="#ff3b30" fill-opacity="0.2"/><circle cx="14" cy="14" r="3.5" fill="#ff3b30"/><circle cx="36" cy="12" r="8" fill="#34c759" fill-opacity="0.2"/><circle cx="36" cy="12" r="3.5" fill="#34c759"/></svg><h3 class="display">Birlikte kurun, canlı</h3><p>Bir bağlantı paylaşın; başkaları devreyi sizinle gerçek zamanlı düzenlesin, herkes kendi renginde bir lazer işaretçiyle. Telefon QR koduyla katılır.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ink" x="6" y="6" width="30" height="36" rx="4" stroke-width="3.5"/><path d="M12 30h6l2-5 3 10 3-10 2 5h4" stroke="#1a6bff" stroke-width="3"/><path d="M30 6v10h10" stroke="#ff9500" stroke-width="3"/><path d="M36 6l6 6" stroke="#ff9500" stroke-width="3"/></svg><h3 class="display">Yeniden açılan dışa aktarımlar</h3><p>PNG, SVG, PDF ve daha fazlası; simüle edildiği gibi ya da baskı için siyah beyaz. Her dışa aktarım devreyi içinde taşır, açılıp düzenlenmeye hazır.</p></article></div>
+      <a class="more" href="../tr/features/">Yapabildiği her şeyi gör <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">Birkaç dakikada öğrenin</h2>
+        <p>Her adım nereye dokunacağınızı gösterir. Okurken siz de deneyin.</p>
+      </div>
+      <div class="teasers"><a class="teaser" href="../tr/tutorials/#tutStart"><img data-shot="start-examples" src="../img/shots/start-examples-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Başlarken</span></a><a class="teaser" href="../tr/tutorials/#tutValues"><img data-shot="val-edit" src="../img/shots/val-edit-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Değerler ve okumalar</span></a><a class="teaser" href="../tr/tutorials/#tutWiring"><img data-shot="wi-corners" src="../img/shots/wi-corners-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Kablolama</span></a></div>
+      <a class="more" href="../tr/tutorials/">Eğitimleri aç <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="block last">
+    <div class="wrap"><div class="support">
+        <div class="text">
+          <p class="hand">teşekkürler!</p>
+          <h2 class="display">Circuit Lab ücretsizdir ve hep öyle kalacak.</h2>
+          <p class="lead">Budapeşte’de bir öğrenci tarafından boş zamanlarında geliştiriliyor. İşinize yarıyorsa küçük bir bahşiş yeni özelliklerin gelmesini sağlar.</p>
+        </div>
+        <div class="actions">
+          <a class="coffee" href="https://ko-fi.com/citromoseper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>
+            <span>Bana bir kahve ısmarla</span>
+          </a>
+          <a class="sponsor" href="https://github.com/sponsors/CITROMOSEPER">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            <span>GitHub’da sponsor ol</span>
+          </a>
+          <a class="star" href="https://github.com/CITROMOSEPER/Circuit-Lab">Ya da GitHub’da bir yıldız verin</a>
+        </div>
+      </div></div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="who">
+      <img src="../img/icon.svg" alt="" width="24" height="24">
+      <span>Nemes Dániel © 2026-now</span>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="https://citromoseper.github.io/Circuit-Lab/">Uygulamayı aç</a>
+      <a href="../tr/features/">Özellikler</a>
+      <a href="../tr/tutorials/">Eğitimler</a>
+      <a href="../tr/support/">Destek ol</a>
+      <a href="https://ko-fi.com/citromoseper">Ko-fi</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab">Kaynak kodu</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/LICENSE">Lisans</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/THIRD-PARTY-NOTICES.md">Üçüncü taraf bildirimleri</a>
+      <a href="../tr/privacy/">Gizlilik</a>
+      <a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>

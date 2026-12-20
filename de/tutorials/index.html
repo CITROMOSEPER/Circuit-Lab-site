@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anleitungen – Circuit Lab</title>
+<meta name="description" content="Ein kostenloser Schaltungssimulator für Touch, Stift und Maus, der direkt im Browser läuft. Bauteile ablegen, verdrahten und Spannungen und Ströme live sehen, auf der Tafel und auf dem Oszilloskop. Jeder Schritt zeigt, wo du tippen musst. Probier es gleich selbst aus.">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/Circuit-Lab-site/de/tutorials/">
+<link rel="alternate" hreflang="ar" href="https://citromoseper.github.io/Circuit-Lab-site/ar/tutorials/">
+<link rel="alternate" hreflang="zh" href="https://citromoseper.github.io/Circuit-Lab-site/zh/tutorials/">
+<link rel="alternate" hreflang="en" href="https://citromoseper.github.io/Circuit-Lab-site/tutorials/">
+<link rel="alternate" hreflang="fr" href="https://citromoseper.github.io/Circuit-Lab-site/fr/tutorials/">
+<link rel="alternate" hreflang="de" href="https://citromoseper.github.io/Circuit-Lab-site/de/tutorials/">
+<link rel="alternate" hreflang="hi" href="https://citromoseper.github.io/Circuit-Lab-site/hi/tutorials/">
+<link rel="alternate" hreflang="hu" href="https://citromoseper.github.io/Circuit-Lab-site/hu/tutorials/">
+<link rel="alternate" hreflang="it" href="https://citromoseper.github.io/Circuit-Lab-site/it/tutorials/">
+<link rel="alternate" hreflang="ja" href="https://citromoseper.github.io/Circuit-Lab-site/ja/tutorials/">
+<link rel="alternate" hreflang="pt" href="https://citromoseper.github.io/Circuit-Lab-site/pt/tutorials/">
+<link rel="alternate" hreflang="ru" href="https://citromoseper.github.io/Circuit-Lab-site/ru/tutorials/">
+<link rel="alternate" hreflang="es" href="https://citromoseper.github.io/Circuit-Lab-site/es/tutorials/">
+<link rel="alternate" hreflang="tr" href="https://citromoseper.github.io/Circuit-Lab-site/tr/tutorials/">
+<link rel="alternate" hreflang="uk" href="https://citromoseper.github.io/Circuit-Lab-site/uk/tutorials/">
+<link rel="alternate" hreflang="x-default" href="https://citromoseper.github.io/Circuit-Lab-site/tutorials/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Lab">
+<meta property="og:title" content="Anleitungen – Circuit Lab">
+<meta property="og:description" content="Ein kostenloser Schaltungssimulator für Touch, Stift und Maus, der direkt im Browser läuft. Bauteile ablegen, verdrahten und Spannungen und Ströme live sehen, auf der Tafel und auf dem Oszilloskop. Jeder Schritt zeigt, wo du tippen musst. Probier es gleich selbst aus.">
+<meta property="og:url" content="https://citromoseper.github.io/Circuit-Lab-site/de/tutorials/">
+<meta property="og:image" content="https://citromoseper.github.io/Circuit-Lab-site/img/og.png">
+<meta property="og:locale" content="de">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>
+  // The theme before the first paint, so nothing flashes.
+  (function () { try { var t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://citromoseper.github.io/Circuit-Lab-site/de/"}, {"@type": "ListItem", "position": 2, "name": "Anleitungen", "item": "https://citromoseper.github.io/Circuit-Lab-site/de/tutorials/"}]}</script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../de/">
+      <img src="../../img/icon.svg" alt="" width="34" height="34">
+      <span>Circuit Lab</span>
+    </a>
+    <div class="nav-links">
+      <a class="opt" href="../../de/features/">Funktionen</a>
+      <a class="opt" href="../../de/tutorials/" aria-current="page">Anleitungen</a>
+      <a class="opt" href="../../de/support/">Unterstützen</a>
+      <a class="opt" href="https://github.com/CITROMOSEPER/Circuit-Lab">GitHub</a>
+      <div class="tools">
+        <div class="lang">
+          <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Sprache">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+            <span id="lang-name">Deutsch</span>
+          </button>
+          <ul id="lang-list" hidden><li><a href="../../ar/tutorials/" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="../../zh/tutorials/" hreflang="zh" lang="zh" data-lang="zh"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="../../tutorials/" hreflang="en" lang="en" data-lang="en"><span>English</span><small></small></a></li><li><a href="../../fr/tutorials/" hreflang="fr" lang="fr" data-lang="fr"><span>Français</span><small>French</small></a></li><li><a href="../../de/tutorials/" hreflang="de" lang="de" data-lang="de" aria-current="true"><span>Deutsch</span><small>German</small></a></li><li><a href="../../hi/tutorials/" hreflang="hi" lang="hi" data-lang="hi"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="../../hu/tutorials/" hreflang="hu" lang="hu" data-lang="hu"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="../../it/tutorials/" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="../../ja/tutorials/" hreflang="ja" lang="ja" data-lang="ja"><span>日本語</span><small>Japanese</small></a></li><li><a href="../../pt/tutorials/" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="../../ru/tutorials/" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="../../es/tutorials/" hreflang="es" lang="es" data-lang="es"><span>Español</span><small>Spanish</small></a></li><li><a href="../../tr/tutorials/" hreflang="tr" lang="tr" data-lang="tr"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="../../uk/tutorials/" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+        </div>
+        <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Dunkelmodus" title="Dunkelmodus">
+          <span class="knob">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </button>
+      </div>
+      <a class="btn-pill" href="https://citromoseper.github.io/Circuit-Lab/">App öffnen</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="block first" id="tutorials">
+    <div class="wrap">
+      <div class="tut-head">
+        <div class="section-head">
+          <h1 class="display">In wenigen Minuten gelernt</h1>
+          <p>Jeder Schritt zeigt, wo du tippen musst. Probier es gleich selbst aus.</p>
+        </div>
+        <a href="https://github.com/CITROMOSEPER/Circuit-Lab#readme">Die vollständige Anleitung</a>
+      </div>
+      <div class="tabs" role="tablist" id="tut-tabs"><button role="tab" id="tab-0" aria-selected="true" tabindex="0">Erste Schritte</button><button role="tab" id="tab-1" aria-selected="false" tabindex="-1">Werte und Anzeigen</button><button role="tab" id="tab-2" aria-selected="false" tabindex="-1">Verdrahten</button><button role="tab" id="tab-3" aria-selected="false" tabindex="-1">Oszilloskop und Analysen</button><button role="tab" id="tab-4" aria-selected="false" tabindex="-1">Messgeräte</button><button role="tab" id="tab-5" aria-selected="false" tabindex="-1">Eigene Bauteile</button><button role="tab" id="tab-6" aria-selected="false" tabindex="-1">Hierarchische Blätter</button><button role="tab" id="tab-7" aria-selected="false" tabindex="-1">Gruppen und Sticker</button><button role="tab" id="tab-8" aria-selected="false" tabindex="-1">Nova</button><button role="tab" id="tab-9" aria-selected="false" tabindex="-1">Speichern und teilen</button><button role="tab" id="tab-10" aria-selected="false" tabindex="-1">Live-Tafeln</button><button role="tab" id="tab-11" aria-selected="false" tabindex="-1">Aussehen und Sprache</button></div>
+      <div class="tutorial" role="tabpanel" id="tut-panel" aria-labelledby="tab-0">
+        <figure class="shot">
+          <img id="tut-img" src="../../img/shots/start-examples-light.webp" alt="Ein Beispiel öffnen" width="1536" height="960">
+          <button class="nav-btn prev" id="tut-prev" aria-label="Vorheriger Schritt" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="nav-btn next" id="tut-next" aria-label="Nächster Schritt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </figure>
+        <ol class="steps" id="tut-steps"><li><button aria-current="step"><span class="num">1</span><b>Ein Beispiel öffnen</b><span class="t">Menü → „Beispiele…“ hat fertige Schaltungen zum Ausprobieren. Tippe auf eine, und sie läuft sofort.</span></button></li><li><button><span class="num">2</span><b>Bauteile ablegen</b><span class="t">Das Dock enthält alle Bauteile, nach Art sortiert. Tippe auf eins und dann auf die Tafel, um es abzulegen, oder zieh es auf die Tafel.</span></button></li><li><button><span class="num">3</span><b>Verdrahten</b><span class="t">Zieh von einem Anschluss zum anderen. Oder klicke mit dem Leitungswerkzeug auf einen Anschluss, setze mit Klicks die Ecken und klicke zum Abschluss auf eine Verbindung.</span></button></li><li><button><span class="num">4</span><b>Starten</b><span class="t">Die Wiedergabetaste startet und pausiert die Simulation. Daneben: Einzelschritt, Zurücksetzen und die Geschwindigkeit.</span></button></li></ol>
+      </div>
+      <script type="application/json" id="tut-data">{"tutorials": [{"key": "tutStart", "name": "Erste Schritte", "steps": [{"shot": "start-examples", "t": "Ein Beispiel öffnen", "p": "Menü → „Beispiele…“ hat fertige Schaltungen zum Ausprobieren. Tippe auf eine, und sie läuft sofort."}, {"shot": "start-parts", "t": "Bauteile ablegen", "p": "Das Dock enthält alle Bauteile, nach Art sortiert. Tippe auf eins und dann auf die Tafel, um es abzulegen, oder zieh es auf die Tafel."}, {"shot": "start-wire", "t": "Verdrahten", "p": "Zieh von einem Anschluss zum anderen. Oder klicke mit dem Leitungswerkzeug auf einen Anschluss, setze mit Klicks die Ecken und klicke zum Abschluss auf eine Verbindung."}, {"shot": "start-run", "t": "Starten", "p": "Die Wiedergabetaste startet und pausiert die Simulation. Daneben: Einzelschritt, Zurücksetzen und die Geschwindigkeit."}]}, {"key": "tutValues", "name": "Werte und Anzeigen", "steps": [{"shot": "val-edit", "t": "Einen Wert ändern", "p": "Wähle ein Bauteil aus, und das Feld Parameter zeigt seine Werte zum Bearbeiten, mit Spannung, Strom und Leistung live. Doppeltippen bearbeitet ein Bauteil direkt an Ort und Stelle."}, {"shot": "val-bar", "t": "Drehen, spiegeln, gruppieren", "p": "Beim Auswählen erscheint oben eine Leiste: drehen, spiegeln, gruppieren, kopieren, duplizieren, als Sticker speichern, Nova fragen oder löschen."}]}, {"key": "tutWiring", "name": "Verdrahten", "steps": [{"shot": "wi-corners", "t": "Ecken, wo du sie willst", "p": "Klicke mit dem Leitungswerkzeug auf einen Anschluss, setze mit Klicks jede Ecke und klicke zum Abschluss auf einen Anschluss oder eine Leitung. Kurz stillhalten setzt auch eine Ecke."}, {"shot": "wi-move", "t": "Bauteile verschieben, Leitungen folgen", "p": "Zieh ein Bauteil, um es zu verschieben: Seine Leitungen dehnen sich und bleiben verbunden."}]}, {"key": "tutScope", "name": "Oszilloskop und Analysen", "steps": [{"shot": "sc-open", "t": "Das Oszilloskop öffnen", "p": "Die Oszilloskop-Taste oben öffnet das Oszilloskop unter der Tafel. Zieh am Rand, um es höher zu machen."}, {"shot": "sc-probe", "t": "Ein Signal darauf legen", "p": "Wähle ein Bauteil aus und drücke „V aufs Oszi“ oder „I aufs Oszi“ in den Parametern: seine Spannung oder sein Strom bekommt eine eigene Kurve."}, {"shot": "sc-mode", "t": "Eine Analyse wählen", "p": "Der Pfeil neben der Wiedergabetaste wählt die Analyse: Zeitbereich, DC-Arbeitspunkt, DC-Sweep oder AC-Sweep für ein Bode-Diagramm."}]}, {"key": "tutInstr", "name": "Messgeräte", "steps": [{"shot": "in-dmm", "t": "Ein Multimeter", "p": "Leg ein Multimeter aus den Messgeräten im Dock ab und verdrahte es wie im Labor. Doppeltippen öffnet seine Frontplatte: Volt, Ampere, Ohm, Frequenz und mehr."}, {"shot": "in-scope", "t": "Ein Oszilloskop", "p": "Das Vierkanal-Oszilloskop hat eine eigene Frontplatte, mit Trigger, Messungen, Cursorn und Mathematik. Einen Funktionsgenerator gibt es auch."}]}, {"key": "tutParts", "name": "Eigene Bauteile", "steps": [{"shot": "pt-more", "t": "Alle Bauteile finden", "p": "„Mehr…“ am Ende des Docks öffnet den Bauteil-Browser."}, {"shot": "pt-browser", "t": "Der Bauteil-Browser", "p": "Alle eingebauten Bauteile und deine eigenen, gespeichert und synchronisiert wie die Galerie. Kopiere ein eingebautes Bauteil, um es zu ändern, oder importiere eine .crctlbpart-Datei."}, {"shot": "pt-editor", "t": "Eins aus einem Datenblatt machen", "p": "„Neues Bauteil“ öffnet den Bauteil-Editor, der das Bauteil schon beim Tippen zeigt. „Mit KI erstellen…“ schreibt es aus einem Datenblatt, mit deinem eigenen KI-Schlüssel."}]}, {"key": "tutSheets", "name": "Hierarchische Blätter", "steps": [{"shot": "hs-add", "t": "Ein Blatt hinzufügen", "p": "Die Blatt-Taste im Dock legt einen Block ab, in dem eine eigene Schaltung steckt. Wähle sein Papier: eine endlose Tafel oder ein Seitenformat."}, {"shot": "hs-pin", "t": "Pins hinzufügen", "p": "Doppelklick auf den Rand des Blocks fügt einen Pin hinzu; gib seinen Namen ein. Pins verbinden das Blatt mit der Schaltung drumherum."}, {"shot": "hs-open", "t": "Hineingehen", "p": "Doppelklick auf den Block öffnet ihn: Seine Pins sind drinnen als Blatt-Pins. Esc oder der Pfeil oben führt zurück."}]}, {"key": "tutGroups", "name": "Gruppen und Sticker", "steps": [{"shot": "gr-group", "t": "Bauteile gruppieren", "p": "Zieh einen Rahmen um Bauteile, um sie auszuwählen, und drücke „Gruppieren“ (G): Sie bewegen sich gemeinsam."}, {"shot": "gr-sticker", "t": "Als Sticker speichern", "p": "„Als Sticker speichern“ in der Leiste bewahrt die Auswahl auf, zum Ablegen in jeder Schaltung."}, {"shot": "gr-place", "t": "Einen Sticker ablegen", "p": "Die Sticker-Taste im Dock öffnet deine Sticker und die eingebauten. Tippe auf einen und dann auf die Tafel."}]}, {"key": "tutNova", "name": "Nova", "steps": [{"shot": "nv-key", "t": "Eigenen Schlüssel hinzufügen", "p": "Wähle unter Einstellungen → KI einen Anbieter und füge deinen API-Schlüssel ein. Er bleibt in deinem Browser."}, {"shot": "nv-open", "t": "Nach der Schaltung fragen", "p": "Menü → „Nova“ (oder Strg + B) öffnet Nova neben der Tafel. Frag, wie die Schaltung funktioniert oder warum nicht: Nova sieht die Live-Werte und kann die Schaltung für dich ändern."}, {"shot": "nv-ask", "t": "Nach einem Bauteil fragen", "p": "Wähle Bauteile aus und drücke den Funken in der Leiste: Novas Antwort bezieht sich nur auf diese."}]}, {"key": "tutSave", "name": "Speichern und teilen", "steps": [{"shot": "sv-menu", "t": "Schaltungen in der Galerie", "p": "„In Galerie speichern“ bewahrt deine Schaltungen in Ordnern auf, mit Vorschau, in einem Ordner deiner Wahl oder im Browser. Die Cloud-Synchronisierung hält sie auf allen Geräten gleich."}, {"shot": "sv-export", "t": "Exportieren", "p": "PNG, JPEG, WebP, BMP, SVG oder PDF: die ganze Schaltung, eine Seite, die Ansicht oder die Auswahl. Jeder Export öffnet sich wieder als Schaltung."}, {"shot": "sv-share", "t": "Einen Link teilen", "p": "„Link teilen…“ packt die Schaltung in einen Link und macht sie live: Wer ihn öffnet, bekommt eine Kopie und baut mit dir, solange sie bei dir offen ist."}]}, {"key": "tutLive", "name": "Live-Tafeln", "steps": [{"shot": "li-laser", "t": "Mit dem Laser zeigen", "p": "Der Laserpointer hinterlässt eine leuchtende Spur. Auf einer Live-Tafel sehen alle, wohin du zeigst, in deiner eigenen Farbe."}, {"shot": "li-people", "t": "Sehen, wer da ist", "p": "Ist eine Schaltung live, listet das „Live“-Abzeichen neben ihrem Namen alle auf. Tippe auf deinen Namen, um einen Spitznamen festzulegen."}]}, {"key": "tutLook", "name": "Aussehen und Sprache", "steps": [{"shot": "lk-theme", "t": "Design und Hintergrund", "p": "Die Einstellungen wählen hell oder dunkel, die Farbe der Tafel und ihr Muster: leer, Punkte oder Raster."}, {"shot": "lk-symbols", "t": "US- oder IEC-Symbole", "p": "Widerstände als Zickzack oder Kasten, Logikgatter in ANSI- oder IEC-Form: auf der Tafel, im Dock und in Exporten."}, {"shot": "lk-lang", "t": "Sprache", "p": "Die App spricht 14 Sprachen und folgt deinem Gerät; in den Einstellungen kannst du eine andere wählen."}]}]}</script>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="who">
+      <img src="../../img/icon.svg" alt="" width="24" height="24">
+      <span>Nemes Dániel © 2026-now</span>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="https://citromoseper.github.io/Circuit-Lab/">App öffnen</a>
+      <a href="../../de/features/">Funktionen</a>
+      <a href="../../de/tutorials/">Anleitungen</a>
+      <a href="../../de/support/">Unterstützen</a>
+      <a href="https://ko-fi.com/citromoseper">Ko-fi</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab">Quellcode</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/LICENSE">Lizenz</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/THIRD-PARTY-NOTICES.md">Hinweise zu Drittanbietern</a>
+      <a href="../../de/privacy/">Datenschutz</a>
+      <a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../js/site.js"></script>
+</body>
+</html>

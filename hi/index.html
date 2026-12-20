@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="hi" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circuit Lab: आपके ब्राउज़र में मुफ़्त सर्किट सिम्युलेटर</title>
+<meta name="description" content="सर्किट बनाइए और उसे चलते देखिए: लाइव वोल्टेज और करंट, ऑसिलोस्कोप, मल्टीमीटर, बोड प्लॉट और एक AI जो आपका सर्किट जानता है। मुफ़्त, ब्राउज़र में, किसी भी डिवाइस पर।">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/Circuit-Lab-site/hi/">
+<link rel="alternate" hreflang="ar" href="https://citromoseper.github.io/Circuit-Lab-site/ar/">
+<link rel="alternate" hreflang="zh" href="https://citromoseper.github.io/Circuit-Lab-site/zh/">
+<link rel="alternate" hreflang="en" href="https://citromoseper.github.io/Circuit-Lab-site/">
+<link rel="alternate" hreflang="fr" href="https://citromoseper.github.io/Circuit-Lab-site/fr/">
+<link rel="alternate" hreflang="de" href="https://citromoseper.github.io/Circuit-Lab-site/de/">
+<link rel="alternate" hreflang="hi" href="https://citromoseper.github.io/Circuit-Lab-site/hi/">
+<link rel="alternate" hreflang="hu" href="https://citromoseper.github.io/Circuit-Lab-site/hu/">
+<link rel="alternate" hreflang="it" href="https://citromoseper.github.io/Circuit-Lab-site/it/">
+<link rel="alternate" hreflang="ja" href="https://citromoseper.github.io/Circuit-Lab-site/ja/">
+<link rel="alternate" hreflang="pt" href="https://citromoseper.github.io/Circuit-Lab-site/pt/">
+<link rel="alternate" hreflang="ru" href="https://citromoseper.github.io/Circuit-Lab-site/ru/">
+<link rel="alternate" hreflang="es" href="https://citromoseper.github.io/Circuit-Lab-site/es/">
+<link rel="alternate" hreflang="tr" href="https://citromoseper.github.io/Circuit-Lab-site/tr/">
+<link rel="alternate" hreflang="uk" href="https://citromoseper.github.io/Circuit-Lab-site/uk/">
+<link rel="alternate" hreflang="x-default" href="https://citromoseper.github.io/Circuit-Lab-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Lab">
+<meta property="og:title" content="Circuit Lab: आपके ब्राउज़र में मुफ़्त सर्किट सिम्युलेटर">
+<meta property="og:description" content="सर्किट बनाइए और उसे चलते देखिए: लाइव वोल्टेज और करंट, ऑसिलोस्कोप, मल्टीमीटर, बोड प्लॉट और एक AI जो आपका सर्किट जानता है। मुफ़्त, ब्राउज़र में, किसी भी डिवाइस पर।">
+<meta property="og:url" content="https://citromoseper.github.io/Circuit-Lab-site/hi/">
+<meta property="og:image" content="https://citromoseper.github.io/Circuit-Lab-site/img/og.png">
+<meta property="og:locale" content="hi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script>
+  // The theme before the first paint, so nothing flashes.
+  (function () { try { var t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Circuit Lab", "url": "https://citromoseper.github.io/Circuit-Lab-site/hi/", "inLanguage": "hi"}, {"@type": "WebApplication", "name": "Circuit Lab", "url": "https://citromoseper.github.io/Circuit-Lab/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "A modern web browser", "description": "सर्किट बनाइए और उसे चलते देखिए: लाइव वोल्टेज और करंट, ऑसिलोस्कोप, मल्टीमीटर, बोड प्लॉट और एक AI जो आपका सर्किट जानता है। मुफ़्त, ब्राउज़र में, किसी भी डिवाइस पर।", "image": "https://citromoseper.github.io/Circuit-Lab-site/img/og.png", "inLanguage": ["ar", "zh", "en", "fr", "de", "hi", "hu", "it", "ja", "pt", "ru", "es", "tr", "uk"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Nemes Dániel", "url": "https://github.com/CITROMOSEPER"}, "sameAs": ["https://github.com/CITROMOSEPER/Circuit-Lab"], "softwareHelp": "https://citromoseper.github.io/Circuit-Lab-site/hi/tutorials/"}]}</script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">सामग्री पर जाएँ</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../hi/">
+      <img src="../img/icon.svg" alt="" width="34" height="34">
+      <span>Circuit Lab</span>
+    </a>
+    <div class="nav-links">
+      <a class="opt" href="../hi/features/">सुविधाएँ</a>
+      <a class="opt" href="../hi/tutorials/">ट्यूटोरियल</a>
+      <a class="opt" href="../hi/support/">सहयोग</a>
+      <a class="opt" href="https://github.com/CITROMOSEPER/Circuit-Lab">GitHub</a>
+      <div class="tools">
+        <div class="lang">
+          <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="भाषा">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+            <span id="lang-name">हिन्दी</span>
+          </button>
+          <ul id="lang-list" hidden><li><a href="../ar/" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="../" hreflang="en" lang="en" data-lang="en"><span>English</span><small></small></a></li><li><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr"><span>Français</span><small>French</small></a></li><li><a href="../de/" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><small>German</small></a></li><li><a href="../hi/" hreflang="hi" lang="hi" data-lang="hi" aria-current="true"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="../hu/" hreflang="hu" lang="hu" data-lang="hu"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="../it/" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja"><span>日本語</span><small>Japanese</small></a></li><li><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="../es/" hreflang="es" lang="es" data-lang="es"><span>Español</span><small>Spanish</small></a></li><li><a href="../tr/" hreflang="tr" lang="tr" data-lang="tr"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+        </div>
+        <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="डार्क मोड" title="डार्क मोड">
+          <span class="knob">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </button>
+      </div>
+      <a class="btn-pill" href="https://citromoseper.github.io/Circuit-Lab/">ऐप खोलें</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 class="display"><span>सर्किट बनाइए।</span> <mark>उसे चलते देखिए।</mark></h1>
+        <p class="lead">टच, पेन और माउस के लिए एक मुफ़्त सर्किट सिम्युलेटर, जो सीधे आपके ब्राउज़र में चलता है। पुर्ज़े रखिए, उन्हें जोड़िए, और बोर्ड व ऑसिलोस्कोप पर वोल्टेज और करंट लाइव देखिए।</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://citromoseper.github.io/Circuit-Lab/"><span>बनाना शुरू करें</span> <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="../hi/tutorials/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4z"/><path d="M9 20h6M12 16v4"/><path d="M8 11l3 2 5-5" stroke="#ff3b30"/></svg>
+            <span>टूर देखें</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-clip" data-shot="hero" src="../img/hero-light.webp" alt="Circuit Lab एक एस्टेबल मल्टीवाइब्रेटर चला रहा है: एक LED जल रही है, और ऑसिलोस्कोप दोनों ट्रांज़िस्टरों को बारी-बारी से स्विच होते दिखा रहा है।" width="960" height="600" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Circuit Lab">
+    <div class="wrap">
+      <span>कंप्यूटर, टैबलेट और फ़ोन</span><span>14 भाषाएँ</span><span>ऑफ़लाइन चलता है</span><span>ऐप की तरह इंस्टॉल होता है</span><span>ओपन सोर्स</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">असली इलेक्ट्रॉनिक्स, सीधे बोर्ड पर।</h2>
+        <p>एक शांत ग्लास इंटरफ़ेस के नीचे असली सिम्युलेटर, सीखने और आइडिया आज़माने के लिए।</p>
+      </div>
+      <div class="cards"><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M4 24h8l3-7 5 14 5-14 5 14 3-7h11" stroke-width="3.5"/><circle cx="10" cy="24" r="4" fill="#ffcc00" stroke="#ff9500" stroke-width="2"/><path d="M4 34h40" stroke="#34c759" stroke-width="3" stroke-dasharray="2 6"/></svg><h3 class="display">असली सिमुलेशन</h3><p>हर टाइम स्टेप SPICE की तरह हल होता है, इसलिए ट्रांज़िस्टर, डायोड और ऑप-एम्प वैसे ही चलते हैं जैसे लैब बेंच पर। तार रंग से अपना वोल्टेज दिखाते हैं और करंट चलते बिंदुओं की तरह बहता है।</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ink" x="4" y="8" width="40" height="30" rx="5" stroke-width="3.5"/><path d="M9 28h6V16h8v12h8V16h8" stroke="#ff9500" stroke-width="3"/><path d="M9 22c4-8 8-8 12 0s8 8 12 0 6-6 6-6" stroke="#1a6bff" stroke-width="3"/><path class="ink" d="M16 44h16" stroke-width="3"/></svg><h3 class="display">लैब के उपकरण</h3><p>मल्टीमीटर, चार चैनल वाला ऑसिलोस्कोप और वेवफ़ॉर्म जनरेटर, हर एक का अपना फ़्रंट पैनल। या बिल्ट-इन स्कोप खोलकर किसी भी पुर्ज़े का वोल्टेज या करंट उस पर डालें।</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M8 6v34h34" stroke-width="3.5"/><path d="M10 16h14c6 0 8 4 18 18" stroke="#1a6bff" stroke-width="3.5"/><path d="M24 8v30" stroke="#ff9500" stroke-width="2.5" stroke-dasharray="3 4"/></svg><h3 class="display">विश्लेषण</h3><p>समय में चलाने के अलावा: DC ऑपरेटिंग पॉइंट, DC स्वीप, और AC स्वीप जो आपके सर्किट का बोड प्लॉट बनाता है।</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="ink" cx="26" cy="24" r="15" stroke-width="3.5"/><path class="ink" d="M4 24h16M20 14v20M20 19l11-8v-7M20 29l11 8v7" stroke-width="3.5"/><path d="M27 34l4 3-5 1" stroke="#ff3b30" stroke-width="3"/></svg><h3 class="display">हर ज़रूरी पुर्ज़ा</h3><p>रेज़िस्टर से ट्रांसफ़ॉर्मर तक, स्रोत और स्विच, डायोड, ट्रांज़िस्टर, MOSFET, ऑप-एम्प, लॉजिक गेट और फ़्लिप-फ़्लॉप, US या IEC चिह्नों में।</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="12" width="22" height="28" rx="3" fill="#1a6bff" fill-opacity="0.15" stroke="#1a6bff" stroke-width="3.5"/><path class="ink" d="M4 18h6M4 26h6M4 34h6M32 18h6M32 34h6" stroke-width="3"/><path d="M38 3l2.2 5.3L45.5 10.5l-5.3 2.2L38 18l-2.2-5.3L30.5 10.5l5.3-2.2z" fill="#af52de" fill-opacity="0.22" stroke="#af52de" stroke-width="2.5"/></svg><h3 class="display">आपके अपने पुर्ज़े</h3><p>किसी भी IC या सेंसर को एक पढ़ने लायक फ़ाइल में लिखिए, और वह बाकी पुर्ज़ों की तरह सिम्युलेट होगा। “AI से बनाएँ…” डेटाशीट से फ़ाइल लिख देता है।</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="16" width="24" height="24" rx="4" fill="#34c759" fill-opacity="0.18" stroke="#34c759" stroke-width="3.5"/><path class="ink" d="M28 24h4M28 32h4" stroke-width="3"/><rect class="ink" x="26" y="4" width="18" height="15" rx="3" stroke-width="3"/><path d="M22 18l6-6M28 18v-6h-6" stroke="#ff9500" stroke-width="3"/></svg><h3 class="display">हायरार्किकल शीट</h3><p>सर्किट के एक हिस्से को पिन वाले ब्लॉक में, उसकी अपनी शीट पर रखिए। शीटें एक के अंदर एक रह सकती हैं, और सिमुलेशन सबमें से होकर चलता है।</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4Q28 19 44 24Q28 29 24 44Q20 29 4 24Q20 19 24 4Z" fill="#ff7f7f" fill-opacity="0.35" stroke="#ff7f7f" stroke-width="3.5"/><circle class="ink" cx="24" cy="24" r="3.5" stroke-width="3"/></svg><h3 class="display">Nova, वह AI जो आपका सर्किट जानती है</h3><p>किसी पुर्ज़े या पूरे सर्किट के बारे में पूछिए। Nova लाइव मान देखती है, समझाती है, गड़बड़ी ढूँढती है, और आपके लिए चीज़ें बनाती या बदलती है, आपकी अपनी AI कुंजी से।</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M4 34h12l4-8 4 16 4-16 4 8h12" stroke-width="3.5"/><circle cx="14" cy="14" r="8" fill="#ff3b30" fill-opacity="0.2"/><circle cx="14" cy="14" r="3.5" fill="#ff3b30"/><circle cx="36" cy="12" r="8" fill="#34c759" fill-opacity="0.2"/><circle cx="36" cy="12" r="3.5" fill="#34c759"/></svg><h3 class="display">साथ मिलकर, लाइव बनाइए</h3><p>एक लिंक शेयर कीजिए और दूसरे लोग रियल टाइम में आपके साथ सर्किट बदल सकते हैं, हर किसी का अपने रंग का लेज़र पॉइंटर। फ़ोन QR कोड से जुड़ जाता है।</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ink" x="6" y="6" width="30" height="36" rx="4" stroke-width="3.5"/><path d="M12 30h6l2-5 3 10 3-10 2 5h4" stroke="#1a6bff" stroke-width="3"/><path d="M30 6v10h10" stroke="#ff9500" stroke-width="3"/><path d="M36 6l6 6" stroke="#ff9500" stroke-width="3"/></svg><h3 class="display">दोबारा खुलने वाले एक्सपोर्ट</h3><p>PNG, SVG, PDF और भी, सिमुलेशन जैसे या प्रिंट के लिए ब्लैक एंड व्हाइट। हर एक्सपोर्ट में सर्किट खुद होता है, खोलने और बदलने के लिए तैयार।</p></article></div>
+      <a class="more" href="../hi/features/">देखें यह क्या-क्या कर सकता है <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">कुछ ही मिनटों में सीखें</h2>
+        <p>हर चरण दिखाता है कि कहाँ टैप करना है। साथ-साथ ख़ुद आज़माइए।</p>
+      </div>
+      <div class="teasers"><a class="teaser" href="../hi/tutorials/#tutStart"><img data-shot="start-examples" src="../img/shots/start-examples-light.webp" alt="" width="1536" height="960" loading="lazy"><span>शुरुआत</span></a><a class="teaser" href="../hi/tutorials/#tutValues"><img data-shot="val-edit" src="../img/shots/val-edit-light.webp" alt="" width="1536" height="960" loading="lazy"><span>मान और रीडिंग</span></a><a class="teaser" href="../hi/tutorials/#tutWiring"><img data-shot="wi-corners" src="../img/shots/wi-corners-light.webp" alt="" width="1536" height="960" loading="lazy"><span>वायरिंग</span></a></div>
+      <a class="more" href="../hi/tutorials/">ट्यूटोरियल खोलें <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="block last">
+    <div class="wrap"><div class="support">
+        <div class="text">
+          <p class="hand">धन्यवाद!</p>
+          <h2 class="display">Circuit Lab मुफ़्त है, और हमेशा रहेगा।</h2>
+          <p class="lead">इसे बुडापेस्ट का एक छात्र अपने ख़ाली समय में बनाता है। अगर यह आपके काम आता है, तो छोटी-सी टिप नई सुविधाएँ लाती रहती है।</p>
+        </div>
+        <div class="actions">
+          <a class="coffee" href="https://ko-fi.com/citromoseper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>
+            <span>मुझे एक कॉफ़ी पिलाएँ</span>
+          </a>
+          <a class="sponsor" href="https://github.com/sponsors/CITROMOSEPER">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            <span>GitHub पर स्पॉन्सर करें</span>
+          </a>
+          <a class="star" href="https://github.com/CITROMOSEPER/Circuit-Lab">या GitHub पर इसे एक स्टार दें</a>
+        </div>
+      </div></div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="who">
+      <img src="../img/icon.svg" alt="" width="24" height="24">
+      <span>Nemes Dániel © 2026-now</span>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="https://citromoseper.github.io/Circuit-Lab/">ऐप खोलें</a>
+      <a href="../hi/features/">सुविधाएँ</a>
+      <a href="../hi/tutorials/">ट्यूटोरियल</a>
+      <a href="../hi/support/">सहयोग</a>
+      <a href="https://ko-fi.com/citromoseper">Ko-fi</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab">सोर्स कोड</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/LICENSE">लाइसेंस</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/THIRD-PARTY-NOTICES.md">तृतीय-पक्ष सूचनाएँ</a>
+      <a href="../hi/privacy/">गोपनीयता</a>
+      <a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>教程 – Circuit Lab</title>
+<meta name="description" content="一个免费的电路模拟器，支持触控、手写笔和鼠标，直接在浏览器中运行。放下元件、连好导线，就能在白板和示波器上实时看到电压和电流。 每一步都标出了要点哪里。边看边试吧。">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/Circuit-Lab-site/zh/tutorials/">
+<link rel="alternate" hreflang="ar" href="https://citromoseper.github.io/Circuit-Lab-site/ar/tutorials/">
+<link rel="alternate" hreflang="zh" href="https://citromoseper.github.io/Circuit-Lab-site/zh/tutorials/">
+<link rel="alternate" hreflang="en" href="https://citromoseper.github.io/Circuit-Lab-site/tutorials/">
+<link rel="alternate" hreflang="fr" href="https://citromoseper.github.io/Circuit-Lab-site/fr/tutorials/">
+<link rel="alternate" hreflang="de" href="https://citromoseper.github.io/Circuit-Lab-site/de/tutorials/">
+<link rel="alternate" hreflang="hi" href="https://citromoseper.github.io/Circuit-Lab-site/hi/tutorials/">
+<link rel="alternate" hreflang="hu" href="https://citromoseper.github.io/Circuit-Lab-site/hu/tutorials/">
+<link rel="alternate" hreflang="it" href="https://citromoseper.github.io/Circuit-Lab-site/it/tutorials/">
+<link rel="alternate" hreflang="ja" href="https://citromoseper.github.io/Circuit-Lab-site/ja/tutorials/">
+<link rel="alternate" hreflang="pt" href="https://citromoseper.github.io/Circuit-Lab-site/pt/tutorials/">
+<link rel="alternate" hreflang="ru" href="https://citromoseper.github.io/Circuit-Lab-site/ru/tutorials/">
+<link rel="alternate" hreflang="es" href="https://citromoseper.github.io/Circuit-Lab-site/es/tutorials/">
+<link rel="alternate" hreflang="tr" href="https://citromoseper.github.io/Circuit-Lab-site/tr/tutorials/">
+<link rel="alternate" hreflang="uk" href="https://citromoseper.github.io/Circuit-Lab-site/uk/tutorials/">
+<link rel="alternate" hreflang="x-default" href="https://citromoseper.github.io/Circuit-Lab-site/tutorials/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Lab">
+<meta property="og:title" content="教程 – Circuit Lab">
+<meta property="og:description" content="一个免费的电路模拟器，支持触控、手写笔和鼠标，直接在浏览器中运行。放下元件、连好导线，就能在白板和示波器上实时看到电压和电流。 每一步都标出了要点哪里。边看边试吧。">
+<meta property="og:url" content="https://citromoseper.github.io/Circuit-Lab-site/zh/tutorials/">
+<meta property="og:image" content="https://citromoseper.github.io/Circuit-Lab-site/img/og.png">
+<meta property="og:locale" content="zh">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/icon-180.png">
+<link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>
+  // The theme before the first paint, so nothing flashes.
+  (function () { try { var t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://citromoseper.github.io/Circuit-Lab-site/zh/"}, {"@type": "ListItem", "position": 2, "name": "教程", "item": "https://citromoseper.github.io/Circuit-Lab-site/zh/tutorials/"}]}</script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">跳到内容</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../zh/">
+      <img src="../../img/icon.svg" alt="" width="34" height="34">
+      <span>Circuit Lab</span>
+    </a>
+    <div class="nav-links">
+      <a class="opt" href="../../zh/features/">功能</a>
+      <a class="opt" href="../../zh/tutorials/" aria-current="page">教程</a>
+      <a class="opt" href="../../zh/support/">支持</a>
+      <a class="opt" href="https://github.com/CITROMOSEPER/Circuit-Lab">GitHub</a>
+      <div class="tools">
+        <div class="lang">
+          <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="语言">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+            <span id="lang-name">中文（普通话）</span>
+          </button>
+          <ul id="lang-list" hidden><li><a href="../../ar/tutorials/" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="../../zh/tutorials/" hreflang="zh" lang="zh" data-lang="zh" aria-current="true"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="../../tutorials/" hreflang="en" lang="en" data-lang="en"><span>English</span><small></small></a></li><li><a href="../../fr/tutorials/" hreflang="fr" lang="fr" data-lang="fr"><span>Français</span><small>French</small></a></li><li><a href="../../de/tutorials/" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><small>German</small></a></li><li><a href="../../hi/tutorials/" hreflang="hi" lang="hi" data-lang="hi"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="../../hu/tutorials/" hreflang="hu" lang="hu" data-lang="hu"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="../../it/tutorials/" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="../../ja/tutorials/" hreflang="ja" lang="ja" data-lang="ja"><span>日本語</span><small>Japanese</small></a></li><li><a href="../../pt/tutorials/" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="../../ru/tutorials/" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="../../es/tutorials/" hreflang="es" lang="es" data-lang="es"><span>Español</span><small>Spanish</small></a></li><li><a href="../../tr/tutorials/" hreflang="tr" lang="tr" data-lang="tr"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="../../uk/tutorials/" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+        </div>
+        <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="深色模式" title="深色模式">
+          <span class="knob">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </button>
+      </div>
+      <a class="btn-pill" href="https://citromoseper.github.io/Circuit-Lab/">打开应用</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="block first" id="tutorials">
+    <div class="wrap">
+      <div class="tut-head">
+        <div class="section-head">
+          <h1 class="display">几分钟就能学会</h1>
+          <p>每一步都标出了要点哪里。边看边试吧。</p>
+        </div>
+        <a href="https://github.com/CITROMOSEPER/Circuit-Lab#readme">完整指南</a>
+      </div>
+      <div class="tabs" role="tablist" id="tut-tabs"><button role="tab" id="tab-0" aria-selected="true" tabindex="0">快速上手</button><button role="tab" id="tab-1" aria-selected="false" tabindex="-1">数值和读数</button><button role="tab" id="tab-2" aria-selected="false" tabindex="-1">连线</button><button role="tab" id="tab-3" aria-selected="false" tabindex="-1">示波器和分析</button><button role="tab" id="tab-4" aria-selected="false" tabindex="-1">实验台仪器</button><button role="tab" id="tab-5" aria-selected="false" tabindex="-1">你自己的元件</button><button role="tab" id="tab-6" aria-selected="false" tabindex="-1">层次化图纸</button><button role="tab" id="tab-7" aria-selected="false" tabindex="-1">编组和贴纸</button><button role="tab" id="tab-8" aria-selected="false" tabindex="-1">Nova</button><button role="tab" id="tab-9" aria-selected="false" tabindex="-1">保存和分享</button><button role="tab" id="tab-10" aria-selected="false" tabindex="-1">实时白板</button><button role="tab" id="tab-11" aria-selected="false" tabindex="-1">外观和语言</button></div>
+      <div class="tutorial" role="tabpanel" id="tut-panel" aria-labelledby="tab-0">
+        <figure class="shot">
+          <img id="tut-img" src="../../img/shots/start-examples-light.webp" alt="打开一个示例" width="1536" height="960">
+          <button class="nav-btn prev" id="tut-prev" aria-label="上一步" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="nav-btn next" id="tut-next" aria-label="下一步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </figure>
+        <ol class="steps" id="tut-steps"><li><button aria-current="step"><span class="num">1</span><b>打开一个示例</b><span class="t">菜单 →“示例…”里有现成的电路可以试。点一个，它就开始运行。</span></button></li><li><button><span class="num">2</span><b>放置元件</b><span class="t">程序坞里按类别放着所有元件。点一个，再点白板放下它，或者把它拖到白板上。</span></button></li><li><button><span class="num">3</span><b>连接导线</b><span class="t">从一个端子拖到另一个端子。或者用导线工具点击一个端子，点击放下拐角，再点击一个连接点结束。</span></button></li><li><button><span class="num">4</span><b>运行</b><span class="t">播放按钮开始和暂停模拟。旁边是单步、重置和速度。</span></button></li></ol>
+      </div>
+      <script type="application/json" id="tut-data">{"tutorials": [{"key": "tutStart", "name": "快速上手", "steps": [{"shot": "start-examples", "t": "打开一个示例", "p": "菜单 →“示例…”里有现成的电路可以试。点一个，它就开始运行。"}, {"shot": "start-parts", "t": "放置元件", "p": "程序坞里按类别放着所有元件。点一个，再点白板放下它，或者把它拖到白板上。"}, {"shot": "start-wire", "t": "连接导线", "p": "从一个端子拖到另一个端子。或者用导线工具点击一个端子，点击放下拐角，再点击一个连接点结束。"}, {"shot": "start-run", "t": "运行", "p": "播放按钮开始和暂停模拟。旁边是单步、重置和速度。"}]}, {"key": "tutValues", "name": "数值和读数", "steps": [{"shot": "val-edit", "t": "修改数值", "p": "选中一个元件，参数面板会显示它可编辑的数值，以及实时的电压、电流和功率。双击元件可以就地编辑。"}, {"shot": "val-bar", "t": "旋转、镜像、编组", "p": "选中后顶部会出现一个工具栏：旋转、镜像、编组、复制、创建副本、存为贴纸、问 Nova 或删除。"}]}, {"key": "tutWiring", "name": "连线", "steps": [{"shot": "wi-corners", "t": "拐角想放哪就放哪", "p": "用导线工具点击一个端子，点击放下每个拐角，再点击一个端子或导线结束。停住不动也会放下一个拐角。"}, {"shot": "wi-move", "t": "移动元件，导线跟着走", "p": "拖动元件来移动它：导线会拉伸并保持连接。"}]}, {"key": "tutScope", "name": "示波器和分析", "steps": [{"shot": "sc-open", "t": "打开示波器", "p": "顶部的示波器按钮会在白板下方打开示波器。拖动它的边缘可以把它拉高。"}, {"shot": "sc-probe", "t": "加上一个信号", "p": "选中一个元件，在参数中按“V 加到示波器”或“I 加到示波器”：它的电压或电流就有了自己的波形。"}, {"shot": "sc-mode", "t": "选择分析", "p": "播放按钮旁边的箭头用来选择分析：时域、直流工作点、直流扫描，或用于波特图的交流扫描。"}]}, {"key": "tutInstr", "name": "实验台仪器", "steps": [{"shot": "in-dmm", "t": "万用表", "p": "从程序坞的“仪器”中放下一个万用表，像在实验台上一样接好线。双击打开它的前面板：电压、电流、电阻、频率等等。"}, {"shot": "in-scope", "t": "示波器", "p": "四通道示波器有自己的前面板，带触发、测量、光标和数学运算。还有一个函数发生器。"}]}, {"key": "tutParts", "name": "你自己的元件", "steps": [{"shot": "pt-more", "t": "找到所有元件", "p": "程序坞末尾的“更多…”会打开元件浏览器。"}, {"shot": "pt-browser", "t": "元件浏览器", "p": "所有内置元件和你自己的元件，像图库一样保存和同步。复制一个内置元件来修改，或者导入一个 .crctlbpart 文件。"}, {"shot": "pt-editor", "t": "根据数据手册制作", "p": "“新建元件”会打开元件编辑器，边输入边显示元件。“用 AI 制作…”会根据数据手册写出它，使用你自己的 AI 密钥。"}]}, {"key": "tutSheets", "name": "层次化图纸", "steps": [{"shot": "hs-add", "t": "添加图纸", "p": "程序坞里的图纸按钮会放下一个模块，里面有它自己的电路。选择它的纸张：无限白板或某个页面尺寸。"}, {"shot": "hs-pin", "t": "添加引脚", "p": "双击模块边缘添加引脚，并输入名称。引脚把图纸和外面的电路连起来。"}, {"shot": "hs-open", "t": "进入内部", "p": "双击模块打开它：里面的引脚就是图纸引脚。按 Esc 或顶部的箭头返回上一层。"}]}, {"key": "tutGroups", "name": "编组和贴纸", "steps": [{"shot": "gr-group", "t": "编组元件", "p": "在元件周围拖出一个框来选中它们，然后按“组合”（G）：它们会一起移动。"}, {"shot": "gr-sticker", "t": "存为贴纸", "p": "工具栏里的“存为贴纸”会保存所选内容，可以放到任何电路中。"}, {"shot": "gr-place", "t": "放下贴纸", "p": "程序坞里的贴纸按钮会打开你的贴纸和内置贴纸。点一个，再点白板。"}]}, {"key": "tutNova", "name": "Nova", "steps": [{"shot": "nv-key", "t": "添加你自己的密钥", "p": "在 设置 → AI 中选择服务商并粘贴你的 API 密钥。它只保存在你的浏览器中。"}, {"shot": "nv-open", "t": "询问电路", "p": "菜单 →“Nova”（或 Ctrl + B）会在白板旁打开 Nova。问它电路如何工作或为什么不工作：Nova 能看到实时数值，还能替你修改电路。"}, {"shot": "nv-ask", "t": "询问某个元件", "p": "选中元件，按工具栏里的闪光图标：Nova 只针对这些元件回答。"}]}, {"key": "tutSave", "name": "保存和分享", "steps": [{"shot": "sv-menu", "t": "把电路放进图库", "p": "“保存到图库”把你的电路按文件夹保存，带预览，可以放在你选的文件夹或浏览器里。云同步让它们在每台设备上保持一致。"}, {"shot": "sv-export", "t": "导出", "p": "PNG、JPEG、WebP、BMP、SVG 或 PDF：整个电路、一页、当前视图或所选内容。每个导出文件都能再次作为电路打开。"}, {"shot": "sv-share", "t": "分享链接", "p": "“分享链接…”把电路放进一个链接并让它实时同步：打开链接的人会得到一份副本，在你打开期间和你一起搭建。"}]}, {"key": "tutLive", "name": "实时白板", "steps": [{"shot": "li-laser", "t": "用激光笔指示", "p": "激光笔会留下发光的轨迹。在实时白板上，每个人都能看到你指向哪里，用的是你自己的颜色。"}, {"shot": "li-people", "t": "看看谁在", "p": "电路实时共享后，名称旁的“实时”徽章会列出所有人。点自己的名字可以设置昵称。"}]}, {"key": "tutLook", "name": "外观和语言", "steps": [{"shot": "lk-theme", "t": "主题和画布", "p": "在设置中选择浅色或深色、白板的颜色和图案：空白、点或网格。"}, {"shot": "lk-symbols", "t": "美式或 IEC 符号", "p": "电阻用锯齿或方框，逻辑门用 ANSI 或 IEC 形状：白板上、程序坞里和导出文件中都一样。"}, {"shot": "lk-lang", "t": "语言", "p": "应用支持 14 种语言并跟随你的设备；也可以在设置中选择其他语言。"}]}]}</script>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="who">
+      <img src="../../img/icon.svg" alt="" width="24" height="24">
+      <span>Nemes Dániel © 2026-now</span>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="https://citromoseper.github.io/Circuit-Lab/">打开应用</a>
+      <a href="../../zh/features/">功能</a>
+      <a href="../../zh/tutorials/">教程</a>
+      <a href="../../zh/support/">支持</a>
+      <a href="https://ko-fi.com/citromoseper">Ko-fi</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab">源代码</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/LICENSE">许可证</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/THIRD-PARTY-NOTICES.md">第三方声明</a>
+      <a href="../../zh/privacy/">隐私</a>
+      <a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../js/site.js"></script>
+</body>
+</html>

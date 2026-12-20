@@ -1,0 +1,268 @@
+{
+ "langs": [
+  [
+   "ar",
+   "العربية",
+   "Arabic"
+  ],
+  [
+   "zh",
+   "中文（普通话）",
+   "Chinese (Mandarin)"
+  ],
+  [
+   "en",
+   "English",
+   "English"
+  ],
+  [
+   "fr",
+   "Français",
+   "French"
+  ],
+  [
+   "de",
+   "Deutsch",
+   "German"
+  ],
+  [
+   "hi",
+   "हिन्दी",
+   "Hindi"
+  ],
+  [
+   "hu",
+   "Magyar",
+   "Hungarian"
+  ],
+  [
+   "it",
+   "Italiano",
+   "Italian"
+  ],
+  [
+   "ja",
+   "日本語",
+   "Japanese"
+  ],
+  [
+   "pt",
+   "Português",
+   "Portuguese"
+  ],
+  [
+   "ru",
+   "Русский",
+   "Russian"
+  ],
+  [
+   "es",
+   "Español",
+   "Spanish"
+  ],
+  [
+   "tr",
+   "Türkçe",
+   "Turkish"
+  ],
+  [
+   "uk",
+   "Українська",
+   "Ukrainian"
+  ]
+ ],
+ "tutorials": [
+  {
+   "key": "tutStart",
+   "steps": [
+    [
+     "st1",
+     "start-examples"
+    ],
+    [
+     "st2",
+     "start-parts"
+    ],
+    [
+     "st3",
+     "start-wire"
+    ],
+    [
+     "st4",
+     "start-run"
+    ]
+   ]
+  },
+  {
+   "key": "tutValues",
+   "steps": [
+    [
+     "va1",
+     "val-edit"
+    ],
+    [
+     "va2",
+     "val-bar"
+    ]
+   ]
+  },
+  {
+   "key": "tutWiring",
+   "steps": [
+    [
+     "wi1",
+     "wi-corners"
+    ],
+    [
+     "wi2",
+     "wi-move"
+    ]
+   ]
+  },
+  {
+   "key": "tutScope",
+   "steps": [
+    [
+     "sc1",
+     "sc-open"
+    ],
+    [
+     "sc2",
+     "sc-probe"
+    ],
+    [
+     "sc3",
+     "sc-mode"
+    ]
+   ]
+  },
+  {
+   "key": "tutInstr",
+   "steps": [
+    [
+     "in1",
+     "in-dmm"
+    ],
+    [
+     "in2",
+     "in-scope"
+    ]
+   ]
+  },
+  {
+   "key": "tutParts",
+   "steps": [
+    [
+     "pa1",
+     "pt-more"
+    ],
+    [
+     "pa2",
+     "pt-browser"
+    ],
+    [
+     "pa3",
+     "pt-editor"
+    ]
+   ]
+  },
+  {
+   "key": "tutSheets",
+   "steps": [
+    [
+     "hs1",
+     "hs-add"
+    ],
+    [
+     "hs2",
+     "hs-pin"
+    ],
+    [
+     "hs3",
+     "hs-open"
+    ]
+   ]
+  },
+  {
+   "key": "tutGroups",
+   "steps": [
+    [
+     "gr1",
+     "gr-group"
+    ],
+    [
+     "gr2",
+     "gr-sticker"
+    ],
+    [
+     "gr3",
+     "gr-place"
+    ]
+   ]
+  },
+  {
+   "key": "tutNova",
+   "steps": [
+    [
+     "no1",
+     "nv-key"
+    ],
+    [
+     "no2",
+     "nv-open"
+    ],
+    [
+     "no3",
+     "nv-ask"
+    ]
+   ]
+  },
+  {
+   "key": "tutSave",
+   "steps": [
+    [
+     "sa1",
+     "sv-menu"
+    ],
+    [
+     "sa2",
+     "sv-export"
+    ],
+    [
+     "sa3",
+     "sv-share"
+    ]
+   ]
+  },
+  {
+   "key": "tutLive",
+   "steps": [
+    [
+     "li1",
+     "li-laser"
+    ],
+    [
+     "li2",
+     "li-people"
+    ]
+   ]
+  },
+  {
+   "key": "tutLook",
+   "steps": [
+    [
+     "lk1",
+     "lk-theme"
+    ],
+    [
+     "lk2",
+     "lk-symbols"
+    ],
+    [
+     "lk3",
+     "lk-lang"
+    ]
+   ]
+  }
+ ]
+}

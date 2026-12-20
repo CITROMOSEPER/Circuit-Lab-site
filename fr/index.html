@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circuit Lab : un simulateur de circuits gratuit dans votre navigateur</title>
+<meta name="description" content="Dessinez un circuit et regardez-le fonctionner : tensions et courants en direct, oscilloscope, multimètre, diagrammes de Bode et une IA qui connaît votre circuit. Gratuit, dans le navigateur, sur tout appareil.">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://citromoseper.github.io/Circuit-Lab-site/fr/">
+<link rel="alternate" hreflang="ar" href="https://citromoseper.github.io/Circuit-Lab-site/ar/">
+<link rel="alternate" hreflang="zh" href="https://citromoseper.github.io/Circuit-Lab-site/zh/">
+<link rel="alternate" hreflang="en" href="https://citromoseper.github.io/Circuit-Lab-site/">
+<link rel="alternate" hreflang="fr" href="https://citromoseper.github.io/Circuit-Lab-site/fr/">
+<link rel="alternate" hreflang="de" href="https://citromoseper.github.io/Circuit-Lab-site/de/">
+<link rel="alternate" hreflang="hi" href="https://citromoseper.github.io/Circuit-Lab-site/hi/">
+<link rel="alternate" hreflang="hu" href="https://citromoseper.github.io/Circuit-Lab-site/hu/">
+<link rel="alternate" hreflang="it" href="https://citromoseper.github.io/Circuit-Lab-site/it/">
+<link rel="alternate" hreflang="ja" href="https://citromoseper.github.io/Circuit-Lab-site/ja/">
+<link rel="alternate" hreflang="pt" href="https://citromoseper.github.io/Circuit-Lab-site/pt/">
+<link rel="alternate" hreflang="ru" href="https://citromoseper.github.io/Circuit-Lab-site/ru/">
+<link rel="alternate" hreflang="es" href="https://citromoseper.github.io/Circuit-Lab-site/es/">
+<link rel="alternate" hreflang="tr" href="https://citromoseper.github.io/Circuit-Lab-site/tr/">
+<link rel="alternate" hreflang="uk" href="https://citromoseper.github.io/Circuit-Lab-site/uk/">
+<link rel="alternate" hreflang="x-default" href="https://citromoseper.github.io/Circuit-Lab-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Circuit Lab">
+<meta property="og:title" content="Circuit Lab : un simulateur de circuits gratuit dans votre navigateur">
+<meta property="og:description" content="Dessinez un circuit et regardez-le fonctionner : tensions et courants en direct, oscilloscope, multimètre, diagrammes de Bode et une IA qui connaît votre circuit. Gratuit, dans le navigateur, sur tout appareil.">
+<meta property="og:url" content="https://citromoseper.github.io/Circuit-Lab-site/fr/">
+<meta property="og:image" content="https://citromoseper.github.io/Circuit-Lab-site/img/og.png">
+<meta property="og:locale" content="fr">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script>
+  // The theme before the first paint, so nothing flashes.
+  (function () { try { var t = localStorage.getItem('site.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Circuit Lab", "url": "https://citromoseper.github.io/Circuit-Lab-site/fr/", "inLanguage": "fr"}, {"@type": "WebApplication", "name": "Circuit Lab", "url": "https://citromoseper.github.io/Circuit-Lab/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "browserRequirements": "A modern web browser", "description": "Dessinez un circuit et regardez-le fonctionner : tensions et courants en direct, oscilloscope, multimètre, diagrammes de Bode et une IA qui connaît votre circuit. Gratuit, dans le navigateur, sur tout appareil.", "image": "https://citromoseper.github.io/Circuit-Lab-site/img/og.png", "inLanguage": ["ar", "zh", "en", "fr", "de", "hi", "hu", "it", "ja", "pt", "ru", "es", "tr", "uk"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Nemes Dániel", "url": "https://github.com/CITROMOSEPER"}, "sameAs": ["https://github.com/CITROMOSEPER/Circuit-Lab"], "softwareHelp": "https://citromoseper.github.io/Circuit-Lab-site/fr/tutorials/"}]}</script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../fr/">
+      <img src="../img/icon.svg" alt="" width="34" height="34">
+      <span>Circuit Lab</span>
+    </a>
+    <div class="nav-links">
+      <a class="opt" href="../fr/features/">Fonctions</a>
+      <a class="opt" href="../fr/tutorials/">Tutoriels</a>
+      <a class="opt" href="../fr/support/">Soutenir</a>
+      <a class="opt" href="https://github.com/CITROMOSEPER/Circuit-Lab">GitHub</a>
+      <div class="tools">
+        <div class="lang">
+          <button id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Langue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+            <span id="lang-name">Français</span>
+          </button>
+          <ul id="lang-list" hidden><li><a href="../ar/" hreflang="ar" lang="ar" data-lang="ar"><span>العربية</span><small>Arabic</small></a></li><li><a href="../zh/" hreflang="zh" lang="zh" data-lang="zh"><span>中文（普通话）</span><small>Chinese (Mandarin)</small></a></li><li><a href="../" hreflang="en" lang="en" data-lang="en"><span>English</span><small></small></a></li><li><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr" aria-current="true"><span>Français</span><small>French</small></a></li><li><a href="../de/" hreflang="de" lang="de" data-lang="de"><span>Deutsch</span><small>German</small></a></li><li><a href="../hi/" hreflang="hi" lang="hi" data-lang="hi"><span>हिन्दी</span><small>Hindi</small></a></li><li><a href="../hu/" hreflang="hu" lang="hu" data-lang="hu"><span>Magyar</span><small>Hungarian</small></a></li><li><a href="../it/" hreflang="it" lang="it" data-lang="it"><span>Italiano</span><small>Italian</small></a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja"><span>日本語</span><small>Japanese</small></a></li><li><a href="../pt/" hreflang="pt" lang="pt" data-lang="pt"><span>Português</span><small>Portuguese</small></a></li><li><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru"><span>Русский</span><small>Russian</small></a></li><li><a href="../es/" hreflang="es" lang="es" data-lang="es"><span>Español</span><small>Spanish</small></a></li><li><a href="../tr/" hreflang="tr" lang="tr" data-lang="tr"><span>Türkçe</span><small>Turkish</small></a></li><li><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk"><span>Українська</span><small>Ukrainian</small></a></li></ul>
+        </div>
+        <button class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Mode sombre" title="Mode sombre">
+          <span class="knob">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#ff9500" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="#ffe14d" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </button>
+      </div>
+      <a class="btn-pill" href="https://citromoseper.github.io/Circuit-Lab/">Ouvrir l’app</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 class="display"><span>Construisez un circuit.</span> <mark>Regardez-le fonctionner.</mark></h1>
+        <p class="lead">Un simulateur de circuits gratuit pour le toucher, le stylet et la souris, qui tourne directement dans votre navigateur. Posez des composants, câblez-les, et voyez les tensions et les courants en direct, sur le tableau et sur l’oscilloscope.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://citromoseper.github.io/Circuit-Lab/"><span>Commencer</span> <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="../fr/tutorials/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4z"/><path d="M9 20h6M12 16v4"/><path d="M8 11l3 2 5-5" stroke="#ff3b30"/></svg>
+            <span>Faire la visite</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-clip" data-shot="hero" src="../img/hero-light.webp" alt="Circuit Lab simule un multivibrateur astable : une LED est allumée, et l’oscilloscope montre les deux transistors qui commutent tour à tour." width="960" height="600" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Circuit Lab">
+    <div class="wrap">
+      <span>Ordinateurs, tablettes et téléphones</span><span>14 langues</span><span>Fonctionne hors ligne</span><span>S’installe comme une app</span><span>Open source</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">De la vraie électronique, sur le tableau.</h2>
+        <p>Un vrai simulateur sous une interface en verre apaisante, pour apprendre et pour essayer des idées.</p>
+      </div>
+      <div class="cards"><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M4 24h8l3-7 5 14 5-14 5 14 3-7h11" stroke-width="3.5"/><circle cx="10" cy="24" r="4" fill="#ffcc00" stroke="#ff9500" stroke-width="2"/><path d="M4 34h40" stroke="#34c759" stroke-width="3" stroke-dasharray="2 6"/></svg><h3 class="display">Une vraie simulation</h3><p>Chaque pas de temps est résolu comme dans SPICE : transistors, diodes et amplis op se comportent comme sur un banc. Les fils montrent leur tension en couleur, et le courant circule en points mobiles.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ink" x="4" y="8" width="40" height="30" rx="5" stroke-width="3.5"/><path d="M9 28h6V16h8v12h8V16h8" stroke="#ff9500" stroke-width="3"/><path d="M9 22c4-8 8-8 12 0s8 8 12 0 6-6 6-6" stroke="#1a6bff" stroke-width="3"/><path class="ink" d="M16 44h16" stroke-width="3"/></svg><h3 class="display">Des instruments de labo</h3><p>Un multimètre, un oscilloscope à quatre voies et un générateur de signaux, chacun avec sa propre face avant. Ou ouvrez l’oscilloscope intégré et affichez-y la tension ou le courant de n’importe quel composant.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M8 6v34h34" stroke-width="3.5"/><path d="M10 16h14c6 0 8 4 18 18" stroke="#1a6bff" stroke-width="3.5"/><path d="M24 8v30" stroke="#ff9500" stroke-width="2.5" stroke-dasharray="3 4"/></svg><h3 class="display">Analyses</h3><p>En plus de la simulation dans le temps : le point de fonctionnement DC, un balayage DC, et un balayage AC qui trace le diagramme de Bode de votre circuit.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="ink" cx="26" cy="24" r="15" stroke-width="3.5"/><path class="ink" d="M4 24h16M20 14v20M20 19l11-8v-7M20 29l11 8v7" stroke-width="3.5"/><path d="M27 34l4 3-5 1" stroke="#ff3b30" stroke-width="3"/></svg><h3 class="display">Tous les composants qu’il faut</h3><p>Des résistances aux transformateurs, sources et interrupteurs, diodes, transistors, MOSFET, amplis op, portes logiques et bascules, en symboles US ou CEI.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="12" width="22" height="28" rx="3" fill="#1a6bff" fill-opacity="0.15" stroke="#1a6bff" stroke-width="3.5"/><path class="ink" d="M4 18h6M4 26h6M4 34h6M32 18h6M32 34h6" stroke-width="3"/><path d="M38 3l2.2 5.3L45.5 10.5l-5.3 2.2L38 18l-2.2-5.3L30.5 10.5l5.3-2.2z" fill="#af52de" fill-opacity="0.22" stroke="#af52de" stroke-width="2.5"/></svg><h3 class="display">Vos propres composants</h3><p>Décrivez n’importe quel CI ou capteur dans un fichier lisible, et il est simulé comme les autres. « Créer avec l’IA… » écrit le fichier à partir d’une fiche technique.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="16" width="24" height="24" rx="4" fill="#34c759" fill-opacity="0.18" stroke="#34c759" stroke-width="3.5"/><path class="ink" d="M28 24h4M28 32h4" stroke-width="3"/><rect class="ink" x="26" y="4" width="18" height="15" rx="3" stroke-width="3"/><path d="M22 18l6-6M28 18v-6h-6" stroke="#ff9500" stroke-width="3"/></svg><h3 class="display">Feuilles hiérarchiques</h3><p>Mettez une partie d’un circuit dans un bloc avec des broches, sur une feuille à part. Les feuilles s’imbriquent, et la simulation les traverse toutes.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4Q28 19 44 24Q28 29 24 44Q20 29 4 24Q20 19 24 4Z" fill="#ff7f7f" fill-opacity="0.35" stroke="#ff7f7f" stroke-width="3.5"/><circle class="ink" cx="24" cy="24" r="3.5" stroke-width="3"/></svg><h3 class="display">Nova, l’IA qui connaît votre circuit</h3><p>Posez une question sur un composant ou sur tout le circuit. Nova voit les valeurs en direct, explique, trouve les pannes, et construit ou modifie pour vous, avec votre propre clé d’IA.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ink" d="M4 34h12l4-8 4 16 4-16 4 8h12" stroke-width="3.5"/><circle cx="14" cy="14" r="8" fill="#ff3b30" fill-opacity="0.2"/><circle cx="14" cy="14" r="3.5" fill="#ff3b30"/><circle cx="36" cy="12" r="8" fill="#34c759" fill-opacity="0.2"/><circle cx="36" cy="12" r="3.5" fill="#34c759"/></svg><h3 class="display">Construire ensemble, en direct</h3><p>Partagez un lien et d’autres modifient le circuit avec vous en temps réel, chacun avec un pointeur laser de sa couleur. Un téléphone rejoint avec un code QR.</p></article><article class="card"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="ink" x="6" y="6" width="30" height="36" rx="4" stroke-width="3.5"/><path d="M12 30h6l2-5 3 10 3-10 2 5h4" stroke="#1a6bff" stroke-width="3"/><path d="M30 6v10h10" stroke="#ff9500" stroke-width="3"/><path d="M36 6l6 6" stroke="#ff9500" stroke-width="3"/></svg><h3 class="display">Des exports qui se rouvrent</h3><p>PNG, SVG, PDF et plus, tels que simulés ou en noir et blanc pour l’impression. Chaque export contient le circuit, prêt à être ouvert et modifié.</p></article></div>
+      <a class="more" href="../fr/features/">Voir tout ce qu’il sait faire <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">Pris en main en quelques minutes</h2>
+        <p>Chaque étape montre où toucher. Essayez en même temps.</p>
+      </div>
+      <div class="teasers"><a class="teaser" href="../fr/tutorials/#tutStart"><img data-shot="start-examples" src="../img/shots/start-examples-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Premiers pas</span></a><a class="teaser" href="../fr/tutorials/#tutValues"><img data-shot="val-edit" src="../img/shots/val-edit-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Valeurs et mesures</span></a><a class="teaser" href="../fr/tutorials/#tutWiring"><img data-shot="wi-corners" src="../img/shots/wi-corners-light.webp" alt="" width="1536" height="960" loading="lazy"><span>Câblage</span></a></div>
+      <a class="more" href="../fr/tutorials/">Ouvrir les tutoriels <svg class="fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="block last">
+    <div class="wrap"><div class="support">
+        <div class="text">
+          <p class="hand">merci !</p>
+          <h2 class="display">Circuit Lab est gratuit, et le restera.</h2>
+          <p class="lead">Il est créé par un étudiant à Budapest sur son temps libre. S’il vous est utile, un petit pourboire fait avancer les nouveautés.</p>
+        </div>
+        <div class="actions">
+          <a class="coffee" href="https://ko-fi.com/citromoseper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>
+            <span>Offrez-moi un café</span>
+          </a>
+          <a class="sponsor" href="https://github.com/sponsors/CITROMOSEPER">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            <span>Sponsoriser sur GitHub</span>
+          </a>
+          <a class="star" href="https://github.com/CITROMOSEPER/Circuit-Lab">Ou donnez-lui une étoile sur GitHub</a>
+        </div>
+      </div></div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="who">
+      <img src="../img/icon.svg" alt="" width="24" height="24">
+      <span>Nemes Dániel © 2026-now</span>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="https://citromoseper.github.io/Circuit-Lab/">Ouvrir l’app</a>
+      <a href="../fr/features/">Fonctions</a>
+      <a href="../fr/tutorials/">Tutoriels</a>
+      <a href="../fr/support/">Soutenir</a>
+      <a href="https://ko-fi.com/citromoseper">Ko-fi</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab">Code source</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/LICENSE">Licence</a>
+      <a href="https://github.com/CITROMOSEPER/Circuit-Lab/blob/main/THIRD-PARTY-NOTICES.md">Mentions de tiers</a>
+      <a href="../fr/privacy/">Confidentialité</a>
+      <a href="https://citromoseper.github.io/Whiteboard-site/">Whiteboard</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
