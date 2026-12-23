@@ -3,7 +3,10 @@ as it happens. A visible cursor shows where each tap and drag goes (see clips.js
 versions, as animated WebP (plays like a GIF everywhere, far smaller and sharper).
 
   pip install playwright pillow
-  python tools/clips.py [APP_URL] [clip names...]      (default: the published app, every clip)
+  python tools/clips.py [APP_URL or folder] [clip names...]      (default: the published app, every clip)
+
+With a folder (the app's own, "../Circuit Lab app"), its files are recorded at the published address: a version not
+published yet, with the real links and QR codes. Several of these can run at once, each with its own clip names.
 
 Writes img/shots/<clip>-<light|dark>.webp for the tutorial steps (in place of the stills that
 tools/shots.py makes) and img/hero-<light|dark>.webp for the home page. Uses the Chrome (or Edge)
@@ -15,9 +18,12 @@ import os
 import io
 import json
 import math
+import mimetypes
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -26,7 +32,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].startswith('http') else 'https://citromoseper.github.io/Circuit-Lab/'
-ONLY = set(a for a in sys.argv[1:] if not a.startswith('http'))
+LOCAL = next((Path(a) for a in sys.argv[1:] if not a.startswith('http') and (Path(a) / 'index.html').is_file()), None)   # the app's folder
+ONLY = set(a for a in sys.argv[1:] if not a.startswith('http') and not (LOCAL and Path(a) == LOCAL))
 THEMES = [t for t in ('light', 'dark') if t in ONLY] or ['light', 'dark']   # "light" or "dark" among the names: only that one
 ONLY -= {'light', 'dark'}
 OUT = ROOT / 'img' / 'shots'
@@ -189,26 +196,37 @@ def wobbly_poly(corners, close=True, wob=4.0):
 from clip_scenes import CLIPS
 
 
-def frames_to_webp(frames, path, tail_ms):
-    """Screencast frames (timestamp, jpeg) -> an animated WebP at FPS, the last frame held a little."""
+def from_folder(route):
+    """Answer a request to the published app with the file in the app's folder."""
+    path = unquote(urlsplit(route.request.url).path)[len(urlsplit(APP).path):] or 'index.html'
+    f = (LOCAL / path).resolve()
+    if not f.is_file() or LOCAL.resolve() not in f.parents:
+        route.fulfill(status=404, body='')
+        return
+    kind = {'.js': 'text/javascript', '.wasm': 'application/wasm', '.webmanifest': 'application/manifest+json'}.get(f.suffix) or mimetypes.guess_type(f.name)[0] or 'application/octet-stream'
+    route.fulfill(body=f.read_bytes(), content_type='application/octet-stream' if f.suffix == '.gz' else kind)
+
+
+def frames_to_webp(frames, path, tail_ms, quality=QUALITY, fps=FPS):
+    """Screencast frames (timestamp, jpeg) -> an animated WebP at fps, the last frame held a little."""
     t0, t1 = frames[0][0], frames[-1][0]
     picks, j = [], 0
-    for k in range(int((t1 - t0) * FPS) + 1):
-        t = t0 + k / FPS
+    for k in range(int((t1 - t0) * fps) + 1):
+        t = t0 + k / fps
         while j + 1 < len(frames) and frames[j + 1][0] <= t:
             j += 1
         picks.append(j)
     imgs, durs, last = [], [], None
     for j in picks:                          # identical frames in a row become one longer frame
         if j == last:
-            durs[-1] += 1000 // FPS
+            durs[-1] += 1000 // fps
             continue
         im = Image.open(io.BytesIO(base64.b64decode(frames[j][1]))).convert('RGB')
         if im.width != OUT_W:
             im = im.resize((OUT_W, round(im.height * OUT_W / im.width)), Image.LANCZOS)
-        imgs.append(im); durs.append(1000 // FPS); last = j
+        imgs.append(im); durs.append(1000 // fps); last = j
     durs[-1] += tail_ms
-    imgs[0].save(path, 'WEBP', save_all=True, append_images=imgs[1:], duration=durs, loop=0, quality=QUALITY, method=4)
+    imgs[0].save(path, 'WEBP', save_all=True, append_images=imgs[1:], duration=durs, loop=0, quality=quality, method=4)
     return len(imgs), path.stat().st_size
 
 
@@ -221,7 +239,15 @@ def strip(webp, dest, n=8):
     dest.parent.mkdir(parents=True, exist_ok=True); out.save(dest)
 
 
+def finish(frames, out, name, theme, quality, fps):
+    n, size = frames_to_webp(frames, out, 300 if name == 'hero' else 900, quality, fps)
+    if os.environ.get('SHEET'):
+        strip(out, Path(os.environ['SHEET']) / f'{name}-{theme}.png')
+    print(f'made {name} {theme}: {n} frames, {size // 1024} KB', flush=True)
+
+
 def main():
+    pool = ProcessPoolExecutor(int(os.environ.get('ENCODERS', 3)))
     OUT.mkdir(parents=True, exist_ok=True)
     helpers = (ROOT / 'tools' / 'shots.js').read_text(encoding='utf-8') + '\n' + (ROOT / 'tools' / 'clips.js').read_text(encoding='utf-8')
     with sync_playwright() as p:
@@ -239,6 +265,8 @@ def main():
                 ctx = browser.new_context(viewport={'width': W, 'height': H}, device_scale_factor=1, color_scheme=theme, service_workers='block')
                 settings = {'theme': theme, 'lang': 'en', 'gridStyle': 'dots', 'canvas': 'theme', 'scope': False}
                 ctx.add_init_script(f"try {{ localStorage.setItem('circuitlab.settings', {json.dumps(json.dumps(settings))}); }} catch (e) {{}}")
+                if LOCAL:
+                    ctx.route(APP + '**', from_folder)
                 page = ctx.new_page()
                 for attempt in range(3):                # (a local server sometimes stalls a load: try again)
                     try:
@@ -257,12 +285,16 @@ def main():
                         page.wait_for_timeout(500)
                 except Exception as e:
                     print('SETUP FAILED', name, theme, str(e).splitlines()[0]); ctx.close(); continue
+                c.x, c.y = act.start or (c.x, c.y)
                 page.mouse.move(c.x, c.y)
                 frames, cdp = [], ctx.new_cdp_session(page)
 
                 def on_frame(f, cdp=cdp, frames=frames):
                     frames.append((f['metadata']['timestamp'], f['data']))
-                    cdp.send('Page.screencastFrameAck', {'sessionId': f['sessionId']})
+                    try:
+                        cdp.send('Page.screencastFrameAck', {'sessionId': f['sessionId']})
+                    except Exception:
+                        pass                            # (the page closed with a frame on its way)
                 cdp.on('Page.screencastFrame', on_frame)
                 cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 92, 'everyNthFrame': 1})
                 page.wait_for_timeout(200)
@@ -273,12 +305,10 @@ def main():
                 page.wait_for_timeout(150)
                 cdp.send('Page.stopScreencast')
                 out = (ROOT / 'img' / f'hero-{theme}.webp') if name == 'hero' else OUT / f'{name}-{theme}.webp'
-                n, size = frames_to_webp(frames, out, 900)
-                if os.environ.get('SHEET'):
-                    strip(out, Path(os.environ['SHEET']) / f'{name}-{theme}.png')
-                print(f'made {name} {theme}: {n} frames, {size // 1024} KB')
                 ctx.close()
+                pool.submit(finish, list(frames), out, name, theme, act.quality or QUALITY, act.fps or FPS)       # (written by another process, while the next clip is recorded)
         browser.close()
+    pool.shutdown()
 
 
 if __name__ == '__main__':

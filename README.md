@@ -4,7 +4,7 @@ The landing page for [Circuit Lab](https://github.com/CITROMOSEPER/Circuit-Lab),
 
 It looks and works like the [Whiteboard site](https://citromoseper.github.io/Whiteboard-site/): the same generator, styles, script and fonts. A plain static site: no trackers, nothing loaded from other servers. Every page exists in each of the app's 14 languages as real HTML, so search engines can read all of them.
 
-- `content/`: the text, in 14 languages (`strings.json`, `strings-pages.json`) and the list of tutorials (`site.json`). Menu names in the tutorials match the app's own wording in each language. The general texts (navigation, support, footer) are the Whiteboard site's.
+- `content/`: the text, in 14 languages (`strings.json`, `strings-pages.json`) and the list of tutorials (`site.json`, with the ones the home page shows in `teasers`). Menu names in the tutorials match the app's own wording in each language. The general texts (navigation, support, footer) are the Whiteboard site's.
 - `tools/build.py`: writes the pages from `content/`. Home, Features, Tutorials, Support and Privacy, English at the top level and the other languages under `hu/`, `de/`, and so on, plus `sitemap.xml`. Run `python tools/build.py` after changing any text, and commit the result.
 - The privacy policy (`privacy/`) is written in English, which is the version that applies, and translated. Keep it true to what the app does: change it in `content/strings-pages.json` (`privLead`, `pv1t`…) whenever the app starts sending data anywhere new.
 - `css/site.css`: styles, with a light and a dark colour set (the Whiteboard site's).
@@ -23,7 +23,10 @@ The home page's clip and the tutorials' steps are short recordings of the real a
 pip install playwright pillow
 python tools/clips.py                                        # every clip, from the published app
 python tools/clips.py http://localhost:8765/ light hero sc-mode   # a local copy, some clips, light only
+python tools/clips.py "../Circuit Lab app" ar-code bl-drag    # the app's folder, shown at its published address
 ```
+
+With the app's folder, a version that isn't published yet is recorded with its real links and QR codes. A clip takes about 15 seconds to record (it plays in real time) and is written by other processes meanwhile (`ENCODERS`, 3 by default): run one recorder at a time, or the simulations in the clips slow down.
 
 The clips are in `tools/clip_scenes.py` (the home page's is `hero`); they write `img/hero-*.webp` and `img/shots/<step>-*.webp`. Each clip replaces the still that `tools/shots.py` (below) would make under the same name, so use one or the other for a step. `SHEET=<folder>` also writes a strip of each clip's frames there, to look at a clip without playing it. `img/og.png`, the picture shown when the site is shared, is a frame of `img/hero-light.webp`.
 

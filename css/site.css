@@ -308,7 +308,7 @@ footer.bottom .links a:hover { color: var(--accent); }
 .block .wrap { padding-top: 96px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 40px; }
 .block.first .wrap { padding-top: 64px; }
 .block.last .wrap { padding-bottom: 104px; }
-.section-head h1 { margin: 0; font-weight: 800; font-size: clamp(36px, 5vw, 56px); line-height: 1.04; }
+.section-head h1 { margin: 0; hyphens: auto; overflow-wrap: anywhere; font-weight: 800; font-size: clamp(36px, 5vw, 56px); line-height: 1.04; }
 a.more { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 17px; text-decoration: none; padding: 8px 0; }
 a.more svg { width: 18px; height: 18px; }
 [dir="rtl"] a.more svg { transform: scaleX(-1); }

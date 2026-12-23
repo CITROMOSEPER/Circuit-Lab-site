@@ -176,14 +176,21 @@ CARD_ICONS = [
     '<path class="ink" d="M4 34h12l4-8 4 16 4-16 4 8h12" stroke-width="3.5"/><circle cx="14" cy="14" r="8" fill="#ff3b30" fill-opacity="0.2"/><circle cx="14" cy="14" r="3.5" fill="#ff3b30"/><circle cx="36" cy="12" r="8" fill="#34c759" fill-opacity="0.2"/><circle cx="36" cy="12" r="3.5" fill="#34c759"/>',
     # Exports that open again: a picture with the circuit folded inside it
     '<rect class="ink" x="6" y="6" width="30" height="36" rx="4" stroke-width="3.5"/><path d="M12 30h6l2-5 3 10 3-10 2 5h4" stroke="#1a6bff" stroke-width="3"/><path d="M30 6v10h10" stroke="#ff9500" stroke-width="3"/><path d="M36 6l6 6" stroke="#ff9500" stroke-width="3"/>',
+    # Arduino: its board, with a pin's light on
+    '<rect class="ink" x="5" y="10" width="38" height="28" rx="5" stroke-width="3.5"/><path class="ink" d="M5 17h8v9H5M16 38v5M23 38v5M30 38v5M37 38v5" stroke-width="3"/><rect x="21" y="25" width="16" height="7" rx="2" fill="#1a6bff" fill-opacity="0.2" stroke="#1a6bff" stroke-width="3"/><circle cx="35" cy="17" r="3.5" fill="#ffcc00" stroke="#ff9500" stroke-width="2"/>',
+    # FPGA: a chip whose inside is a grid of cells, some in use
+    '<rect class="ink" x="10" y="10" width="28" height="28" rx="4" stroke-width="3.5"/><path class="ink" d="M4 17h6M4 24h6M4 31h6M38 17h6M38 24h6M38 31h6M17 4v6M24 4v6M31 4v6M17 38v6M24 38v6M31 38v6" stroke-width="3"/><path d="M18 18h4v4h-4zM26 26h4v4h-4zM26 18h4v4h-4z" fill="#34c759" stroke="#34c759" stroke-width="2"/><path d="M18 26h4v4h-4z" stroke="#34c759" stroke-width="2"/>',
+    # Blocks: two that fit together
+    '<path d="M6 8h34v13H23l-2.5 3.5h-5L13 21H6z" fill="#ff9500" fill-opacity="0.22" stroke="#ff9500" stroke-width="3.5"/><path d="M6 27h5l2.5 3.5h9L25 27h17v13H6z" fill="#1a6bff" fill-opacity="0.18" stroke="#1a6bff" stroke-width="3.5"/>',
 ]
+CARD_ORDER = [1, 2, 3, 4, 10, 11, 12, 5, 6, 7, 8, 9]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
 
 
 def cards(T, level='h3'):
     return '<div class="cards">' + ''.join(
-        f'<article class="card{" wide" if i == len(CARD_ICONS) and len(CARD_ICONS) % 3 == 2 else ""}"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>'
+        f'<article class="card{" wide" if i == CARD_ORDER[-1] and len(CARD_ICONS) % 3 == 2 else ""}"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>'
         f'<{level} class="display">{T(f"f{i}t")}</{level}><p>{T(f"f{i}p")}</p></article>'
-        for i, icon in enumerate(CARD_ICONS, 1)) + '</div>'
+        for i, icon in ((n, CARD_ICONS[n - 1]) for n in CARD_ORDER)) + '</div>'
 
 
 def support_box(T, heading='h2'):
@@ -210,7 +217,7 @@ def support_box(T, heading='h2'):
 def home_body(lang, T, here):
     teasers = ''.join(
         f'<a class="teaser" href="{here}tutorials/#{tu["key"]}"><img data-shot="{tu["steps"][0][1]}" src="{{ROOT}}img/shots/{tu["steps"][0][1]}-light.webp" alt="" width="1536" height="960" loading="lazy"><span>{T(tu["key"])}</span></a>'
-        for tu in SITE['tutorials'][:3])
+        for tu in SITE['tutorials'] if tu['key'] in SITE['teasers'])
     return f'''<section class="hero" id="top">
     <div class="wrap">
       <div class="hero-text">

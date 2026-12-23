@@ -5,12 +5,14 @@ with the helpers of shots.js as H, not recorded) and the actions (recorded), usi
 Coordinates are those of a 1024 × 640 window. Parts are found by name (R1) or as type:n
 ('resistor:2', the second resistor), terminals by their number (c.term('resistor:1', 0))."""
 
+import json
+
 CLIPS = {}
 
 
-def clip(name, setup=''):
+def clip(name, setup='', quality=None, fps=None, start=None):
     def add(fn):
-        fn.setup = setup
+        fn.setup, fn.quality, fn.fps, fn.start = setup, quality, fps, start
         CLIPS[name] = fn
         return fn
     return add
@@ -66,18 +68,103 @@ KEEP_IN_BROWSER = """
 
 
 # ---- The home page ----------------------------------------------------------------------------------
-@clip('hero', """await H.example('Astable multivibrator', { scope: true });
-H.A().settings.inspector = false; H.A().applyPanels(); H.A().setRunning(false); H.$('#btn-reset').click(); await H.sleep(400);
-H.A().editor.fit(false); H.zoom(1.62); { const ed = H.A().editor; ed.animateTo(ed.scale, ed.ox, ed.oy + 14, false); }
-""" + NO_TOAST)
+# A board with everything alive on it: an Arduino with a strip of LEDs, a screen and a button, and beside it two transistors
+# taking turns. The camera starts on the colours, draws back over the whole circuit, somebody uses it, and it flies back in,
+# so the end meets the beginning.
+SHOW_SKETCH = r"""#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <Adafruit_NeoPixel.h>
+
+const int COUNT = 12;
+Adafruit_SSD1306 screen(128, 64, &Wire, -1, 400000);
+Adafruit_NeoPixel strip(COUNT, 6, NEO_GRB + NEO_KHZ800);
+bool bars = false;
+int before = HIGH;
+byte level[16];
+
+void setup() {
+  pinMode(2, INPUT_PULLUP);
+  strip.begin();
+  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  screen.setTextColor(SSD1306_WHITE);
+}
+
+void loop() {
+  unsigned long t = millis();
+  int now = digitalRead(2);
+  if (now == LOW && before == HIGH) bars = !bars;
+  before = now;
+
+  for (int i = 0; i < COUNT; i++) {
+    byte light = 255;
+    if (bars) light = max(6, 255 - 60 * (int)((t / 70 + COUNT - i) % COUNT));
+    strip.setPixelColor(i, strip.ColorHSV(t * 24 + i * 5461L, 255, light));
+  }
+  strip.show();
+
+  screen.clearDisplay();
+  if (bars) {
+    for (int i = 0; i < 16; i++) {
+      byte to = 6 + 50 * abs(sin(t * 0.004 + i * 0.9) * sin(t * 0.0023 + i * 1.7));
+      level[i] = max((int)to, level[i] - 4);
+      screen.fillRect(i * 8, 63 - level[i], 6, level[i], SSD1306_WHITE);
+    }
+  } else {
+    screen.setTextSize(2);
+    screen.setCursor(4, 0);
+    screen.print(F("Watch it"));
+    screen.setCursor(4, 18);
+    screen.print(F("run!"));
+    int y0 = 0;
+    for (int x = 0; x < 128; x += 3) {
+      int y = 48 + 14 * sin(x * 0.09 - t * 0.008) * sin(x * 0.0245);
+      if (x) screen.drawLine(x - 3, y0, x, y, SSD1306_WHITE);
+      y0 = y;
+    }
+  }
+  screen.display();
+}
+"""
+SHOW = "const code = " + json.dumps(SHOW_SKETCH) + """;
+await H.custom('Watch it run', (b) => {
+  b.c('uno', 0, 0, { files: [{ name: 'show.ino', text: code }] }); b.net('5V', -9, -1, 2);
+  b.c('neopixel', 12, 3, { count: 12 }); b.w(9, 3, 12, 3); b.net('5V', 12, 4, 2); b.c('ground', 12, 5, {}, 1);
+  b.c('oled', 20, -5, { color: 'blue' }); b.w(9, -9, 10, -9, 10, -17, 21, -17, 21, -12); b.w(9, -8, 11, -8, 11, -16, 23, -16, 23, -12); b.net('5V', 19, -12, 3); b.c('ground', 17, -12, {}, 2);
+  b.c('button', 14, 9); b.w(9, 7, 10, 7, 10, 9, 12, 9); b.w(16, 9, 18, 9); b.gnd(18, 9);
+  const X = (x) => x + 29, Y = (y) => y - 7, w = (...p) => b.w(...p.map((v, i) => (i % 2 ? Y(v) : X(v))));
+  const q1 = b.c('npn', X(5), Y(4), {}, 0, true), q2 = b.c('npn', X(23), Y(4));
+  b.r(X(4), Y(-7), 470, 1); b.c('led', X(4), Y(-3), { color: 'red' }, 1); b.r(X(24), Y(-7), 470, 1); b.c('led', X(24), Y(-3), { color: 'green' }, 1);
+  b.r(X(10), Y(-7), 47000, 1); b.r(X(18), Y(-7), 47000, 1); b.cap(X(14), Y(-1), 10e-6); b.cap(X(14), Y(2), 15e-6);
+  b.c('rail', X(14), Y(-9), { v: 9 }); b.gnd(X(4), Y(6), X(24), Y(6));
+  w(4, -9, 10, -9, 14, -9, 18, -9, 24, -9); w(4, -1, 4, 2); w(24, -1, 24, 2); w(10, -5, 10, 2, 10, 4, 7, 4); w(18, -5, 18, -1, 18, 4, 21, 4);
+  w(4, -1, 12, -1); w(16, -1, 18, -1); w(24, 2, 16, 2); w(12, 2, 10, 2);
+  return { traces: [{ id: q1, kind: 'v' }, { id: q2, kind: 'v' }] };
+}, { sim: { dt: 1e-4, speed: 167 }, timeDiv: 0.2 });
+H.panel(false); H.A().openCode(CLIP.part('uno:1')); await H.sleep(300); await H.A().uploadCode(); H.A().closeCode(); H.A().editor.sel = new Set(); H.A().selectionChanged(); await H.sleep(2200);
+"""
+CLOSE = "[11.5, -9.6, 31.5, 6.1]"
+
+
+@clip('hero', quality=46, fps=12, start=(790, 37), setup=SHOW + "await H.fly(" + CLOSE + ", 0);\n" + NO_TOAST)
 def _(c):
-    c.wait(400)
-    c.tap('#btn-run', 700, after=2600)
-    c.move(c.part('npn:1'), 700); c.wait(1500)                # its readouts, on hover
-    c.move(c.part('led:2'), 700); c.wait(1500)
-    c.move((960, 440), 600)
     c.js('CLIP.hide()')
+    c.wait(900)
+    c.js("await H.fly([-10, -18, 55, 12], 2600)")
+    c.wait(900)
+    b = c.part('button:1')
+    c.move(b, 700); c.page.mouse.down(); c.wait(220); c.page.mouse.up()
+    c.wait(300)
+    c.js("H.A().editor.sel = new Set(); H.A().selectionChanged();")
     c.wait(1500)
+    c.tap('#btn-scope', 700, after=300)
+    c.js("await H.fly([30, -18, 56, 2], 1500)")
+    c.wait(1500)
+    c.tap('#btn-scope', 600, after=100)
+    c.js('CLIP.hide()'); c.page.mouse.move(790, 37)              # (off the board: nothing under it tells its values)
+    c.js('CLIP.hide()')
+    c.js("await H.fly(" + CLOSE + ", 2300)")
+    c.wait(500)
 
 
 # ---- Getting started --------------------------------------------------------------------------------
@@ -143,7 +230,7 @@ def _(c):
     c.move((880, 200), 600); c.wait(1000)
 
 
-@clip('wi-move', LAMP)
+@clip('wi-move', LAMP + 'H.zoom(0.72);\n')
 def _(c):
     p = c.part('lamp:1')
     c.drag(p, (p[0] + 110, p[1] + 20), 1000, after=500)
@@ -184,6 +271,18 @@ def _(c):
 def _(c):
     c.wait(600)
     c.dbl(c.part('oscilloscope:1'), 700, after=3200)
+
+
+@clip('in-awg', """await H.custom('Waveform generator', (b) => { b.c('awg', 0, 0, { f1: 800, a1: 4, mf1: 100, md1: 100 }); b.c('oscilloscope', 50, -1);
+  b.w(-3, 3, -3, 7, 45, 7, 45, 3); b.w(3, 3, 3, 5, 55, 5, 55, 3); b.gnd(3, 5); }); H.panel(false); H.fitTo(0.01, 0.99); await H.sleep(300);\n""" + NO_TOAST)
+def _(c):
+    c.wait(300)
+    c.dbl(c.part('awg:1'), 600, after=1100)
+    c.tap(c.text('.instr .igrid button', 'Square'), 600, after=1000)
+    c.tap(c.text('.instr .igrid button', 'Triangle'), 450, after=1000)
+    c.tap(c.text('.instr .igrid button', 'Sine'), 450, after=700)
+    c.tap(c.text('.instr button', 'Modulate'), 600, after=700)
+    c.tap(c.text('.instr .itab button', 'AM'), 500, after=2400)
 
 
 # ---- Your own parts ---------------------------------------------------------------------------------
@@ -358,3 +457,240 @@ def _(c):
     c.tap('#lang-menu [data-lang="hu"]', 700, after=1600)
     c.tap('#lang-btn', 600, after=600)
     c.tap('#lang-menu [data-lang="en"]', 600, after=1200)
+
+
+# ---- Boards: Arduino, FPGA ------------------------------------------------------------------------------
+QUIET = "H.$('#toast').classList.remove('on'); H.$('#code [data-value=\"output\"]')?.click();\n"
+WARM = "await H.A().uploadCode(); await H.sleep(300); H.$('#cd-clear').click();\n"          # the compiler loaded, so the clip doesn't wait for it
+UNO_LED = "b.r(13, -5, 330); b.c('led', 17, -3, { color: 'red' }, 1); b.gnd(17, -1); b.w(9, -5, 11, -5); b.w(15, -5, 17, -5);"
+
+
+def pick(c, now, to):
+    """Select the text `now` in the code by a double click on it, and type `to` over it."""
+    x, y = c.page.evaluate("""(t) => { const a = H.$('#cd-text'), i = a.value.indexOf(t), before = a.value.slice(0, i), line = before.split('\\n').length - 1, col = i - before.lastIndexOf('\\n') - 1;
+      const s = getComputedStyle(a), r = a.getBoundingClientRect(), g = document.createElement('canvas').getContext('2d'); g.font = s.font;
+      const w = g.measureText('0').width; return [r.left + parseFloat(s.paddingLeft) + (col + t.length / 2) * w - a.scrollLeft, r.top + parseFloat(s.paddingTop) + (line + 0.5) * parseFloat(s.lineHeight) - a.scrollTop]; }""", now)
+    c.dbl((x, y), 600, after=250)
+    c.type(to, delay=130)
+    c.wait(300)
+
+
+@clip('ar-code', "await H.board('Blink', { open: false });\n" + QUIET)
+def _(c):
+    c.wait(700)
+    c.dbl(c.part('uno:1', 0, 60), 700, after=1500)
+    c.move((760, 260), 600)
+    c.wheel(0, 120); c.wait(1600)
+
+
+@clip('ar-upload', "await H.board('Blink', { low: '17%' });\n" + WARM + QUIET)
+def _(c):
+    c.wait(300)
+    pick(c, '700', '80')
+    pick(c, '300', '80')
+    c.tap('#cd-upload', 600, after=200)
+    c.page.wait_for_function("!document.querySelector('#code').classList.contains('busy') && /bytes|%/.test(document.querySelector('#cd-out').textContent)", timeout=20000)
+    c.move(c.part('led:1', 0, 60), 700); c.wait(2000)
+
+
+@clip('ar-serial', "await H.board('Button and LED', { low: '44%' });\n" + QUIET)
+def _(c):
+    c.tap('#code [data-value="serial"]', 600, after=600)
+    b = c.part('button:1')
+    for _ in range(3):
+        c.move(b, 600); c.page.mouse.down(); c.wait(260); c.page.mouse.up(); c.wait(650)
+    c.wait(700)
+
+
+@clip('ar-sensor', "await H.example('Weather station'); await H.sleep(1500); H.fitTo(0.29, 0.97); await H.sleep(300);\n" + NO_TOAST)
+def _(c):
+    c.tap(c.part('dht:1'), 700, after=700)
+    a = c.el("[...document.querySelectorAll('#inspector *')].find((e) => !e.children.length && e.textContent.trim() === 'Temperature').closest('.row, label, .field-row, div')", 60)
+    c.drag(a, (a[0] + 24, a[1]), 900, after=1500)
+    c.wait(1600)
+
+
+BLOCKS_PALETTE = """(t) => { const f = Blocks.ws.getFlyout().getWorkspace(), b = f.getAllBlocks(false).find((x) => x.type === t && !x.isShadow()), r = b.getSvgRoot().getBoundingClientRect(); return [r.left + 12, r.top + 12]; }"""
+
+
+@clip('bl-choose', "await H.custom('My first program', (b) => { b.c('uno', 0, 0); " + UNO_LED + " });\nawait H.board('', { open: false, x1: 0.48 }); await Blocks.load?.();\n" + QUIET)
+def _(c):
+    c.dbl(c.part('uno:1', 0, 60), 700, after=900)
+    c.tap('#cd-choose .cd-way', 700, after=2400)
+    c.wait(700)
+
+
+@clip('bl-drag', """await H.custom('Blocks', (b) => { b.c('uno', 0, 0, { files: [{ name: 'sketch.ino', text: '' }], blocks: JSON.stringify({ blocks: { languageVersion: 0, blocks: [
+  { type: 'ard_loop', x: 30, y: 30, deletable: false, next: { block: { type: 'ard_toggle', fields: { PIN: '13' } } } }] } }) }); """ + UNO_LED + """ });
+await H.board('', { low: '15%', x1: 0.48 }); await H.sleep(2500);\n""" + WARM + QUIET)
+def _(c):
+    c.tap(c.text('#cd-blocks *', 'Time'), 600, after=700)
+    a = c.page.evaluate(BLOCKS_PALETTE, 'ard_wait')
+    b = c.page.evaluate("() => { const r = Blocks.ws.getAllBlocks(false).find((x) => x.type === 'ard_toggle').getSvgRoot().getBoundingClientRect(); return [r.left + 16, r.bottom + 14]; }")
+    c.drag(tuple(a), tuple(b), 1300, after=700)
+    c.tap('#cd-upload', 700, after=300)
+    c.move(c.part('led:1', 0, 60), 700)
+    c.wait(4200)
+
+
+@clip('bl-code', "await H.board('Night light', { low: '15%', x1: 0.48 });\n" + QUIET)
+def _(c):
+    c.wait(400)
+    c.tap(c.text('#cd-tabs *', 'sketch.ino'), 700, after=1800)
+    c.tap(c.text('#cd-tabs *', 'Blocks'), 600, after=1300)
+
+
+@clip('bl-text', "await H.board('Night light', { low: '15%', x1: 0.48 });\n" + QUIET)
+def _(c):
+    c.wait(300)
+    c.tap('#cd-convert', 700, after=1700)
+    c.tap('#confirm-ok', 700, after=1100)
+    c.move((760, 300), 500); c.wait(1100)
+
+
+@clip('fp-code', "await H.board('Traffic light', { low: '18%' });\n" + QUIET)
+def _(c):
+    c.wait(300)
+    c.move((760, 260), 600)
+    c.wheel(0, 260); c.wait(900)
+    p = c.part('button:1')
+    c.move(p, 700); c.page.mouse.down(); c.wait(400); c.page.mouse.up()
+    c.wait(300)
+    c.move(c.part('led:3', 0, 40), 600)
+    c.wait(3600)
+
+
+@clip('fp-pins', "await H.board('Traffic light', { low: '58%' });\n" + QUIET)
+def _(c):
+    c.tap('#code [data-value="pins"]', 600, after=900)
+    c.tap('#cd-out .cd-pin.all button', 600, after=1100)
+    c.tap(c.el("CLIP.text('#pick-menu *', '2.5')"), 600, after=1300)
+    c.move((760, 470), 400); c.wheel(0, 170); c.wait(1500)
+
+
+@clip('fp-draw', "await H.example('Running light'); H.panel(false); H.A().editor.fit(false);\n" + NO_TOAST)
+def _(c):
+    c.wait(900)
+    c.dbl(c.part('fpga:1'), 700, after=1200)
+    c.js(NO_TOAST)
+    c.move(c.part('decoder:1', 60, 0), 700)
+    c.wait(2600)
+
+
+@clip('fp-sheet', "await H.example('Adder from sheets'); H.panel(false); H.A().enterSheet(CLIP.part('fpga:1')); await H.sleep(1500); H.A().editor.fit(false); await H.sleep(300);\n" + NO_TOAST)
+def _(c):
+    c.wait(700)
+    c.dbl(c.part('subsheet:1'), 800, after=600)
+    c.js(NO_TOAST)
+    c.wait(2600)
+    c.tap('#nav-up', 700, after=1500)
+
+
+# ---- Real components --------------------------------------------------------------------------------------
+@clip('re-limits', "await H.example('Gain and bandwidth'); H.panel(false); H.A().editor.fit(false);\n" + NO_TOAST)
+def _(c):
+    c.wait(300)
+    c.tap('#btn-mode', 600, after=500)
+    c.tap(c.el("CLIP.text('#mode-menu .mi', 'AC sweep')"), 600, after=1800)
+    c.hover([(300, 330), (610, 330), (860, 330)], 1800)
+    c.wait(900)
+
+
+@clip('re-spice', "await H.example('Common-emitter amplifier'); await H.select('npn:1');\n" + NO_TOAST)
+def _(c):
+    b = c.el("H.byText('#inspector button', 'SPICE model')")
+    c.move((130, 420), 500)
+    c.page.evaluate("() => H.byText('#inspector button', 'SPICE model').scrollIntoView({ block: 'center', behavior: 'smooth' })"); c.wait(700)
+    c.tap(c.el("H.byText('#inspector button', 'SPICE model')"), 500, after=700)
+    c.tap('#sp-text', 500, after=200); c.key('Control+A'); c.wait(250)
+    c.page.keyboard.insert_text('.model 2N2222 NPN(IS=14.34f BF=255.9 VAF=74.03 IKF=0.2847\n+ CJE=22.01p CJC=7.306p TF=411.1p RB=10 RC=1)')
+    c.wait(1100)
+    c.tap(c.text('#sp-list button', 'Use'), 600, after=1900)
+
+
+@clip('re-part', "await H.example('JFET amplifier'); await H.select('njf:1');\n" + NO_TOAST)
+def _(c):
+    c.tap(c.el("[...document.querySelectorAll('#inspector button')].find((b) => /Generic/.test(b.textContent)) || [...document.querySelectorAll('#inspector select')][0]"), 700, after=1200)
+    c.tap(c.el("CLIP.text('#pick-menu *', 'J201') || CLIP.text('#pick-menu *', '2N')"), 600, after=2000)
+
+
+# ---- Digital circuits ---------------------------------------------------------------------------------------
+@clip('di-bus', "await H.example('Counter with display'); H.panel(false); H.A().editor.fit(false);\n" + NO_TOAST)
+def _(c):
+    c.wait(700)
+    c.move(c.part('counter:1'), 700); c.wait(1300)
+    c.move(c.part('bcd7:1'), 700); c.wait(1500)
+    c.move((880, 520), 500); c.wait(700)
+
+
+@clip('di-find', "await H.example('Counter with display'); H.panel(false); H.A().editor.fit(false); H.zoom(0.8);\n" + NO_TOAST)
+def _(c):
+    c.tap('#btn-search', 700, after=500)
+    c.tap('#search', 400, after=200)
+    c.type('shift', delay=140); c.wait(900)
+    c.key('Enter'); c.wait(500)
+    c.tap((300, 480), 700, after=700)
+    c.key('Escape'); c.wait(900)
+
+
+@clip('di-memory', "await H.custom('Memory', (b) => { b.c('rom', 0, 0, { addr: 8 }); }); H.zoom(0.7); await H.select('rom:1');\n" + NO_TOAST)
+def _(c):
+    c.tap(c.text('#inspector button', 'Contents'), 700, after=1000)
+    c.tap(c.el("document.querySelector('#me-scroll')", -int(c.page.evaluate("() => document.querySelector('#me-scroll').offsetWidth / 2")) + 90, -int(c.page.evaluate("() => document.querySelector('#me-scroll').offsetHeight / 2")) + 14), 600, after=300)
+    c.type('3F065B4F666D7D077F6F', delay=130)
+    c.wait(1000)
+
+
+@clip('di-delay', "await H.example('Delay timers', { scope: true }); H.panel(false); H.A().editor.fit(false); H.zoom(1.35);\n" + NO_TOAST)
+def _(c):
+    c.wait(400)
+    c.tap(c.part('logicin:1'), 600, after=2300)
+    c.tap(c.part('logicin:1'), 300, after=2300)
+
+
+@clip('di-errors', """await H.custom('Errors', (b) => { b.c('logicin', 0, 0, { on: true, value: 1 }); b.c('logicin', 0, 8); b.c('and', 14, 4); b.c('logicout', 21, 4);
+  b.c('not', 7, 0); b.w(2, 0, 4, 0); b.w(2, 8, 11, 8, 11, 5, 12, 5); b.w(10, 0, 11, 0, 11, 3, 12, 3); b.w(17, 4, 19, 4); }); H.panel(false); H.A().editor.fit(false);\n""" + NO_TOAST)
+def _(c):
+    c.drag(c.term('not:1', 1), c.term('logicin:2', 0), 1100, after=1400)
+    c.tap('#banner .err-msg', 700, after=1800)
+
+
+# ---- Sound --------------------------------------------------------------------------------------------------
+@clip('so-speaker', "await H.custom('Speaker', (b) => { b.c('ac', 0, 0, { amp: 3, f: 440 }); b.c('speaker', 8, 0, { rlen: 1 }, 1); b.gnd(0, 2, 8, 2); b.w(0, -2, 0, -3, 8, -3, 8, -2); }); await H.select('speaker:1');\n" + NO_TOAST)
+def _(c):
+    c.wait(500)
+    c.page.evaluate("() => H.byText('#inspector button', 'Render').scrollIntoView({ block: 'center', behavior: 'smooth' })"); c.wait(500)
+    c.tap(c.text('#inspector button', 'Render'), 600, after=2600)
+    c.page.evaluate("() => H.byText('#inspector button', 'Save as WAV')?.scrollIntoView({ block: 'center', behavior: 'smooth' })"); c.wait(1500)
+
+
+TUNE = """const sr = 22050, n = sr * 6, dv = new DataView(new ArrayBuffer(44 + n * 2)), w = (o, t) => [...t].forEach((ch, i) => dv.setUint8(o + i, ch.charCodeAt(0)));
+w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n * 2, true);
+const notes = [262, 330, 392, 523, 392, 330]; for (let i = 0; i < n; i++) { const t = i / sr, k = Math.floor(t * 2), u = t * 2 - k; dv.setInt16(44 + i * 2, Math.sin(2 * Math.PI * notes[k % 6] * t) * Math.exp(-3 * u) * 26000, true); }
+const tune = new File([dv.buffer], 'melody.wav', { type: 'audio/wav' });
+"""
+
+
+@clip('so-file', TUNE + "await H.custom('Sound', (b) => { const s = b.c('soundfile', 0, 0, { amp: 2 }); b.r(5, -4, 1000); b.c('capacitor', 9, 0, { c: 1e-7 }, 1); b.gnd(0, 4, 9, 4); b.w(0, -2, 0, -4, 3, -4); b.w(7, -4, 9, -4, 9, -2); b.w(0, 2, 0, 4); b.w(9, 2, 9, 4); return { traces: [{ id: s, kind: 'v' }] }; }, { scope: true, sim: { dt: 5e-5, speed: 334 }, timeDiv: 0.2 });\nawait H.A().setSoundFile(CLIP.part('soundfile:1'), tune); await H.select('soundfile:1'); await H.sleep(500);\n" + NO_TOAST)
+def _(c):
+    c.wait(400)
+    c.page.evaluate("() => document.querySelector('#inspector .transport').scrollIntoView({ block: 'center', behavior: 'smooth' })"); c.wait(600)
+    c.tap(c.el("document.querySelector('#inspector .transport button')"), 600, after=900)
+    c.tap(c.el("document.querySelectorAll('#inspector .transport button')[2]"), 500, after=900)
+    c.tap(c.el("document.querySelectorAll('#inspector .transport button')[2]"), 200, after=1600)
+
+
+# ---- Results on the circuit, other programs --------------------------------------------------------------------
+@clip('sc-phasor', "await H.custom('RC low-pass', (b) => { b.c('ac', 0, 0, { amp: 5, f: 200 }); b.c('resistor', 9, -6, { r: 1000 }); b.c('capacitor', 24, 0, { c: 1e-6 }, 1); b.gnd(0, 5, 24, 5); b.w(0, -2, 0, -6, 7, -6); b.w(11, -6, 24, -6, 24, -2); b.w(0, 2, 0, 5); b.w(24, 2, 24, 5); }); H.panel(false); H.fitTo(0.16, 0.92); await H.sleep(300);\n" + NO_TOAST)
+def _(c):
+    c.tap('#btn-mode', 600, after=500)
+    c.tap(c.el("CLIP.text('#mode-menu .mi', 'AC phasors')"), 600, after=1900)
+    c.move(c.part('capacitor:1', 60, 60), 700); c.wait(2000)
+
+
+@clip('sv-kicad', "await H.example('555 oscillator');\n" + NO_TOAST)
+def _(c):
+    c.menu('export')
+    c.wait(300)
+    c.tap('[data-seg="format"] [data-value="kicad"]', 700, after=1400)
+    c.tap('[data-seg="format"] [data-value="spice"]', 600, after=1500)

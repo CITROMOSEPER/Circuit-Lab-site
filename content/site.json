@@ -133,6 +133,115 @@
     [
      "sc3",
      "sc-mode"
+    ],
+    [
+     "sc4",
+     "sc-phasor"
+    ]
+   ]
+  },
+  {
+   "key": "tutArduino",
+   "steps": [
+    [
+     "ar1",
+     "ar-code"
+    ],
+    [
+     "ar2",
+     "ar-upload"
+    ],
+    [
+     "ar3",
+     "ar-serial"
+    ],
+    [
+     "ar4",
+     "ar-sensor"
+    ]
+   ]
+  },
+  {
+   "key": "tutBlocks",
+   "steps": [
+    [
+     "bl1",
+     "bl-choose"
+    ],
+    [
+     "bl2",
+     "bl-drag"
+    ],
+    [
+     "bl3",
+     "bl-code"
+    ],
+    [
+     "bl4",
+     "bl-text"
+    ]
+   ]
+  },
+  {
+   "key": "tutFpga",
+   "steps": [
+    [
+     "fp1",
+     "fp-code"
+    ],
+    [
+     "fp2",
+     "fp-pins"
+    ],
+    [
+     "fp3",
+     "fp-draw"
+    ],
+    [
+     "fp4",
+     "fp-sheet"
+    ]
+   ]
+  },
+  {
+   "key": "tutDigital",
+   "steps": [
+    [
+     "di1",
+     "di-bus"
+    ],
+    [
+     "di2",
+     "di-find"
+    ],
+    [
+     "di3",
+     "di-memory"
+    ],
+    [
+     "di4",
+     "di-delay"
+    ],
+    [
+     "di5",
+     "di-errors"
+    ]
+   ]
+  },
+  {
+   "key": "tutReal",
+   "steps": [
+    [
+     "re1",
+     "re-limits"
+    ],
+    [
+     "re2",
+     "re-spice"
+    ],
+    [
+     "re3",
+     "re-part"
     ]
    ]
   },
@@ -146,6 +255,23 @@
     [
      "in2",
      "in-scope"
+    ],
+    [
+     "in3",
+     "in-awg"
+    ]
+   ]
+  },
+  {
+   "key": "tutSound",
+   "steps": [
+    [
+     "so1",
+     "so-speaker"
+    ],
+    [
+     "so2",
+     "so-file"
     ]
    ]
   },
@@ -231,6 +357,10 @@
     [
      "sa3",
      "sv-share"
+    ],
+    [
+     "sa4",
+     "sv-kicad"
     ]
    ]
   },
@@ -264,5 +394,13 @@
     ]
    ]
   }
+ ],
+ "teasers": [
+  "tutStart",
+  "tutArduino",
+  "tutBlocks",
+  "tutFpga",
+  "tutScope",
+  "tutReal"
  ]
 }

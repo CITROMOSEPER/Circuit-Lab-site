@@ -19,7 +19,7 @@ window.H = (() => {
   /* An example circuit by its name, running, fitted to the room the panels leave. */
   /* A circuit of the scene's own: build(b) puts it together with the examples' builder (js/examples.js), and may
      return { traces } for the oscilloscope. */
-  const custom = (name, build, o) => example(name, o, () => { const b = builder(), r = build(b) || {}; return b.done({ dt: 1e-5, speed: 20 }, { timeDiv: 0.002, traces: r.traces || [] }); });
+  const custom = (name, build, o) => example(name, o, () => { const b = builder(), r = build(b) || {}; return b.done(o?.sim || { dt: 1e-5, speed: 20 }, { timeDiv: o?.timeDiv || 0.002, traces: r.traces || [] }); });
   async function example(name, { scope = false } = {}, build = null) {
     const ex = build ? { name, build } : EXAMPLES.find((x) => x.name === name);
     A().loadExample(ex); await sleep(900);
@@ -39,6 +39,41 @@ window.H = (() => {
     const seen = {};
     const ids = A().circuit.components.filter((c) => { seen[c.type] = (seen[c.type] || 0) + 1; return names.includes(c.name) || names.includes(`${c.type}:${seen[c.type]}`); }).map((c) => c.id);
     A().editor.sel = new Set(ids); A().selectionChanged(); await sleep(350);
+  }
+  /* The board fitted between x0 and x1 (0 to 1 of the window), as where a window covers the rest. */
+  function fitTo(x0, x1, most = 1.6) {
+    const ed = A().editor, bs = A().circuit.components.map((c) => worldBox(c));
+    const l = Math.min(...bs.map((b) => b[0])) - 0.8, t = Math.min(...bs.map((b) => b[1])) - 0.8, r = Math.max(...bs.map((b) => b[2])) + 0.8, b = Math.max(...bs.map((q) => q[3])) + 0.8;
+    const X0 = innerWidth * x0, X1 = innerWidth * x1, Y0 = 84, Y1 = innerHeight - 84, k = Math.min((X1 - X0) / (r - l), (Y1 - Y0) / (b - t), most * 16);
+    ed.animateTo(k, (X0 + X1) / 2 - (l + r) / 2 * k, (Y0 + Y1) / 2 - (t + b) / 2 * k, false);
+  }
+  /* The camera over the board: from the area on screen to [x0, y0, x1, y1] (board units), in ms, eased; between the bars, or
+     over the whole window (all). */
+  function fly(to, ms, all = false) {
+    const ed = A().editor, view = ([l, t, r, b]) => {
+      const X0 = all ? 0 : 20, X1 = innerWidth - X0, Y0 = all ? 0 : 74, Y1 = innerHeight - (all ? 0 : A().settings.scope ? 330 : 84), k = Math.min((X1 - X0) / (r - l), (Y1 - Y0) / (b - t));
+      return [k, (X0 + X1) / 2 / k - (l + r) / 2, (Y0 + Y1) / 2 / k - (t + b) / 2];
+    };
+    const v = view(to), u = [ed.scale, ed.ox / ed.scale, ed.oy / ed.scale], t0 = performance.now();
+    return new Promise((done) => {
+      const step = () => {
+        const q = ms ? Math.min(1, (performance.now() - t0) / ms) : 1, e = q * q * q * (q * (6 * q - 15) + 10);
+        const k = Math.exp(Math.log(u[0]) + (Math.log(v[0]) - Math.log(u[0])) * e), f = Math.abs(v[0] - u[0]) < 1e-6 ? e : (1 / k - 1 / u[0]) / (1 / v[0] - 1 / u[0]);
+        ed.animateTo(k, (u[1] + (v[1] - u[1]) * f) * k, (u[2] + (v[2] - u[2]) * f) * k, false);
+        if (q < 1) requestAnimationFrame(step); else done();
+      };
+      step();
+    });
+  }
+  const panel = (on) => { A().settings.inspector = on; A().applyPanels(); };
+  /* An example with a board in it: the parameters away, the board at the left, where the code window leaves it; the window itself open or not. */
+  async function board(name, { open = true, low = '26%', x1 = 0.56 } = {}) {
+    if (name) await example(name);
+    panel(false);
+    $('.cd-low').style.setProperty('--low', low);
+    if (open) { A().openCode(A().circuit.components.find((c) => ['uno', 'nano', 'fpga'].includes(c.type))); await sleep(name && /light|sweep|once|list|game|room/i.test(name) ? 2500 : 900); }
+    fitTo(0.015, x1); await sleep(500);
+    $('#toast').classList.remove('on');
   }
   const menu = async (act) => { $('#btn-menu').click(); await sleep(300); if (act) { $(`[data-act="${act}"]`).click(); await sleep(500); } };
 
@@ -89,5 +124,5 @@ window.H = (() => {
     path(`M${tx - L * Math.cos(ang - 0.45)} ${ty - L * Math.sin(ang - 0.45)} L${tx} ${ty} L${tx - L * Math.cos(ang + 0.45)} ${ty - L * Math.sin(ang + 0.45)}`, 4.5);
   }
   const centre = (t) => { const r = rect(t); return [r.x + r.w / 2, r.y + r.h / 2]; };
-  return { sleep, $, A, dark, rect, byText, example, custom, zoom, select, menu, ring, arrow, centre };
+  return { sleep, $, A, dark, rect, byText, example, custom, zoom, fitTo, fly, panel, board, select, menu, ring, arrow, centre };
 })();
