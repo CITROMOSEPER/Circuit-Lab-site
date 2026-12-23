@@ -300,18 +300,64 @@ def _(c):
     c.wheel(0, 260); c.wait(1200)
 
 
+# (a place in the part editor's drawing, in the part's own grid steps)
+PE = "((x, y) => { const r = H.$('#pe-canvas').getBoundingClientRect(), v = H.A().pe.view; return [r.left + v.x + x * v.s, r.top + v.y + y * v.s]; })"
+PART = """const text = `---
+id: clipcnt1
+name: Counter
+category: My parts
+prefix: U
+description: A two-bit counter with an enable input.
+---
+
+## Pins
+
+- 1 CLK left 2 input
+- 2 EN left 4 input
+- 3 Q0 right 2 output
+- 4 Q1 right 4 output
+- 5 GND bottom 4 power
+- 6 VCC top 4 power
+
+## Logic
+
+high = V(VCC)
+low = V(GND)
+count = rising(CLK) & EN ? (count + 1) % 4 : count
+{Q1, Q0} = count
+
+## Tests
+
+- EN=1 CLK=pulse -> Q0=1 Q1=0
+- CLK=pulse -> Q0=0 Q1=1
+- EN=0 CLK=pulse -> Q0=0 Q1=1
+`;
+"""
+
+
 @clip('pt-editor', "await H.example('Half adder');\nH.A().newPart(); await H.sleep(900);\n" + NO_TOAST)
 def _(c):
-    c.tap(c.el("H.$('#pe-text')", 0, -40), 600, after=300)
-    c.key('Control+Home')
-    for _ in range(2):
-        c.key('ArrowDown')
-    c.key('End')
-    for _ in range(8):
-        c.key('Backspace')
-    c.type('Light sensor', delay=80)
-    c.wait(900)
-    c.tap('#pe-ai', 700, after=1500)
+    at = lambda x, y: tuple(c.page.evaluate(f'() => {PE}({x}, {y})'))
+    c.tap('#pe-form input', 600, after=150)
+    c.key('Control+A')
+    c.type('Light sensor', delay=70)
+    c.key('Enter'); c.wait(500)
+    c.drag(at(6, 2), at(2, 6), 900, after=600)             # B, from the right side to the bottom
+    c.tap('#pe-tools [data-tool="circle"]', 600, after=250)
+    c.drag(at(2, 2), at(3, 2), 600, after=500)
+    for x in (5.2, 6.2):                                    # the light that falls on it
+        c.tap('#pe-tools [data-tool="line"]', 500, after=150)
+        c.drag(at(x, -1), at(x - 1.5, 0.5), 500, after=250)
+    c.wait(1200)
+
+
+@clip('pt-try', "await H.example('Half adder');\n" + PART + "H.A().editPart(text); H.A().segs.peright('try'); H.A().pe.bench.set('CLK', { kind: 'clock', f: 700 }); H.A().pe.drives.set('CLK', { kind: 'clock', f: 700 }); H.A().pePins(); await H.sleep(900);\n" + NO_TOAST)
+def _(c):
+    at = lambda x, y: tuple(c.page.evaluate(f'() => {PE}({x}, {y})'))
+    c.wait(500)
+    c.tap(at(-2, 4), 800, after=3200)                       # EN: it counts
+    c.tap(at(-2, 4), 200, after=1200)                       # … and stops
+    c.tap(at(-2, 4), 200, after=1800)
 
 
 # ---- Hierarchical sheets ----------------------------------------------------------------------------

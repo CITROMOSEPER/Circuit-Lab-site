@@ -116,6 +116,10 @@ SCENES = {
   const p = H.centre('#pe-ai');
   H.arrow([p[0] - 60, p[1] + 170], '#pe-ai', 0.25);
 ''',
+    'pt-try': r'''
+  await H.example('Half adder');
+  H.A().newPart(); H.A().segs.peright('try'); await H.sleep(2500);
+''',
     # ---- Nova
     'nv-key': r'''
   await H.example('Astable multivibrator');
