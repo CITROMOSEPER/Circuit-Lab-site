@@ -24,7 +24,7 @@ REPO = 'https://github.com/CITROMOSEPER/Circuit-Lab'
 # The app's channels, in the footer and the structured data (brand names, the same in every language).
 SOCIALS = []
 # The author's other apps, in the footer (name, address).
-OTHER_APPS = [('Whiteboard', 'https://citromoseper.github.io/Whiteboard-site/'), ('Physics Lab', 'https://citromoseper.github.io/Physics-Lab-site/')]
+OTHER_APPS = [('Whiteboard', 'https://citromoseper.github.io/Whiteboard-site/'), ('Physics Lab', 'https://citromoseper.github.io/Physics-Lab-site/'), ('Chemistry Lab', 'https://citromoseper.github.io/Chemistry-Lab-site/')]
 KOFI = 'https://ko-fi.com/citromoseper'
 
 TEXT = json.loads((ROOT / 'content' / 'strings.json').read_text(encoding='utf-8'))
