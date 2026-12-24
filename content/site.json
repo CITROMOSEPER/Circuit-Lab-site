@@ -149,6 +149,23 @@
    ]
   },
   {
+   "key": "tutControl",
+   "steps": [
+    [
+     "co1",
+     "ct-loop"
+    ],
+    [
+     "co2",
+     "ct-margins"
+    ],
+    [
+     "co3",
+     "ct-spectrum"
+    ]
+   ]
+  },
+  {
    "key": "tutArduino",
    "steps": [
     [
@@ -275,6 +292,44 @@
     [
      "di5",
      "di-errors"
+    ]
+   ]
+  },
+  {
+   "key": "tutPlc",
+   "steps": [
+    [
+     "pl1",
+     "pl-ladder"
+    ],
+    [
+     "pl2",
+     "pl-edit"
+    ],
+    [
+     "pl3",
+     "pl-states"
+    ],
+    [
+     "pl4",
+     "pl-machines"
+    ]
+   ]
+  },
+  {
+   "key": "tutPower",
+   "steps": [
+    [
+     "pw1",
+     "pw-motor"
+    ],
+    [
+     "pw2",
+     "pw-short"
+    ],
+    [
+     "pw3",
+     "pw-phasor"
     ]
    ]
   },
@@ -456,9 +511,9 @@
  "teasers": [
   "tutStart",
   "tutArduino",
-  "tutBoards",
-  "tutWifi",
+  "tutPlc",
   "tutScope",
-  "tutFpga"
+  "tutControl",
+  "tutPower"
  ]
 }

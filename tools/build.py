@@ -188,8 +188,14 @@ CARD_ICONS = [
     '<path d="M6 18c10-10 26-10 36 0" stroke="#1a6bff" stroke-width="3.5"/><path d="M12 25c7-7 17-7 24 0" stroke="#1a6bff" stroke-width="3.5"/><path d="M18 32c3.5-3.5 8.5-3.5 12 0" stroke="#1a6bff" stroke-width="3.5"/><circle cx="24" cy="39" r="3.5" fill="#ffcc00" stroke="#ff9500" stroke-width="2"/>',
     # Bringing circuits over: a file's circuit going onto the board
     '<path class="ink" d="M20 6H8v36h12" stroke-width="3.5"/><path d="M6 24h22M21 16l8 8-8 8" stroke="#ff9500" stroke-width="3.5"/><path d="M34 8v8l-4 3 8 5-8 5 4 3v8" stroke="#1a6bff" stroke-width="3.5"/>',
+    # Control: a block diagram, its output coming back to the sum
+    '<circle class="ink" cx="11" cy="17" r="6" stroke-width="3.5"/><rect x="24" y="9" width="16" height="16" rx="3" fill="#af52de" fill-opacity="0.18" stroke="#af52de" stroke-width="3.5"/><path class="ink" d="M17 17h7M40 17h5" stroke-width="3"/><path d="M43 17v21H11V24" stroke="#af52de" stroke-width="3"/><path d="M7.5 28L11 23.5l3.5 4.5" stroke="#af52de" stroke-width="3"/>',
+    # PLC: a ladder, with one rung alive
+    '<path class="ink" d="M7 5v38M41 5v38" stroke-width="3.5"/><path class="ink" d="M7 34h11M30 34h11M18 28v12M30 28v12" stroke-width="3"/><path d="M7 15h9M22 15h7M16 9v12M22 9v12M37 15h4M32 9c-4 3.5-4 8.5 0 12M34 9c4 3.5 4 8.5 0 12" stroke="#34c759" stroke-width="3.5"/>',
+    # Three-phase power: three sines
+    '<path d="M4 24C9 6 14 6 19 24s10 18 15 0 8-15 10-12" stroke="#ff3b30" stroke-width="3.5"/><path d="M4 14c4-7 7-2 11 10s10 18 15 0 8-15 13-6" stroke="#ff9500" stroke-width="3.5"/><path d="M4 34c4 6 7 2 11-10s9-18 14 0 9 17 15 8" stroke="#1a6bff" stroke-width="3.5"/>',
 ]
-CARD_ORDER = [1, 2, 3, 4, 10, 13, 14, 11, 12, 5, 6, 7, 8, 9, 15]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
+CARD_ORDER = [1, 2, 3, 4, 10, 13, 14, 11, 12, 16, 17, 18, 5, 6, 7, 8, 9, 15]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
 
 
 def cards(T, level='h3'):

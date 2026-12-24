@@ -18,7 +18,7 @@ def clip(name, setup='', quality=None, fps=None, start=None):
     return add
 
 
-PART = '#parts .part[data-type="{}"]'                          # a part's button in the dock
+DOCK = '#parts .part[data-type="{}"]'                          # a part's button in the dock
 
 # ---- Circuits the scenes start from (the examples' builder, js/examples.js) -------------------------
 BLANK = "await H.custom('Untitled', () => {});\n"
@@ -178,11 +178,11 @@ def _(c):
 
 @clip('start-parts', BLANK)
 def _(c):
-    c.tap(PART.format('resistor'), 600)
+    c.tap(DOCK.format('resistor'), 600)
     c.tap((430, 280), 600)
     c.tap((610, 280), 500)
     c.key('Escape'); c.wait(300)
-    c.tap(PART.format('capacitor'), 600)
+    c.tap(DOCK.format('capacitor'), 600)
     c.tap((520, 400), 600)
     c.key('Escape'); c.wait(900)
 
@@ -671,7 +671,7 @@ def _(c):
 
 @clip('di-find', "await H.example('Counter with display'); H.panel(false); H.A().editor.fit(false); H.zoom(0.8);\n" + NO_TOAST)
 def _(c):
-    c.tap('#btn-search', 700, after=500)
+    c.tap('#btn-search', 700, after=1200)
     c.tap('#search', 400, after=200)
     c.type('shift', delay=140); c.wait(900)
     c.key('Enter'); c.wait(500)
@@ -884,3 +884,107 @@ def _(c):
     fc.value.set_files({'name': 'Two-stage amplifier.cir', 'mimeType': 'text/plain', 'buffer': NETLIST.encode()})
     c.wait(2400)
     c.js("H.A().editor.fit(true)"); c.wait(1800)
+
+
+# ---- Signals and control ------------------------------------------------------------------------------
+def value(c, key, text, after=300):
+    """Type a value into a field of the parameters."""
+    c.tap(f'#insp .irow[data-key="{key}"] input', 600, after=150); c.key('Control+A'); c.wait(150)
+    c.type(text, delay=130); c.key('Enter'); c.wait(after)
+
+
+@clip('ct-loop', "await H.example('PID control loop', { scope: true }); H.panel(true); H.A().editor.fit(false);\n" + NO_TOAST)
+def _(c):
+    c.tap(c.part('sigpid:1'), 600, after=400)
+    value(c, 'ki', '0'); value(c, 'kd', '0')
+    c.tap('#btn-reset', 600, after=2600)
+    value(c, 'ki', '2.5'); value(c, 'kd', '1')
+    c.tap('#btn-reset', 600, after=4200)
+
+
+def analysis_view(c, name, after=1300):
+    c.tap(c.el("document.querySelector('#analysis .instr-body button.dd, #analysis .instr-body [aria-haspopup]')"), 600, after=400)
+    c.tap(c.el(f"CLIP.text('#pick-menu .mi', {name!r})"), 500, after=after)
+
+
+@clip('ct-margins', "await H.example('How far from swinging'); await H.sleep(700);\nH.A().closeSheets(); await H.sleep(300); H.A().analysisCfg().ctlView = 'step'; H.A().setAnalysis('tran'); await H.sleep(500);\n" + NO_TOAST)
+def _(c):
+    c.tap('#btn-mode', 600, after=500)
+    c.tap(c.el("CLIP.text('#mode-menu .mi', 'Loop analysis')"), 600, after=1500)
+    analysis_view(c, 'Bode'); analysis_view(c, 'Nyquist'); analysis_view(c, 'Root locus', 2200)
+
+
+@clip('ct-spectrum', "const ex = EXAMPLES.find((e) => e.name === 'Spectrum of a noisy signal'); await H.example(ex.name, { scope: true }); H.panel(false); if (H.$('#scope-spec').getAttribute('aria-pressed') === 'true') H.$('#scope-spec').click(); H.A().editor.fit(false); await H.sleep(300); H.zoom(1.6); await H.sleep(300);\n" + NO_TOAST)
+def _(c):
+    c.wait(1700)
+    c.tap('#scope-spec', 700, after=1500)
+    b = c.page.evaluate("() => { const r = document.querySelector('#scope-canvas').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }")
+    c.hover([(b[0] + b[2] * k, b[1] + b[3] * 0.45) for k in (0.15, 0.29, 0.6)], 2200); c.wait(1300)
+
+
+# ---- PLC ------------------------------------------------------------------------------------------------
+def plc(name, view='ladder', x1=0.5, start=''):
+    return f"await H.example({name!r}); H.panel(false); {start} H.A().openPlc(CLIP.part('plc:1')); await H.sleep(500); H.$('[data-seg=\"plcview\"] [data-value=\"{view}\"]').click(); await H.sleep(300); H.fitTo(0.015, {x1}, 2); await H.sleep(500);\n" + NO_TOAST
+
+
+@clip('pl-ladder', "await H.example('Start and stop'); H.panel(false); H.fitTo(0.015, 0.5, 2); await H.sleep(400);\n" + NO_TOAST)
+def _(c):
+    c.dbl(c.part('plc:1'), 700, after=1000)
+    c.js('H.fitTo(0.015, 0.5, 2)'); c.wait(400)
+    c.move(c.part('button:1'), 700); c.page.mouse.down(); c.wait(700); c.page.mouse.up(); c.wait(1900)
+    c.move(c.part('button:2'), 600); c.page.mouse.down(); c.wait(600); c.page.mouse.up(); c.wait(1500)
+
+
+@clip('pl-edit', plc('Stairway light'))
+def _(c):
+    c.tap(c.el("document.querySelector('.lad [data-p=\"r0.1\"]')"), 700, after=500)
+    c.tap(c.el("[...document.querySelectorAll('#plc-props label')].find((l) => l.textContent.trim() === 'Time').querySelector('input')"), 600, after=200)
+    c.key('Control+A'); c.wait(200); c.type('2s', delay=200); c.key('Enter'); c.wait(500)
+    a = c.el("document.querySelector('[data-tool=\"nc\"]')"); b = c.page.evaluate("() => { const r = document.querySelector('.lad[data-r=\"0\"]').getBoundingClientRect(); return [r.left + 16, r.top + 38]; }")
+    c.drag(a, b, 1100, after=700)
+    c.tap(c.el("document.querySelector('#plc-props input')"), 500, after=200); c.key('Control+A'); c.type('I0.1', delay=140); c.key('Enter'); c.wait(500)
+    c.move(c.part('button:1'), 800); c.page.mouse.down(); c.wait(500); c.page.mouse.up(); c.wait(3300)
+
+
+@clip('pl-states', plc('Traffic lights', 'states', start='H.A().resetSim?.();'))
+def _(c):
+    c.wait(500)
+    c.js("const m = CLIP.part('m_cross:1'), ed = H.A().editor, k = 19; ed.animateTo(k, 270 - m.x * k, 330 - m.y * k, true)"); c.wait(900)
+    p = c.page.evaluate("() => { const m = CLIP.part('m_cross:1'); return CLIP.world(m.x + 6.6, m.y + 6.6); }")
+    c.move(p, 800); c.page.mouse.down(); c.wait(500); c.page.mouse.up()
+    c.move((p[0] - 60, p[1] + 60), 500); c.wait(8000)
+
+
+@clip('pl-machines', "await H.example('Lift for three floors'); H.panel(false); H.A().editor.fit(false);\n" + NO_TOAST)
+def _(c):
+    def call(n):
+        p = c.page.evaluate("(y) => { const m = CLIP.part('m_lift:1'); return CLIP.world(m.x + 3.4, m.y + y - 1.4); }", {1: 6.2, 2: 0.2, 3: -5.8}[n])
+        c.move(p, 700); c.page.mouse.down(); c.wait(450); c.page.mouse.up()
+    c.wait(400); call(3); c.wait(700); call(2)
+    c.move((560, 540), 700); c.wait(8200)
+
+
+# ---- Three-phase power ------------------------------------------------------------------------------------
+@clip('pw-motor', "await H.example('Starting a motor', { scope: true }); H.panel(false); H.A().editor.fit(false);\n" + NO_TOAST)
+def _(c):
+    c.tap('#btn-reset', 700, after=300)
+    c.move(c.part('im3:1', 0, 70), 800); c.wait(5200)
+
+
+@clip('pw-short', "await H.example('A short circuit', { scope: true }); H.panel(false); H.A().settings.scopeH = 190; H.A().layoutPanels(); await H.sleep(300); H.A().editor.fit(false); await H.sleep(300); H.zoom(1.35); await H.sleep(300);\n" + NO_TOAST)
+def _(c):
+    c.tap('#btn-reset', 700, after=300)
+    c.move(c.part('fault3:1', -60, 40), 800); c.wait(5200)
+
+
+@clip('pw-phasor', "await H.example('Phasors of a three-phase load'); H.panel(false); H.A().editor.fit(false); await H.sleep(300);\n" + NO_TOAST)
+def _(c):
+    c.wait(500)
+    c.tap('#res-table', 800, after=900)
+    for _ in range(12):
+        c.js("H.$('#analysis .instr-body').scrollTop += 9"); c.wait(30)
+    c.wait(900)
+    c.tap(c.el("CLIP.text('#analysis button', 'Tip to tail')"), 700, after=1700)
+    for k in ('Z1 · I1', 'Z1 · I2', 'Z1 · I3'):
+        c.tap(c.el(f"CLIP.text('#analysis .ph-pick button', {k!r})"), 450, after=350)
+    c.wait(1300)
