@@ -137,6 +137,14 @@
     [
      "sc4",
      "sc-phasor"
+    ],
+    [
+     "sc5",
+     "sc-sweep"
+    ],
+    [
+     "sc6",
+     "sc-monte"
     ]
    ]
   },
@@ -158,6 +166,10 @@
     [
      "ar4",
      "ar-sensor"
+    ],
+    [
+     "ar5",
+     "ar-mega"
     ]
    ]
   },
@@ -179,6 +191,44 @@
     [
      "bl4",
      "bl-text"
+    ]
+   ]
+  },
+  {
+   "key": "tutBoards",
+   "steps": [
+    [
+     "bo1",
+     "bd-pico"
+    ],
+    [
+     "bo2",
+     "bd-prompt"
+    ],
+    [
+     "bo3",
+     "bd-dac"
+    ]
+   ]
+  },
+  {
+   "key": "tutWifi",
+   "steps": [
+    [
+     "wf1",
+     "wf-page"
+    ],
+    [
+     "wf2",
+     "wf-internet"
+    ],
+    [
+     "wf3",
+     "wf-now"
+    ],
+    [
+     "wf4",
+     "wf-module"
     ]
    ]
   },
@@ -365,6 +415,10 @@
     [
      "sa4",
      "sv-kicad"
+    ],
+    [
+     "sa5",
+     "sv-import"
     ]
    ]
   },
@@ -402,9 +456,9 @@
  "teasers": [
   "tutStart",
   "tutArduino",
-  "tutBlocks",
-  "tutFpga",
+  "tutBoards",
+  "tutWifi",
   "tutScope",
-  "tutReal"
+  "tutFpga"
  ]
 }

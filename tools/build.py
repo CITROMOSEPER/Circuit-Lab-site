@@ -33,7 +33,7 @@ for lang, extra in json.loads((ROOT / 'content' / 'strings-pages.json').read_tex
 SITE = json.loads((ROOT / 'content' / 'site.json').read_text(encoding='utf-8'))
 LANGS = SITE['langs']                       # [code, own name, English name]
 PAGES = ['', 'features/', 'tutorials/', 'support/', 'privacy/']
-PRIVACY_SECTIONS = 8                        # pv1t/pv1p … in strings-pages.json
+PRIVACY_SECTIONS = [1, 2, 3, 4, 5, 6, 9, 7, 8]                        # pv1t/pv1p … in strings-pages.json
 PARA = '\n\n'                               # between paragraphs in a text
 
 e = lambda s: html.escape(s, quote=True)
@@ -182,8 +182,14 @@ CARD_ICONS = [
     '<rect class="ink" x="10" y="10" width="28" height="28" rx="4" stroke-width="3.5"/><path class="ink" d="M4 17h6M4 24h6M4 31h6M38 17h6M38 24h6M38 31h6M17 4v6M24 4v6M31 4v6M17 38v6M24 38v6M31 38v6" stroke-width="3"/><path d="M18 18h4v4h-4zM26 26h4v4h-4zM26 18h4v4h-4z" fill="#34c759" stroke="#34c759" stroke-width="2"/><path d="M18 26h4v4h-4z" stroke="#34c759" stroke-width="2"/>',
     # Blocks: two that fit together
     '<path d="M6 8h34v13H23l-2.5 3.5h-5L13 21H6z" fill="#ff9500" fill-opacity="0.22" stroke="#ff9500" stroke-width="3.5"/><path d="M6 27h5l2.5 3.5h9L25 27h17v13H6z" fill="#1a6bff" fill-opacity="0.18" stroke="#1a6bff" stroke-width="3.5"/>',
+    # Pico and ESP32: a small board with its prompt
+    '<rect class="ink" x="12" y="4" width="24" height="40" rx="4" stroke-width="3.5"/><path class="ink" d="M6 13h6M6 21h6M6 29h6M6 37h6M36 13h6M36 21h6M36 29h6M36 37h6" stroke-width="3"/><path d="M19 17l6 5-6 5" stroke="#34c759" stroke-width="3.5"/><path d="M25 32h5" stroke="#34c759" stroke-width="3.5"/>',
+    # Wi-Fi and Bluetooth: waves from a node
+    '<path d="M6 18c10-10 26-10 36 0" stroke="#1a6bff" stroke-width="3.5"/><path d="M12 25c7-7 17-7 24 0" stroke="#1a6bff" stroke-width="3.5"/><path d="M18 32c3.5-3.5 8.5-3.5 12 0" stroke="#1a6bff" stroke-width="3.5"/><circle cx="24" cy="39" r="3.5" fill="#ffcc00" stroke="#ff9500" stroke-width="2"/>',
+    # Bringing circuits over: a file's circuit going onto the board
+    '<path class="ink" d="M20 6H8v36h12" stroke-width="3.5"/><path d="M6 24h22M21 16l8 8-8 8" stroke="#ff9500" stroke-width="3.5"/><path d="M34 8v8l-4 3 8 5-8 5 4 3v8" stroke="#1a6bff" stroke-width="3.5"/>',
 ]
-CARD_ORDER = [1, 2, 3, 4, 10, 11, 12, 5, 6, 7, 8, 9]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
+CARD_ORDER = [1, 2, 3, 4, 10, 13, 14, 11, 12, 5, 6, 7, 8, 9, 15]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
 
 
 def cards(T, level='h3'):
@@ -345,7 +351,7 @@ def privacy_body(lang, T, here):
     # Paragraphs are separated by blank lines in the text.
     paras = lambda k: ''.join(f'<p>{p}</p>' for p in T(k).split(PARA))
     sections = ''.join(f'<section><h2 class="display">{T(f"pv{i}t")}</h2>{paras(f"pv{i}p")}</section>'
-                       for i in range(1, PRIVACY_SECTIONS + 1))
+                       for i in PRIVACY_SECTIONS)
     note = '' if lang == 'en' else f'<p class="policy-note">{T("privEn")} <a href="{here.rsplit(lang + "/", 1)[0]}privacy/" hreflang="en" lang="en">English</a></p>'
     return f'''<section class="block first">
     <div class="wrap">

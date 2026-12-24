@@ -740,3 +740,147 @@ def _(c):
     c.wait(300)
     c.tap('[data-seg="format"] [data-value="kicad"]', 700, after=1400)
     c.tap('[data-seg="format"] [data-value="spice"]', 600, after=1500)
+
+
+# ---- The Mega, the Pico and the ESP32 ---------------------------------------------------------------
+# (a board of the ESP32's kind starts in a few seconds: a scene waits for what it is about to show)
+ONLINE = "for (let i = 0; i < 120 && !H.A().circuit.components.some((c) => H.A().elOf(c)?.st.ip); i++) await H.sleep(250);\n"
+
+
+def press(c, ref, ms=420, after=500):
+    """A push button of the circuit, held long enough for its board to see it."""
+    c.move(c.part(ref), 600)
+    c.page.mouse.down(); c.wait(ms); c.page.mouse.up(); c.wait(after)
+
+
+def in_page(c, text):
+    """A link or a button of a board's own web page (it is in a frame), on the screen."""
+    b = c.page.frame_locator('#np-frame').get_by_text(text, exact=True).first.bounding_box(timeout=15000)
+    return b['x'] + b['width'] / 2, b['y'] + b['height'] / 2
+
+
+@clip('ar-mega', "await H.example('Step sequencer'); H.panel(false); await H.sleep(1200); await H.fly([-42, -4, 42, 47], 0); await H.sleep(2000); await H.fly([-42, -4, 42, 47], 0);\n" + NO_TOAST)
+def _(c):
+    c.wait(1200)
+    for k in (2, 4, 7):
+        press(c, f'button:{k}', 500, 700)
+    c.wait(1800)
+
+
+@clip('bd-pico', "await H.board('Pico dimmer', { low: '20%' }); await H.sleep(1500);\n" + QUIET)
+def _(c):
+    c.wait(700)
+    pick(c, '500', '90')
+    c.tap('#cd-upload', 600, after=1500)
+    c.move(c.part('pico:1', 0, 40), 700); c.wait(2600)
+
+
+@clip('bd-prompt', "await H.board('Pico dimmer', { low: '46%' }); await H.sleep(1500);\n" + QUIET)
+def _(c):
+    c.tap('#code [data-value="serial"]', 600, after=900)
+    c.tap('#cd-stop', 600, after=900)
+    c.tap('#cd-line', 500, after=200)
+    c.type('knob.read_u16()', delay=60); c.key('Enter'); c.wait(1300)
+    c.type('led.duty_u16(0)', delay=60); c.key('Enter'); c.wait(1700)
+
+
+@clip('bd-dac', "await H.example('ESP32 waveforms', { scope: true }); H.panel(false); await H.sleep(200); H.A().editor.fit(false); H.fly([-19, -8, 13, 8], 0); for (let i = 0; i < 100 && !(H.A().sim.t > 0.6); i++) await H.sleep(250); await H.sleep(2500);\n" + NO_TOAST)
+def _(c):
+    c.wait(900)
+    c.move(c.part('esp32:1', -30, 30), 700)
+    c.wait(3600)
+
+
+# ---- Wi-Fi and Bluetooth ----------------------------------------------------------------------------
+@clip('wf-page', "await H.example('ESP32 web switch');\n" + ONLINE + "await H.sleep(2500); H.fitTo(0.29, 0.97); await H.sleep(300);\n" + NO_TOAST)
+def _(c):
+    c.tap(c.part('esp32:1', 0, 40), 700, after=700)
+    c.tap(c.text('#inspector button', 'Web page'), 700, after=300)
+    at = in_page(c, 'On'); c.wait(700)
+    c.tap(at, 700, after=300)
+    c.page.frame_locator('#np-frame').get_by_text('on', exact=True).first.wait_for(timeout=15000); c.wait(700)
+    c.tap('#netpage [data-close]', 600, after=2000)
+
+
+@clip('wf-internet', "await H.example('Outdoor thermometer');\n" + "for (let i = 0; i < 160 && !H.byText('button', 'Allow')?.offsetParent; i++) await H.sleep(250);\nH.fitTo(0.29, 0.97); await H.sleep(300);\n" + NO_TOAST)
+def _(c):
+    c.wait(900)
+    c.tap(c.el("[...document.querySelectorAll('button')].find((e) => e.offsetParent && e.textContent.trim() === 'Allow')"), 800, after=600)
+    c.page.wait_for_function("Lan.log.some(([, s]) => /200/.test(s))", timeout=30000)
+    c.move(c.part('oled:1', 0, 90), 700); c.wait(2600)
+
+
+@clip('wf-now', "await H.example('ESP-NOW remote'); H.panel(false); H.fitTo(0.03, 0.97); await H.sleep(9000);\n" + NO_TOAST)
+def _(c):
+    c.wait(400)
+    press(c, 'button:1', 700, 2300)
+    press(c, 'button:1', 700, 2300)
+
+
+@clip('wf-module', "await H.example('Wi-Fi thermometer');\n" + ONLINE + "await H.sleep(2500);\n" + NO_TOAST)
+def _(c):
+    c.tap(c.part('wifimodule:1'), 700, after=700)
+    c.tap(c.text('#inspector button', 'Web page'), 700, after=300)
+    at = in_page(c, 'On'); c.wait(700)
+    c.tap(at, 700, after=300)
+    c.page.frame_locator('#np-frame').get_by_text('The light is on.').first.wait_for(timeout=20000); c.wait(700)
+    c.tap('#netpage [data-close]', 600, after=1800)
+
+
+# ---- Sweeps of a value, Monte Carlo, and circuits from other programs -------------------------------
+AS_TIME = "H.A().closeSheets(); await H.sleep(300); H.A().setAnalysis('tran'); await H.sleep(500);\n"
+
+
+def over_plot(c, sel='#analysis canvas', n=0):
+    b = c.page.evaluate("([s, n]) => { const r = [...document.querySelectorAll(s)].filter((e) => e.offsetParent)[n].getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }", [sel, n])
+    c.hover([(b[0] + b[2] * k, b[1] + b[3] * 0.5) for k in (0.2, 0.45, 0.7, 0.5)], 2600)
+
+
+@clip('sc-sweep', "await H.example('Damping, step by step'); await H.sleep(800);\n" + AS_TIME + NO_TOAST)
+def _(c):
+    c.tap('#btn-mode', 600, after=500)
+    c.tap(c.el("CLIP.text('#mode-menu .mi', 'Parameter sweep')"), 600, after=2200)
+    over_plot(c); c.wait(900)
+
+
+@clip('sc-monte', "await H.example('Two hundred filters'); await H.sleep(800);\n" + AS_TIME + NO_TOAST)
+def _(c):
+    c.tap('#btn-mode', 600, after=500)
+    c.tap(c.el("CLIP.text('#mode-menu .mi', 'Monte Carlo')"), 600, after=1800)
+    over_plot(c); c.wait(300)
+    for _ in range(13):
+        c.js("H.$('#analysis .instr-body').scrollTop += 42"); c.wait(35)
+    c.wait(2600)
+
+
+NETLIST = """* A two-stage amplifier
+V1 vcc 0 9
+Vin in 0 SIN(0 0.01 1k)
+C1 in b1 1u
+R1 vcc b1 100k
+R2 b1 0 22k
+R3 vcc c1 4.7k
+R4 e1 0 1k
+Q1 c1 b1 e1 2N3904
+C2 c1 b2 1u
+R5 vcc b2 100k
+R6 b2 0 22k
+R7 vcc c2 4.7k
+R8 e2 0 1k
+Q2 c2 b2 e2 2N3904
+C3 c2 out 1u
+R9 out 0 10k
+.model 2N3904 NPN(IS=6.73f BF=416 VAF=74 CJE=4.5p CJC=3.6p TF=301p)
+.end
+"""
+
+
+@clip('sv-import', BLANK)
+def _(c):
+    c.tap('#btn-menu', 450, after=350)
+    c.move('[data-act="import"]', 500); c.wait(400)
+    with c.page.expect_file_chooser() as fc:
+        c.page.mouse.down(); c.wait(90); c.page.mouse.up()
+    fc.value.set_files({'name': 'Two-stage amplifier.cir', 'mimeType': 'text/plain', 'buffer': NETLIST.encode()})
+    c.wait(2400)
+    c.js("H.A().editor.fit(true)"); c.wait(1800)

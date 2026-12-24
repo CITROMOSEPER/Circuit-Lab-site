@@ -71,7 +71,7 @@ window.H = (() => {
     if (name) await example(name);
     panel(false);
     $('.cd-low').style.setProperty('--low', low);
-    if (open) { A().openCode(A().circuit.components.find((c) => ['uno', 'nano', 'fpga'].includes(c.type))); await sleep(name && /light|sweep|once|list|game|room/i.test(name) ? 2500 : 900); }
+    if (open) { A().openCode(A().circuit.components.find((c) => TYPES[c.type].board)); await sleep(name && /light|sweep|once|list|game|room/i.test(name) ? 2500 : 900); }
     fitTo(0.015, x1); await sleep(500);
     $('#toast').classList.remove('on');
   }
