@@ -318,6 +318,8 @@ a.more svg { width: 18px; height: 18px; }
 .teaser:hover img { transform: translateY(-3px); }
 .teaser span { font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 20px; }
 .teaser:hover { color: var(--accent); }
+.teasers.sound { grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 32px 24px; }
+.teaser p { margin: -4px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
 .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
 .topic { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 26px 28px 18px; display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 90px; }
 .topic h2 { margin: 0; font-weight: 700; font-size: 24px; letter-spacing: -0.01em; }

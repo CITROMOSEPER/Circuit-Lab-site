@@ -726,6 +726,54 @@ def _(c):
     c.tap(c.el("document.querySelectorAll('#inspector .transport button')[2]"), 200, after=1600)
 
 
+# Music and synthesizers. The synthesizer's sound isn't recorded, so its steps are longer here, and it keeps up while the clip is made.
+SYNTH = "await H.example('Analog synthesizer'); H.panel(false); H.A().circuit.settings.dt = 1 / 12000; H.A().live();\n"
+KNOB = "(() => { const k = H.A().circuit.components.find((c) => c.type === 'knob' && c.props.label === '%s' && c.y > %d && c.x > %d); return CLIP.world(k.x, k.y); })()"
+SLIDE = "(() => { const k = CLIP.part('slider:%d'), m = 2 ** k.props.bits - 1; return CLIP.world(k.x - 2.7 + 5 * %s / m, k.y); })()"          # (its knob, now or at a value)
+
+
+@clip('so-effects', "await H.example('Music through effects', { scope: true }); H.panel(false); H.A().settings.scopeH = 200; H.A().layoutPanels(); await H.fly([27, -16, 65, 7], 0); await H.sleep(2500);\n" + NO_TOAST)
+def _(c):
+    c.wait(700)
+    p = c.part('pot:1'); c.move(p, 700); c.page.mouse.down(); c.wait(750); c.move((p[0] + 60, p[1]), 1300); c.page.mouse.up(); c.wait(2400)          # (held, then dragged: its wiper)
+    c.js("await H.fly([-3, 30, 36, 46], 1500)"); c.wait(500)
+    c.drag(c.page.evaluate(SLIDE % (1, 'k.props.value')), c.page.evaluate(SLIDE % (1, '13')), 1500, after=2200)
+
+
+@clip('so-synth', SYNTH + "await H.fly([26, -3, 102, 43], 0); await H.sleep(2500);\n" + NO_TOAST)
+def _(c):
+    c.wait(900)
+    p = c.page.evaluate(KNOB % ('Cut-off', -1, 49)); c.drag(p, (p[0], p[1] - 45), 1100, after=700)
+    c.drag((p[0], p[1]), (p[0], p[1] + 30), 900, after=500)
+    k = c.part('keyboard:1')
+    c.page.keyboard.down('Shift')
+    for dx in (-60, -12, 34): c.tap((k[0] + dx, k[1] + 32), 420, after=450)
+    c.page.keyboard.up('Shift'); c.wait(1600)
+
+
+@clip('so-seq', SYNTH + "await H.fly([26, -3, 102, 43], 0); Instruments.open(H.A(), CLIP.part('keyboard:1')); await H.sleep(500); { const p = [...Instruments.panels.values()][0]; p.root.querySelector('.seq-big').click(); } await H.sleep(1500);\n" + NO_TOAST)
+def _(c):
+    c.wait(700)
+    r = c.page.evaluate("() => { const r = document.querySelector('.instr.full .seq-roll canvas').getBoundingClientRect(); return [r.left, r.top]; }")
+    at = lambda step, row: (r[0] + 46 + (step + .5) * 24, r[1] + 20 + (row + .5) * 14)
+    for s, y in ((32, 12), (33, 9), (34, 7)): c.tap(at(s, y), 480, after=250)
+    c.drag(at(35, 5), at(37, 5), 800, after=2600)
+
+
+@clip('so-digital', """await H.custom('Digital control', (b) => {
+  b.c('vco', 0, 0, { dig: true, fbits: 10, pbits: 8 }); const q = termPos({ type: 'vco', x: 0, y: 0, rot: 0, props: { dig: true } });
+  const s = (y, k, bits, value) => { b.c('slider', -14, y, { bits, value }); b.w(-10, y, -7 - k, y); b.w(-7 - k, y, -7 - k, q[k][1]); b.w(-7 - k, q[k][1], ...q[k]); };
+  s(q[1][1] - 5, 0, 10, 300); s(q[1][1], 1, 8, 128); s(q[1][1] + 5, 2, 4, 0);
+  const o = b.w(...q[7], 10, q[7][1]); b.r(10, q[7][1] + 2, 10000, 1); b.gnd(10, q[7][1] + 4);
+  return { traces: [{ id: o, kind: 'v' }] };
+}, { scope: true, sim: { dt: 2e-5, speed: 40 }, timeDiv: 0.001 }); H.panel(false); H.A().settings.scopeH = 200; H.A().layoutPanels(); await H.sleep(300); await H.fly([-20, -12, 14, 9], 0); await H.sleep(1200);\n""" + NO_TOAST)
+def _(c):
+    c.wait(700)
+    for n, to in ((1, 800), (2, 40), (3, 8)):
+        c.drag(c.page.evaluate(SLIDE % (n, 'k.props.value')), c.page.evaluate(SLIDE % (n, to)), 1200, after=1700)
+
+
+
 # ---- Results on the circuit, other programs --------------------------------------------------------------------
 @clip('sc-phasor', "await H.custom('RC low-pass', (b) => { b.c('ac', 0, 0, { amp: 5, f: 200 }); b.c('resistor', 9, -6, { r: 1000 }); b.c('capacitor', 24, 0, { c: 1e-6 }, 1); b.gnd(0, 5, 24, 5); b.w(0, -2, 0, -6, 7, -6); b.w(11, -6, 24, -6, 24, -2); b.w(0, 2, 0, 5); b.w(24, 2, 24, 5); }); H.panel(false); H.fitTo(0.16, 0.92); await H.sleep(300);\n" + NO_TOAST)
 def _(c):

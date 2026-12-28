@@ -389,6 +389,22 @@
     [
      "so2",
      "so-file"
+    ],
+    [
+     "so3",
+     "so-effects"
+    ],
+    [
+     "so4",
+     "so-synth"
+    ],
+    [
+     "so5",
+     "so-seq"
+    ],
+    [
+     "so6",
+     "so-digital"
     ]
    ]
   },

@@ -196,8 +196,10 @@ CARD_ICONS = [
     '<path d="M4 24C9 6 14 6 19 24s10 18 15 0 8-15 10-12" stroke="#ff3b30" stroke-width="3.5"/><path d="M4 14c4-7 7-2 11 10s10 18 15 0 8-15 13-6" stroke="#ff9500" stroke-width="3.5"/><path d="M4 34c4 6 7 2 11-10s9-18 14 0 9 17 15 8" stroke="#1a6bff" stroke-width="3.5"/>',
     # A production line: a part under the drill, others on the belt
     '<path class="ink" d="M4 33h40" stroke-width="3.5"/><circle class="ink" cx="10" cy="40" r="3.5" stroke-width="3"/><circle class="ink" cx="24" cy="40" r="3.5" stroke-width="3"/><circle class="ink" cx="38" cy="40" r="3.5" stroke-width="3"/><path class="ink" d="M18 5h12v8H18zM24 13v7" stroke-width="3.5"/><rect x="19" y="24" width="10" height="9" rx="1.5" fill="#ff3b30" fill-opacity="0.25" stroke="#ff3b30" stroke-width="3"/><rect x="4" y="24" width="9" height="9" rx="1.5" fill="#1a6bff" fill-opacity="0.2" stroke="#1a6bff" stroke-width="3"/><rect x="35" y="24" width="9" height="9" rx="1.5" fill="#34c759" fill-opacity="0.2" stroke="#34c759" stroke-width="3"/>',
+    # Music: a few keys, one of them down, and the sound above them
+    '<rect class="ink" x="5" y="20" width="38" height="23" rx="4" stroke-width="3.5"/><path d="M14.5 36v6h9v-6z" fill="#0a84ff" fill-opacity="0.35"/><path class="ink" d="M14.5 34v9M24 34v9M33.5 34v9" stroke-width="3"/><path class="ink" d="M14.5 21v11M33.5 21v11" stroke-width="6" stroke-linecap="butt"/><path d="M6 10c3-7 6-7 9 0s6 7 9 0 6-7 9 0 6 7 9 0" stroke="#0a84ff" stroke-width="3.5"/>',
 ]
-CARD_ORDER = [1, 2, 3, 4, 10, 13, 14, 11, 12, 16, 17, 19, 18, 5, 6, 7, 8, 9, 15]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
+CARD_ORDER = [1, 2, 3, 4, 10, 13, 14, 11, 12, 16, 17, 19, 18, 20, 5, 6, 7, 8, 9, 15]       # the cards f{n}t/f{n}p and CARD_ICONS[n - 1], as they are shown
 
 
 def cards(T, level='h3'):
@@ -232,6 +234,10 @@ def home_body(lang, T, here):
     teasers = ''.join(
         f'<a class="teaser" href="{here}tutorials/#{tu["key"]}"><img data-shot="{tu["steps"][0][1]}" src="{{ROOT}}img/shots/{tu["steps"][0][1]}-light.webp" alt="" width="1536" height="960" loading="lazy"><span>{T(tu["key"])}</span></a>'
         for tu in SITE['tutorials'] if tu['key'] in SITE['teasers'])
+    # what can be heard: the clips and texts of the Sound tutorial's steps
+    sound = ''.join(
+        f'<a class="teaser" href="{here}tutorials/#tutSound"><img data-shot="{shot}" src="{{ROOT}}img/shots/{shot}-light.webp" alt="" width="1536" height="960" loading="lazy"><span>{T(k + "T")}</span><p>{T(k + "P")}</p></a>'
+        for k, shot in next(tu for tu in SITE['tutorials'] if tu['key'] == 'tutSound')['steps'] if k in ('so3', 'so4', 'so5', 'so6'))
     return f'''<section class="hero" id="top">
     <div class="wrap">
       <div class="hero-text">
@@ -265,6 +271,16 @@ def home_body(lang, T, here):
       </div>
       {cards(T)}
       <a class="more" href="{here}features/">{T('seeAll')} {ARROW}</a>
+    </div>
+  </section>
+
+  <section class="block" id="sound">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display">{T('sndTitle')}</h2>
+        <p>{T('sndLead')}</p>
+      </div>
+      <div class="teasers sound">{sound}</div>
     </div>
   </section>
 
