@@ -307,12 +307,20 @@
      "pl-edit"
     ],
     [
+     "pl5",
+     "pl-fbd"
+    ],
+    [
      "pl3",
      "pl-states"
     ],
     [
      "pl4",
      "pl-machines"
+    ],
+    [
+     "pl6",
+     "pl-mps"
     ]
    ]
   },
@@ -347,6 +355,10 @@
     [
      "re3",
      "re-part"
+    ],
+    [
+     "re4",
+     "re-pins"
     ]
    ]
   },

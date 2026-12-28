@@ -937,13 +937,28 @@ def _(c):
 
 @clip('pl-edit', plc('Stairway light'))
 def _(c):
-    c.tap(c.el("document.querySelector('.lad [data-p=\"r0.1\"]')"), 700, after=500)
+    c.tap(c.el("document.querySelector('#plc-body [data-p=\"l0.o\"]')"), 700, after=600)
     c.tap(c.el("[...document.querySelectorAll('#plc-props label')].find((l) => l.textContent.trim() === 'Time').querySelector('input')"), 600, after=200)
     c.key('Control+A'); c.wait(200); c.type('2s', delay=200); c.key('Enter'); c.wait(500)
-    a = c.el("document.querySelector('[data-tool=\"nc\"]')"); b = c.page.evaluate("() => { const r = document.querySelector('.lad[data-r=\"0\"]').getBoundingClientRect(); return [r.left + 16, r.top + 38]; }")
-    c.drag(a, b, 1100, after=700)
-    c.tap(c.el("document.querySelector('#plc-props input')"), 500, after=200); c.key('Control+A'); c.type('I0.1', delay=140); c.key('Enter'); c.wait(500)
+    c.tap('#plc-tools [data-tab="I"]', 600, after=600)
+    c.drag(c.el("[...document.querySelectorAll('#plc-table .ft')].find((r) => r.textContent.includes('I0.1')).querySelectorAll('.chip')[1]"), c.el("document.querySelector('#plc-body [data-p=\"l0.1\"]')"), 1100, after=900)
+    c.tap('#plc-tools [data-tab="I"]', 500, after=400)
     c.move(c.part('button:1'), 800); c.page.mouse.down(); c.wait(500); c.page.mouse.up(); c.wait(3300)
+
+
+# The lamp made to flash: a block dragged onto the sheet, then joined to its neighbours, while it runs.
+@clip('pl-fbd', plc('Start and stop, in FBD', 'fbd', x1=0.47))
+def _(c):
+    pin = lambda side, b, k: c.el(f"document.querySelector('#plc-body [data-pin=\"{side}|{b}|{k}\"]')")
+    c.move(c.part('button:1'), 700); c.page.mouse.down(); c.wait(500); c.page.mouse.up(); c.wait(1500)
+    c.tap('#plc-tools [data-grp="FBD"]', 600, after=500)
+    b = c.page.evaluate("() => { const q = document.querySelector('#plc-body [data-b=\"B02\"]').getBoundingClientRect(); return [q.left + q.width / 2, q.bottom + 75]; }")
+    c.drag(c.el("document.querySelector('#plc-tools [data-add=\"timli\"]')"), b, 1100, after=1300)
+    new = c.page.evaluate("() => [...document.querySelectorAll('#plc-body [data-b]')].map((e) => e.dataset.b).sort().pop()")
+    c.key('Escape'); c.wait(500)
+    c.drag(pin('o', 'B02', 0), pin('i', new, 0), 900, after=500)
+    c.drag(pin('o', new, 0), pin('i', 'B04', 0), 1100, after=600)
+    c.move(c.part('lamp:1'), 700); c.wait(4200)
 
 
 @clip('pl-states', plc('Traffic lights', 'states', start='H.A().resetSim?.();'))
@@ -958,10 +973,18 @@ def _(c):
 @clip('pl-machines', "await H.example('Lift for three floors'); H.panel(false); H.A().editor.fit(false);\n" + NO_TOAST)
 def _(c):
     def call(n):
-        p = c.page.evaluate("(y) => { const m = CLIP.part('m_lift:1'); return CLIP.world(m.x + 3.4, m.y + y - 1.4); }", {1: 6.2, 2: 0.2, 3: -5.8}[n])
+        p = c.page.evaluate("(y) => { const m = CLIP.part('m_lift:1'); return CLIP.world(m.x + 3.4, m.y + liftBtnY({ ...defaultProps('m_lift'), ...m.props }, y)); }", n - 1)
         c.move(p, 700); c.page.mouse.down(); c.wait(450); c.page.mouse.up()
     c.wait(400); call(3); c.wait(700); call(2)
     c.move((560, 540), 700); c.wait(8200)
+
+
+# The five stations in a row, some parts already on their way; the camera goes along with them.
+@clip('pl-mps', "await H.example('The whole MPS line'); H.panel(false); const T = () => H.A().sim.t, el = () => H.A().net.elements.find((e) => e.type === 'mps1'); H.A().setRunning(false); for (let n = 0, more = [16, 0, 4, 2, 1, 5, 0, 2]; n < 200 && T() < 29; n++) { if (more.length && T() > more[0]) { el().st.mag.push(...more.slice(1)); more = []; } for (let k = 0; k < 300; k++) H.A().sim.step(); await H.sleep(0); } H.A().setRunning(true); await H.fly([-27, -15, 79, 17], 0);\n" + NO_TOAST, quality=58, fps=12)
+def _(c):
+    c.move((560, 560), 400); c.wait(4200)
+    c.js("await H.fly([77, -15, 183, 17], 2400)"); c.wait(4600)
+    c.js("await H.fly([129, -15, 235, 17], 1800)"); c.wait(3800)
 
 
 # ---- Three-phase power ------------------------------------------------------------------------------------
@@ -988,3 +1011,11 @@ def _(c):
     for k in ('Z1 · I1', 'Z1 · I2', 'Z1 · I3'):
         c.tap(c.el(f"CLIP.text('#analysis .ph-pick button', {k!r})"), 450, after=350)
     c.wait(1300)
+
+
+# What a board's pins can do, under the mouse.
+@clip('re-pins', "await H.board('Blink', { open: false }); H.fitTo(0.05, 0.95, 1.5); await H.sleep(500);\n" + QUIET)
+def _(c):
+    n = c.page.evaluate("() => { const u = CLIP.part('uno:1'), T = termPos(u); return ['D13', 'D9', 'D1', 'A4'].map((w) => T.findIndex((q, k) => termName(u, k) === w)); }")
+    for k in n:
+        c.move(c.term('uno:1', k), 800); c.wait(1700)
