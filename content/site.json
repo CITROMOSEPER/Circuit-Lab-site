@@ -149,6 +149,23 @@
    ]
   },
   {
+   "key": "tutMaths",
+   "steps": [
+    [
+     "ma1",
+     "ma-matrix"
+    ],
+    [
+     "ma2",
+     "ma-equations"
+    ],
+    [
+     "ma3",
+     "ma-complex"
+    ]
+   ]
+  },
+  {
    "key": "tutControl",
    "steps": [
     [
@@ -405,6 +422,18 @@
     [
      "so6",
      "so-digital"
+    ],
+    [
+     "so7",
+     "so-modular"
+    ],
+    [
+     "so8",
+     "so-drums"
+    ],
+    [
+     "so9",
+     "so-inside"
     ]
    ]
   },

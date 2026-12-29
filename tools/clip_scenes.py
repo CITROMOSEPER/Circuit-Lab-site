@@ -761,7 +761,7 @@ def _(c):
 
 
 @clip('so-digital', """await H.custom('Digital control', (b) => {
-  b.c('vco', 0, 0, { dig: true, fbits: 10, pbits: 8 }); const q = termPos({ type: 'vco', x: 0, y: 0, rot: 0, props: { dig: true } });
+  b.c('vco', 0, 0, { dig: true, sync: false, fbits: 10, pbits: 8 }); const q = termPos({ type: 'vco', x: 0, y: 0, rot: 0, props: { dig: true } });
   const s = (y, k, bits, value) => { b.c('slider', -14, y, { bits, value }); b.w(-10, y, -7 - k, y); b.w(-7 - k, y, -7 - k, q[k][1]); b.w(-7 - k, q[k][1], ...q[k]); };
   s(q[1][1] - 5, 0, 10, 300); s(q[1][1], 1, 8, 128); s(q[1][1] + 5, 2, 4, 0);
   const o = b.w(...q[7], 10, q[7][1]); b.r(10, q[7][1] + 2, 10000, 1); b.gnd(10, q[7][1] + 4);
@@ -772,6 +772,67 @@ def _(c):
     for n, to in ((1, 800), (2, 40), (3, 8)):
         c.drag(c.page.evaluate(SLIDE % (n, 'k.props.value')), c.page.evaluate(SLIDE % (n, to)), 1200, after=1700)
 
+
+
+# Eurorack modules: a knob of one (world units: TYPES has them where they are drawn), and the drum sequencer's cells.
+MODKNOB = "(() => { const c = CLIP.part('%s'), k = '%s', was = c.props[k]; for (let y = -7; y < 7.5; y += 0.25) for (let x = -20; x < 20; x += 0.25) if (TYPES[c.type].wheelAt(c, [x, y])) { TYPES[c.type].wheel(c, 1, [x, y]); const hit = c.props[k] !== was; TYPES[c.type].wheel(c, -1, [x, y]); if (hit) { c.props[k] = was; return CLIP.world(c.x + x + 0.3, c.y + y + 1.2); } } })()"
+RACK = "await H.example('%s', { scope: %s }); H.panel(false); H.A().settings.scopeH = 170; H.A().layoutPanels(); H.A().live?.();\n"
+
+
+@clip('so-modular', RACK % ('A first patch', 'true') + "await H.fly([-6, -13, 84, 28], 0); await H.sleep(2500);\n" + NO_TOAST)
+def _(c):
+    c.wait(1500)
+    c.js("await H.fly([-3, -14, 50, 9], 1400)"); c.wait(500)
+    p = c.page.evaluate(MODKNOB % ('eu_vcf:1', 'cut')); c.drag(p, (p[0], p[1] + 22), 1300, after=900)
+    c.drag(p, (p[0], p[1] - 24), 1500, after=700)
+    p = c.page.evaluate(MODKNOB % ('eu_vcf:1', 'res')); c.drag(p, (p[0] + 28, p[1]), 1100, after=1800)
+
+
+@clip('so-drums', RACK % ('Four drums and a bass', 'false') + "await H.fly([-4, -11, 44, 12], 0); await H.sleep(2500);\n" + NO_TOAST)
+def _(c):
+    c.wait(1200)
+    cell = lambda i, k: c.page.evaluate("([i, k]) => { const c = CLIP.part('eu_trig:1'); return CLIP.world(c.x + (i - 7.5) * 1.6 + Math.floor(i / 4) * 0.4 - 0.6, c.y - 4.6 + 1.7 * k); }", [i, k])
+    for i in (2, 6, 10, 14): c.tap(cell(i, 3), 520, after=420)
+    c.tap(cell(8, 0), 650, after=2600)
+
+
+@clip('so-inside', RACK % ('Inside a wavefolder', 'true') + "H.A().settings.scopeH = 250; H.A().layoutPanels(); await H.fly([-4, -13, 52, 7], 0); await H.sleep(2000);\n" + NO_TOAST)
+def _(c):
+    c.wait(700)
+    p = c.part('pot:1'); c.move(p, 700); c.page.mouse.down(); c.wait(750); c.move((p[0], p[1] + 21), 1900); c.wait(900); c.move((p[0], p[1] - 4), 1900); c.page.mouse.up(); c.wait(1800)
+
+
+# ---- The maths behind it ---------------------------------------------------------------------------------------
+RLC = "await H.custom('RLC filter', (b) => { b.c('ac', 0, 0, { amp: 5, f: 1000 }); b.r(6, -4, 1000); b.c('inductor', 13, -4, { l: 0.1 }); b.c('capacitor', 19, 0, { c: 1e-7 }, 1); b.w(0, -2, 0, -4, 4, -4); b.w(8, -4, 11, -4); b.w(15, -4, 19, -4, 19, -2); b.gnd(0, 2, 19, 2); }, { sim: { dt: 5e-6, speed: 10, rate: 1e-4 } }); H.panel(false); await H.fly([-37, -13, 25, 9], 0); await H.sleep(500);\n"
+CELL = "([r, q]) => { const p = Instruments.panels.get('__maths'), b = p.cv.getBoundingClientRect(), n = p.M.n, ac = p.M.ac, side = ac ? 66 : 62, gap = ac ? 14 : 20, w = (b.width - 16 - 2 * (side + gap)) / n, h = ac ? 36 : 26; return [b.left + 8 + (q + 0.5) * w, b.top + 22 + (r + 0.5) * h]; }"
+
+
+def maths(c):
+    c.tap('#btn-mode', 600, after=500)
+    c.tap(c.el("CLIP.text('#mode-menu .mi', 'The maths')"), 600, after=300)
+    c.page.evaluate("() => { const r = Instruments.panels.get('__maths').root; r.style.transition = 'left 300ms, top 300ms'; r.style.left = '16px'; r.style.top = '70px'; }"); c.wait(900)
+
+
+@clip('ma-matrix', RLC + NO_TOAST)
+def _(c):
+    maths(c)
+    for q in ((0, 0), (1, 1), (1, 2), (2, 2)): c.move(c.page.evaluate(CELL, q), 650); c.wait(900)
+    c.wait(500)
+
+
+@clip('ma-equations', RLC + NO_TOAST)
+def _(c):
+    maths(c)
+    c.tap(c.el("CLIP.text('.instr .seg button', 'Equations')"), 700, after=2600)
+    c.tap(c.el("CLIP.text('.instr .seg button', 'Solving')"), 700, after=2400)
+
+
+@clip('ma-complex', RLC + "H.A().settings.phasorForm = 'complex'; H.A().setAnalysis('phasor'); await H.sleep(500);\n" + NO_TOAST)
+def _(c):
+    maths(c)
+    for q in ((1, 1), (2, 2)): c.move(c.page.evaluate(CELL, q), 650); c.wait(1000)
+    c.tap(c.el("CLIP.text('.instr-tools .seg button, .instr .seg button', 'A∠φ')"), 700, after=1200)
+    c.move(c.page.evaluate(CELL, (1, 1)), 650); c.wait(1800)
 
 
 # ---- Results on the circuit, other programs --------------------------------------------------------------------

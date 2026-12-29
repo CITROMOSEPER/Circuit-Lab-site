@@ -178,7 +178,7 @@ def main():
                 if only and name not in only:
                     continue
                 ctx = browser.new_context(viewport={'width': W, 'height': H}, device_scale_factor=SCALE, color_scheme=theme, service_workers='block')
-                settings = {'theme': theme, 'lang': 'en', 'gridStyle': 'dots', 'canvas': 'theme', 'scope': False}
+                settings = {'theme': theme, 'lang': 'en', 'gridStyle': 'dots', 'canvas': 'theme', 'scope': False, 'asked': True}
                 ctx.add_init_script(f"try {{ localStorage.setItem('circuitlab.settings', {json.dumps(json.dumps(settings))}); }} catch (e) {{}}")
                 page = ctx.new_page()
                 for attempt in range(3):                # (a local server sometimes stalls a load: try again)

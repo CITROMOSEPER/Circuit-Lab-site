@@ -263,7 +263,7 @@ def main():
                 if ONLY and name not in ONLY:
                     continue
                 ctx = browser.new_context(viewport={'width': W, 'height': H}, device_scale_factor=1, color_scheme=theme, service_workers='block')
-                settings = {'theme': theme, 'lang': 'en', 'gridStyle': 'dots', 'canvas': 'theme', 'scope': False}
+                settings = {'theme': theme, 'lang': 'en', 'gridStyle': 'dots', 'canvas': 'theme', 'scope': False, 'asked': True}
                 ctx.add_init_script(f"try {{ localStorage.setItem('circuitlab.settings', {json.dumps(json.dumps(settings))}); }} catch (e) {{}}")
                 if LOCAL:
                     ctx.route(APP + '**', from_folder)
